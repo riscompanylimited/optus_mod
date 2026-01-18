@@ -1,0 +1,46 @@
+python adws/adw_ecommerce_product_scraper.py --urls-file test_urls.txt --output-file ./results/products.json
+
+C:\Users\kanat\Downloads\pricehawk_temp\scrape\optus_copy
+
+python combine_urls.py
+python split_all_urls.py
+python scrape_all_batches.py
+python scrape_all_batches.py --retailer dohome
+python scrape_all_batches.py --retailer globalhouse need fix
+python scrape_all_batches.py --retailer homepro doing
+
+# Thai Watsadu
+python category_crawler/crawler.py --retailer thaiwatsadu
+
+# HomePro D
+python category_crawler/crawler.py --retailer homepro
+
+# MegaHome DDDD
+python category_crawler/crawler.py --retailer megahome
+
+# Global House DDD
+python category_crawler/crawler.py --retailer globalhouse
+
+# Boonthavorn DDDDD
+python category_crawler/crawler.py --retailer boonthavorn
+
+# Dohome D
+python category_crawler/crawler.py --retailer dohome
+
+
+python split_urls.py hp_urls.txt --chunk-size 150 --prefix hp_part --output-dir hp_part
+python run_batches.py --pattern "hp_part/hp_part*.txt" --output-dir hp_part --sleep-between 10 --continue-on-error
+
+python split_urls.py _all_urls.txt --chunk-size 150 --prefix mgh_part --output-dir mgh_part
+python run_batches.py --pattern "mgh_part/mgh_part*.txt" --output-dir mgh_part --sleep-between 10 --continue-on-error
+
+python split_urls.py _all_urls.txt --chunk-size 150 --prefix dh_part --output-dir dh_part
+python run_batches.py --pattern "dh_part/dh_part*.txt" --output-dir dh_part --sleep-between 10 --continue-on-error
+
+python split_urls.py twd_url.txt --chunk-size 150 --prefix twd_part --output-dir twd_part
+python run_batches.py --pattern "twd_part/twd_part*.txt" --output-dir twd_part --sleep-between 10 --continue-on-error
+
+python split_urls.py boonthavorn_all_urls.txt --chunk-size 150 --prefix btv_part --output-dir btv_part
+python run_batches.py --pattern "btv_part/btv_part*.txt" --output-dir btv_part --sleep-between 10 --continue-on-error
+
+python adws/adw_ecommerce_product_scraper.py --urls-file urls.txt --output-file ./results/products10.json

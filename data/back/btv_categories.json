@@ -1,0 +1,148 @@
+{
+  "data": {
+    "categoryList": [
+      {
+        "id": 2,
+        "name": "Boonthavorn",
+        "url_key": "boonthavorn",
+        "product_count": 43648,
+        "level": 1,
+        "children": [
+          {
+            "id": 1342,
+            "name": "OUTLET -  SALE UP TO 90%",
+            "url_key": "sales",
+            "product_count": 254,
+            "level": 2
+          },
+          {
+            "id": 3,
+            "name": "SALE",
+            "url_key": "clearance",
+            "product_count": 110,
+            "level": 2
+          },
+          {
+            "id": 600,
+            "name": "กระเบื้อง",
+            "url_key": "boonthavorn-wall-floor",
+            "product_count": 8129,
+            "level": 2
+          },
+          {
+            "id": 2138,
+            "name": "วัสดุปิดผิวและตกแต่ง",
+            "url_key": "surface-covering-decorative",
+            "product_count": 2389,
+            "level": 2
+          },
+          {
+            "id": 48,
+            "name": "ห้องน้ำ",
+            "url_key": "bathroom",
+            "product_count": 10078,
+            "level": 2
+          },
+          {
+            "id": 106,
+            "name": "ห้องครัว",
+            "url_key": "kitchen",
+            "product_count": 5182,
+            "level": 2
+          },
+          {
+            "id": 287,
+            "name": "แอร์และเครื่องใช้ไฟฟ้า",
+            "url_key": "home-appliances",
+            "product_count": 2077,
+            "level": 2
+          },
+          {
+            "id": 238,
+            "name": "ไฟฟ้าและแสงสว่าง",
+            "url_key": "lighting",
+            "product_count": 5805,
+            "level": 2
+          },
+          {
+            "id": 182,
+            "name": "เฟอร์นิเจอร์",
+            "url_key": "furniture-lifestyle",
+            "product_count": 1050,
+            "level": 2
+          },
+          {
+            "id": 332,
+            "name": "ประตูและหน้าต่าง",
+            "url_key": "doors-windows",
+            "product_count": 1458,
+            "level": 2
+          },
+          {
+            "id": 390,
+            "name": "เครื่องมือช่างและฮาร์ดแวร์",
+            "url_key": "tools-hardware",
+            "product_count": 2470,
+            "level": 2
+          },
+          {
+            "id": 355,
+            "name": "สีและอุปกรณ์",
+            "url_key": "paint-equipment",
+            "product_count": 1622,
+            "level": 2
+          },
+          {
+            "id": 451,
+            "name": "สวน ระบบประปา DIY",
+            "url_key": "garden-plumbling-diy",
+            "product_count": 6996,
+            "level": 2
+          },
+          {
+            "id": 1344,
+            "name": "ลามิเนตปิดผิว",
+            "url_key": "laminate-surface",
+            "product_count": 499,
+            "level": 2
+          },
+          {
+            "id": 1742,
+            "name": "พื้นลามิเนต",
+            "url_key": "laminate-floor",
+            "product_count": 95,
+            "level": 2
+          },
+          {
+            "id": 1741,
+            "name": "พื้นไวนิล / กระเบื้องยาง ",
+            "url_key": "vinyl-floor",
+            "product_count": 68,
+            "level": 2
+          },
+          {
+            "id": 1492,
+            "name": "ANYHOME",
+            "url_key": "anyhome",
+            "product_count": 441,
+            "level": 2
+          },
+          {
+            "id": 2009,
+            "name": "BATH&BATH",
+            "url_key": "bath-bath",
+            "product_count": 400,
+            "level": 2
+          },
+          {
+            "id": 2011,
+            "name": "KITCHEN STUDIO",
+            "url_key": "kitchen-studio",
+            "product_count": 23,
+            "level": 2
+          }
+        ]
+      }
+    ]
+  }
+}

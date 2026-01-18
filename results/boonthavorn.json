@@ -1,0 +1,82 @@
+[
+  {
+    "name": "กระดาษทราย3M 230U ขัดแห้ง P80",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/3m-1161387",
+    "description": "กระดาษทราย 3M รุ่น 3M331T",
+    "product_key": "ad5747f771ebdd22",
+    "current_price": 9.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "3M",
+    "model": "3M331T",
+    "sku": "1161387",
+    "category": "กระดาษทราย",
+    "volume": null,
+    "dimensions": "23 x 3 x 28",
+    "material": "ปิดผิวและตกแต่ง",
+    "color": "ดำ",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1161387_1161387_1_1042.jpg",
+      "https://www.boonthavorn.com/media/catalog/product/_/p/_product_image_1161387_1161387_1_1042.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1161387_1161387_1_1042.jpg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-01-18T05:07:51.096254"
+  },
+  {
+    "name": "ตะแกรงวางจานติดผนัง 600MM.*สเตนเลสW106D7",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/vrh-1077425",
+    "description": "ตะแกรงวางจานติดผนัง&nbsp;VRH&nbsp;รุ่น&nbsp;W106D7",
+    "product_key": "0ea0109655154ed4",
+    "current_price": 899.0,
+    "original_price": 1420.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "VRH",
+    "model": null,
+    "sku": "1077425",
+    "category": "ตะแกรงติดผนัง",
+    "volume": null,
+    "dimensions": "60 x 22.5 x 20",
+    "material": "ปิดผิวและตกแต่ง",
+    "color": "สเตนเลส",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1077425_1077425_1_549.jpg",
+      "https://www.boonthavorn.com/media/catalog/product/_/p/_product_image_1077425_1077425_1_549.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1077425_1077425_1_549.jpg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-01-18T05:07:56.264237"
+  },
+  {
+    "name": "ตู้LC 12ช่อง3P380V+สายดิน QO3-100EZ12G/S",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/square-d-82648",
+    "description": null,
+    "product_key": "af23c1f58f818352",
+    "current_price": 8610.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SQUARE-D",
+    "model": null,
+    "sku": "82648",
+    "category": "กล่องกันน้ำ-กล่องลอย",
+    "volume": "12 กม.",
+    "dimensions": null,
+    "material": "ปิดผิวและตกแต่ง",
+    "color": null,
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_8_2_82648-1710996023380.jpg",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_8_2_82648-1710996023380.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_8_2_82648-1753338659278.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/?auto=webp&amp;format=pjpg&amp;width=40&amp;height=40&amp;fit=cover",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_8_2_82648-1710996023380.jpg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-01-18T05:08:00.292956"
+  }
+]

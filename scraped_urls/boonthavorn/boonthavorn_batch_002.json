@@ -1,0 +1,54 @@
+[
+  {
+    "name": "K-0493-90-CS ราวแขวนผ้า COLOR-CS",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/american-standard-1305201",
+    "description": "ราวแขวนผ้า AMERICAN STANDARD รุ่น K-0493-90-CS",
+    "product_key": "cebe8a631ce2b088",
+    "current_price": 2690.0,
+    "original_price": 2900.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "AMERICAN STANDARD",
+    "model": "K-0493-90-CS",
+    "sku": "1305201",
+    "category": "ขอแขวน",
+    "volume": null,
+    "dimensions": "14 x 66 x 8",
+    "material": "เคลือบผิวพิเศษ",
+    "color": "ทอง",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_3_1305201-1757322902783.jpeg",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_1_3_1305201-1757322902783.jpeg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_3_1305201-1757322902783.jpeg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-01-18T06:24:45.170400"
+  },
+  {
+    "name": "ตะกร้าสี่เหลี่ยม 2116 สีขาว",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/anyhome-1124184",
+    "description": "ตะแกรง ANYHOME รุ่น 2116",
+    "product_key": "5ddf6d355de414ec",
+    "current_price": 65.0,
+    "original_price": 115.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "ANYHOME",
+    "model": "2116",
+    "sku": "1124184",
+    "category": "ตะแกรงตั้งโต๊ะ",
+    "volume": null,
+    "dimensions": "39.5 x 30.5 x 10",
+    "material": "ปิดผิวและตกแต่ง",
+    "color": "ขาว",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_1_1124184-1754537547931.jpeg",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_1_1_1124184-1754537547931.jpeg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_1_1124184-1754537547931.jpeg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-01-18T06:24:45.801178"
+  }
+]

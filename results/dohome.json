@@ -1,0 +1,77 @@
+[
+  {
+    "name": "BEKO ตู้เย็น 2 ประตู 14.3 คิว รุ่น B5RDNT445E40VZHFSGB",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/beko-2-door-refrigerator-14-3q-model-b5rdnt445e40vzhfsgb-installation-not-included-10413058",
+    "description": null,
+    "product_key": "2c644496ff3bb318",
+    "current_price": 14990.0,
+    "original_price": 18590.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "BEKO",
+    "model": "B5RDNT445E40VZHFSGB",
+    "sku": "10413058",
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "67 kg",
+    "dimensions": "70 x 67 x 181 cm",
+    "material": "กระจก",
+    "color": "ดำ",
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10413058/images/81075ea3-084c-4670-84c1-2585a62d8a20/10413058_MC_P1.jpeg",
+      "https://dh-media.dohome.technology/article-image/products/10413058/LIS_100002276_10413058_OR.jpg"
+    ],
+    "scraped_at": "2026-01-18T05:07:37.976111"
+  },
+  {
+    "name": "BEKO ตู้เย็น 2 ประตู 14.9 คิว รุ่น RDNT470I10VJHFUBL สีดำ",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/beko-2-door-refrigerator-14-9-q-no-rdnt470i10vjhfubl-black-not-included-10408583",
+    "description": null,
+    "product_key": "8719f50a4ebd9965",
+    "current_price": 12990.0,
+    "original_price": 14990.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "BEKO",
+    "model": "RDNT470I10VJHFUBL",
+    "sku": "10408583",
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "70 kg",
+    "dimensions": "70 x 67 x 182 cm",
+    "material": "กระจก",
+    "color": "น้ำเงิน",
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10408583/images/1ac0a386-40fe-4015-affa-996fb684e53c/10408583_MC_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10408583/LIS_100002276_10408583_QR.jpg"
+    ],
+    "scraped_at": "2026-01-18T05:07:40.268085"
+  },
+  {
+    "name": "BEKO ตู้เย็น 2 ประตู 14.3 คิว รุ่น B3RDNT445I10HFSK",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/beko-2-door-refrigerator-14-3q-model-b3rdnt445i10hfsk-installation-not-included-10413057",
+    "description": null,
+    "product_key": "c2083c5d96259f5f",
+    "current_price": 10990.0,
+    "original_price": 12790.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "BEKO",
+    "model": "B3RDNT445I10HFSK",
+    "sku": "10413057",
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "70 kg",
+    "dimensions": "70 x 67 x 182 cm",
+    "material": "เหล็กเคลือบสี PCM",
+    "color": "ดำ",
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10413057/images/4ec81cef-6415-40ca-8238-4409fba4e2bd/10413057_MC_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10413057/LIS_100002276_10413057_OR.jpg"
+    ],
+    "scraped_at": "2026-01-18T05:08:02.941499"
+  }
+]

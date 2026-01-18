@@ -1,0 +1,617 @@
+[
+  {
+    "category_code": "CON",
+    "category_name": "คอนกรีตและผลิตภัณฑ์คอนกรีต",
+    "category_url": "https://www.megahome.co.th/c/CON",
+    "relative_url": "/c/CON",
+    "level": 1,
+    "path": "คอนกรีตและผลิตภัณฑ์คอนกรีต",
+    "children": [
+      {
+        "parent_category_code": "CON",
+        "parent_category_name": "คอนกรีตและผลิตภัณฑ์คอนกรีต",
+        "child_category_code": "CON04",
+        "child_category_name": "ไม้ฝา ไม้ตกแต่ง",
+        "child_category_url": "https://www.megahome.co.th/c/CON04",
+        "relative_url": "/c/CON04",
+        "level": 2,
+        "path": "CON/CON04",
+        "children": [
+          {
+            "parent_category_code": "CON04",
+            "parent_category_name": "ไม้ฝา ไม้ตกแต่ง",
+            "child_category_code": "CON0403",
+            "child_category_name": "ไม้พื้น",
+            "child_category_url": "https://www.megahome.co.th/c/CON0403",
+            "relative_url": "/c/CON0403",
+            "level": 3,
+            "path": "CON/CON04/CON0403",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      },
+      {
+        "parent_category_code": "CON",
+        "parent_category_name": "คอนกรีตและผลิตภัณฑ์คอนกรีต",
+        "child_category_code": "CON06",
+        "child_category_name": "วัสดุก่อสร้าง",
+        "child_category_url": "https://www.megahome.co.th/c/CON06",
+        "relative_url": "/c/CON06",
+        "level": 2,
+        "path": "CON/CON06",
+        "children": [
+          {
+            "parent_category_code": "CON06",
+            "parent_category_name": "วัสดุก่อสร้าง",
+            "child_category_code": "CON0601",
+            "child_category_name": "นั้งร้าน",
+            "child_category_url": "https://www.megahome.co.th/c/CON0601",
+            "relative_url": "/c/CON0601",
+            "level": 3,
+            "path": "CON/CON06/CON0601",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "CON06",
+            "parent_category_name": "วัสดุก่อสร้าง",
+            "child_category_code": "CON0602",
+            "child_category_name": "ทรายถุง/หิน",
+            "child_category_url": "https://www.megahome.co.th/c/CON0602",
+            "relative_url": "/c/CON0602",
+            "level": 3,
+            "path": "CON/CON06/CON0602",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "CON06",
+            "parent_category_name": "วัสดุก่อสร้าง",
+            "child_category_code": "CON0603",
+            "child_category_name": "ฟิวเจอร์บอร์ด",
+            "child_category_url": "https://www.megahome.co.th/c/CON0603",
+            "relative_url": "/c/CON0603",
+            "level": 3,
+            "path": "CON/CON06/CON0603",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "CON06",
+            "parent_category_name": "วัสดุก่อสร้าง",
+            "child_category_code": "CON0604",
+            "child_category_name": "แบบเหล็ก",
+            "child_category_url": "https://www.megahome.co.th/c/CON0604",
+            "relative_url": "/c/CON0604",
+            "level": 3,
+            "path": "CON/CON06/CON0604",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      }
+    ],
+    "max_depth": 3,
+    "total_descendants": 59,
+    "is_deepest": false
+  },
+  {
+    "category_code": "DOW",
+    "category_name": "ประตู หน้าต่าง",
+    "category_url": "https://www.megahome.co.th/c/DOW",
+    "relative_url": "/c/DOW",
+    "level": 1,
+    "path": "ประตู หน้าต่าง",
+    "children": [
+      {
+        "parent_category_code": "DOW",
+        "parent_category_name": "ประตู หน้าต่าง",
+        "child_category_code": "DOW01",
+        "child_category_name": "ประตูและวงกบ",
+        "child_category_url": "https://www.megahome.co.th/c/DOW01",
+        "relative_url": "/c/DOW01",
+        "level": 2,
+        "path": "DOW/DOW01",
+        "children": [
+          {
+            "parent_category_code": "DOW01",
+            "parent_category_name": "ประตูและวงกบ",
+            "child_category_code": "DOW0102",
+            "child_category_name": "ประตูห้องน้ำ",
+            "child_category_url": "https://www.megahome.co.th/c/DOW0102",
+            "relative_url": "/c/DOW0102",
+            "level": 3,
+            "path": "DOW/DOW01/DOW0102",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "DOW01",
+            "parent_category_name": "ประตูและวงกบ",
+            "child_category_code": "DOW0103",
+            "child_category_name": "วงกบประตู",
+            "child_category_url": "https://www.megahome.co.th/c/DOW0103",
+            "relative_url": "/c/DOW0103",
+            "level": 3,
+            "path": "DOW/DOW01/DOW0103",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "DOW01",
+            "parent_category_name": "ประตูและวงกบ",
+            "child_category_code": "DOW0104",
+            "child_category_name": "ประตูภายนอก",
+            "child_category_url": "https://www.megahome.co.th/c/DOW0104",
+            "relative_url": "/c/DOW0104",
+            "level": 3,
+            "path": "DOW/DOW01/DOW0104",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      },
+      {
+        "parent_category_code": "DOW",
+        "parent_category_name": "ประตู หน้าต่าง",
+        "child_category_code": "DOW02",
+        "child_category_name": "หน้าต่างและวงกบ",
+        "child_category_url": "https://www.megahome.co.th/c/DOW02",
+        "relative_url": "/c/DOW02",
+        "level": 2,
+        "path": "DOW/DOW02",
+        "children": [
+          {
+            "parent_category_code": "DOW02",
+            "parent_category_name": "หน้าต่างและวงกบ",
+            "child_category_code": "DOW0201",
+            "child_category_name": "หน้าต่างอลูมิเนียม",
+            "child_category_url": "https://www.megahome.co.th/c/DOW0201",
+            "relative_url": "/c/DOW0201",
+            "level": 3,
+            "path": "DOW/DOW02/DOW0201",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "DOW02",
+            "parent_category_name": "หน้าต่างและวงกบ",
+            "child_category_code": "DOW0202",
+            "child_category_name": "หน้าต่าง UPVC",
+            "child_category_url": "https://www.megahome.co.th/c/DOW0202",
+            "relative_url": "/c/DOW0202",
+            "level": 3,
+            "path": "DOW/DOW02/DOW0202",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      }
+    ],
+    "max_depth": 3,
+    "total_descendants": 43,
+    "is_deepest": false
+  },
+  {
+    "category_code": "ELT",
+    "category_name": "ระบบไฟฟ้า",
+    "category_url": "https://www.megahome.co.th/c/ELT",
+    "relative_url": "/c/ELT",
+    "level": 1,
+    "path": "ระบบไฟฟ้า",
+    "children": [
+      {
+        "parent_category_code": "ELT",
+        "parent_category_name": "ระบบไฟฟ้า",
+        "child_category_code": "ELT02",
+        "child_category_name": "ท่อร้อยสายไฟและอุปกรณ์",
+        "child_category_url": "https://www.megahome.co.th/c/ELT02",
+        "relative_url": "/c/ELT02",
+        "level": 2,
+        "path": "ELT/ELT02",
+        "children": [
+          {
+            "parent_category_code": "ELT02",
+            "parent_category_name": "ท่อร้อยสายไฟและอุปกรณ์",
+            "child_category_code": "ELT0201",
+            "child_category_name": "ข้อต่อ",
+            "child_category_url": "https://www.megahome.co.th/c/ELT0201",
+            "relative_url": "/c/ELT0201",
+            "level": 3,
+            "path": "ELT/ELT02/ELT0201",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      }
+    ],
+    "max_depth": 3,
+    "total_descendants": 61,
+    "is_deepest": false
+  },
+  {
+    "category_code": "PAI",
+    "category_name": "สีและอุปกรณ์",
+    "category_url": "https://www.megahome.co.th/c/PAI",
+    "relative_url": "/c/PAI",
+    "level": 1,
+    "path": "สีและอุปกรณ์",
+    "children": [
+      {
+        "parent_category_code": "PAI",
+        "parent_category_name": "สีและอุปกรณ์",
+        "child_category_code": "PAI01",
+        "child_category_name": "สีทาอาคาร",
+        "child_category_url": "https://www.megahome.co.th/c/PAI01",
+        "relative_url": "/c/PAI01",
+        "level": 2,
+        "path": "PAI/PAI01",
+        "children": [
+          {
+            "parent_category_code": "PAI01",
+            "parent_category_name": "สีทาอาคาร",
+            "child_category_code": "PAI0104",
+            "child_category_name": "สีรองพื้น",
+            "child_category_url": "https://www.megahome.co.th/c/PAI0104",
+            "relative_url": "/c/PAI0104",
+            "level": 3,
+            "path": "PAI/PAI01/PAI0104",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      }
+    ],
+    "max_depth": 3,
+    "total_descendants": 34,
+    "is_deepest": false
+  },
+  {
+    "category_code": "PLU",
+    "category_name": "ระบบประปา",
+    "category_url": "https://www.megahome.co.th/c/PLU",
+    "relative_url": "/c/PLU",
+    "level": 1,
+    "path": "ระบบประปา",
+    "children": [
+      {
+        "parent_category_code": "PLU",
+        "parent_category_name": "ระบบประปา",
+        "child_category_code": "PLU01",
+        "child_category_name": "ท่อน้ำและอุปกรณ์",
+        "child_category_url": "https://www.megahome.co.th/c/PLU01",
+        "relative_url": "/c/PLU01",
+        "level": 2,
+        "path": "PLU/PLU01",
+        "children": [
+          {
+            "parent_category_code": "PLU01",
+            "parent_category_name": "ท่อน้ำและอุปกรณ์",
+            "child_category_code": "PLU0101",
+            "child_category_name": "ข้อต่อ",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0101",
+            "relative_url": "/c/PLU0101",
+            "level": 3,
+            "path": "PLU/PLU01/PLU0101",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "PLU01",
+            "parent_category_name": "ท่อน้ำและอุปกรณ์",
+            "child_category_code": "PLU0102",
+            "child_category_name": "ท่อน้ำ",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0102",
+            "relative_url": "/c/PLU0102",
+            "level": 3,
+            "path": "PLU/PLU01/PLU0102",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      },
+      {
+        "parent_category_code": "PLU",
+        "parent_category_name": "ระบบประปา",
+        "child_category_code": "PLU05",
+        "child_category_name": "วาล์วน้ำ",
+        "child_category_url": "https://www.megahome.co.th/c/PLU05",
+        "relative_url": "/c/PLU05",
+        "level": 2,
+        "path": "PLU/PLU05",
+        "children": [
+          {
+            "parent_category_code": "PLU05",
+            "parent_category_name": "วาล์วน้ำ",
+            "child_category_code": "PLU0501",
+            "child_category_name": "ก๊อกน้ำสนาม",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0501",
+            "relative_url": "/c/PLU0501",
+            "level": 3,
+            "path": "PLU/PLU05/PLU0501",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "PLU05",
+            "parent_category_name": "วาล์วน้ำ",
+            "child_category_code": "PLU0502",
+            "child_category_name": "บอลวาล์ว",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0502",
+            "relative_url": "/c/PLU0502",
+            "level": 3,
+            "path": "PLU/PLU05/PLU0502",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "PLU05",
+            "parent_category_name": "วาล์วน้ำ",
+            "child_category_code": "PLU0503",
+            "child_category_name": "มินิบอลวาล์ว",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0503",
+            "relative_url": "/c/PLU0503",
+            "level": 3,
+            "path": "PLU/PLU05/PLU0503",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "PLU05",
+            "parent_category_name": "วาล์วน้ำ",
+            "child_category_code": "PLU0504",
+            "child_category_name": "มาตรวัดน้ำ",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0504",
+            "relative_url": "/c/PLU0504",
+            "level": 3,
+            "path": "PLU/PLU05/PLU0504",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "PLU05",
+            "parent_category_name": "วาล์วน้ำ",
+            "child_category_code": "PLU0505",
+            "child_category_name": "ประตูน้ำ",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0505",
+            "relative_url": "/c/PLU0505",
+            "level": 3,
+            "path": "PLU/PLU05/PLU0505",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "PLU05",
+            "parent_category_name": "วาล์วน้ำ",
+            "child_category_code": "PLU0506",
+            "child_category_name": "เช็ควาล์ว",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0506",
+            "relative_url": "/c/PLU0506",
+            "level": 3,
+            "path": "PLU/PLU05/PLU0506",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "PLU05",
+            "parent_category_name": "วาล์วน้ำ",
+            "child_category_code": "PLU0507",
+            "child_category_name": "ฟุตวาล์ว",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0507",
+            "relative_url": "/c/PLU0507",
+            "level": 3,
+            "path": "PLU/PLU05/PLU0507",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "PLU05",
+            "parent_category_name": "วาล์วน้ำ",
+            "child_category_code": "PLU0508",
+            "child_category_name": "สต๊อปวาล์ว",
+            "child_category_url": "https://www.megahome.co.th/c/PLU0508",
+            "relative_url": "/c/PLU0508",
+            "level": 3,
+            "path": "PLU/PLU05/PLU0508",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      }
+    ],
+    "max_depth": 3,
+    "total_descendants": 48,
+    "is_deepest": false
+  },
+  {
+    "category_code": "TOO",
+    "category_name": "เครื่องมือช่าง",
+    "category_url": "https://www.megahome.co.th/c/TOO",
+    "relative_url": "/c/TOO",
+    "level": 1,
+    "path": "เครื่องมือช่าง",
+    "children": [
+      {
+        "parent_category_code": "TOO",
+        "parent_category_name": "เครื่องมือช่าง",
+        "child_category_code": "TOO01",
+        "child_category_name": "เครื่องมือไฟฟ้า",
+        "child_category_url": "https://www.megahome.co.th/c/TOO01",
+        "relative_url": "/c/TOO01",
+        "level": 2,
+        "path": "TOO/TOO01",
+        "children": [
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0101",
+            "child_category_name": "สว่าน",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0101",
+            "relative_url": "/c/TOO0101",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0101",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0102",
+            "child_category_name": "เครื่องมือตัดและอุปกรณ์",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0102",
+            "relative_url": "/c/TOO0102",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0102",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0103",
+            "child_category_name": "เครื่องเจียระไนและอุปกรณ์",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0103",
+            "relative_url": "/c/TOO0103",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0103",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0104",
+            "child_category_name": "เครื่องฉีดน้ำและอุปกรณ์",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0104",
+            "relative_url": "/c/TOO0104",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0104",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0105",
+            "child_category_name": "ดอกสว่านและโฮซอล",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0105",
+            "relative_url": "/c/TOO0105",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0105",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0106",
+            "child_category_name": "เครื่องมือเลื่อยและอุปกรณ์",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0106",
+            "relative_url": "/c/TOO0106",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0106",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0107",
+            "child_category_name": "แบตเตอรี่เครื่องมือไร้สาย",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0107",
+            "relative_url": "/c/TOO0107",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0107",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0108",
+            "child_category_name": "เครื่องมือขัดและอุปกรณ์",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0108",
+            "relative_url": "/c/TOO0108",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0108",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0109",
+            "child_category_name": "เครื่องสกัด",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0109",
+            "relative_url": "/c/TOO0109",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0109",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0110",
+            "child_category_name": "เครื่องเป่าลม",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0110",
+            "relative_url": "/c/TOO0110",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0110",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0111",
+            "child_category_name": "เครื่องกบไสไม้และอุปกรณ์",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0111",
+            "relative_url": "/c/TOO0111",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0111",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0112",
+            "child_category_name": "พัดลมไร้สาย",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0112",
+            "relative_url": "/c/TOO0112",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0112",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_code": "TOO01",
+            "parent_category_name": "เครื่องมือไฟฟ้า",
+            "child_category_code": "TOO0113",
+            "child_category_name": "สายพาน",
+            "child_category_url": "https://www.megahome.co.th/c/TOO0113",
+            "relative_url": "/c/TOO0113",
+            "level": 3,
+            "path": "TOO/TOO01/TOO0113",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      }
+    ],
+    "max_depth": 3,
+    "total_descendants": 105,
+    "is_deepest": false
+  }
+]

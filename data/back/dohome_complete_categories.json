@@ -1,0 +1,189 @@
+[
+  {
+    "category_slug": "doors-windows",
+    "category_name": "ประตูและหน้าต่าง",
+    "category_url": "https://www.dohome.co.th/category/doors-windows",
+    "relative_url": "/category/doors-windows",
+    "level": 1,
+    "path": "ประตูและหน้าต่าง",
+    "children": [
+      {
+        "parent_category_slug": "doors-windows",
+        "parent_category_name": "",
+        "child_category_id": "doors-windows/doors-frames",
+        "child_category_name": "Doors Frames",
+        "child_category_url": "https://www.dohome.co.th/category/doors-windows/doors-frames",
+        "relative_url": "/category/doors-windows/doors-frames",
+        "level": 2,
+        "path": "doors-windows/doors-frames",
+        "children": [],
+        "is_deepest": true
+      }
+    ],
+    "max_depth": 2,
+    "total_descendants": 1,
+    "is_deepest": false
+  },
+  {
+    "category_slug": "electrical-appliances",
+    "category_name": "เครื่องใช้ไฟฟ้า",
+    "category_url": "https://www.dohome.co.th/category/electrical-appliances",
+    "relative_url": "/category/electrical-appliances",
+    "level": 1,
+    "path": "เครื่องใช้ไฟฟ้า",
+    "children": [
+      {
+        "parent_category_slug": "electrical-appliances",
+        "parent_category_name": "",
+        "child_category_id": "electrical-appliances/home-appliances",
+        "child_category_name": "Home Appliances",
+        "child_category_url": "https://www.dohome.co.th/category/electrical-appliances/home-appliances",
+        "relative_url": "/category/electrical-appliances/home-appliances",
+        "level": 2,
+        "path": "electrical-appliances/home-appliances",
+        "children": [
+          {
+            "parent_category_slug": "electrical-appliances/home-appliances",
+            "parent_category_name": "",
+            "child_category_id": "electrical-appliances/home-appliances/refrigerators",
+            "child_category_name": "ตู้เย็น",
+            "child_category_url": "https://www.dohome.co.th/category/electrical-appliances/home-appliances/refrigerators",
+            "relative_url": "/category/electrical-appliances/home-appliances/refrigerators",
+            "level": 3,
+            "path": "electrical-appliances/home-appliances/refrigerators",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_slug": "electrical-appliances/home-appliances",
+            "parent_category_name": "",
+            "child_category_id": "electrical-appliances/home-appliances/washers-dryers",
+            "child_category_name": "เครื่องซักผ้า",
+            "child_category_url": "https://www.dohome.co.th/category/electrical-appliances/home-appliances/washers-dryers",
+            "relative_url": "/category/electrical-appliances/home-appliances/washers-dryers",
+            "level": 3,
+            "path": "electrical-appliances/home-appliances/washers-dryers",
+            "children": [],
+            "is_deepest": true
+          },
+          {
+            "parent_category_slug": "electrical-appliances/home-appliances",
+            "parent_category_name": "",
+            "child_category_id": "electrical-appliances/home-appliances/air-conditioners",
+            "child_category_name": "เครื่องปรับอากาศ",
+            "child_category_url": "https://www.dohome.co.th/category/electrical-appliances/home-appliances/air-conditioners",
+            "relative_url": "/category/electrical-appliances/home-appliances/air-conditioners",
+            "level": 3,
+            "path": "electrical-appliances/home-appliances/air-conditioners",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      },
+      {
+        "parent_category_slug": "electrical-appliances",
+        "parent_category_name": "",
+        "child_category_id": "electrical-appliances/small-appliances",
+        "child_category_name": "Small Appliances",
+        "child_category_url": "https://www.dohome.co.th/category/electrical-appliances/small-appliances",
+        "relative_url": "/category/electrical-appliances/small-appliances",
+        "level": 2,
+        "path": "electrical-appliances/small-appliances",
+        "children": [
+          {
+            "parent_category_slug": "electrical-appliances/small-appliances",
+            "parent_category_name": "",
+            "child_category_id": "electrical-appliances/small-appliances/fans",
+            "child_category_name": "พัดลม",
+            "child_category_url": "https://www.dohome.co.th/category/electrical-appliances/small-appliances/fans",
+            "relative_url": "/category/electrical-appliances/small-appliances/fans",
+            "level": 3,
+            "path": "electrical-appliances/small-appliances/fans",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      }
+    ],
+    "max_depth": 3,
+    "total_descendants": 6,
+    "is_deepest": false
+  },
+  {
+    "category_slug": "floors-walls-materials",
+    "category_name": "วัสดุปูพื้นและผนัง",
+    "category_url": "https://www.dohome.co.th/category/floors-walls-materials",
+    "relative_url": "/category/floors-walls-materials",
+    "level": 1,
+    "path": "วัสดุปูพื้นและผนัง",
+    "children": [
+      {
+        "parent_category_slug": "floors-walls-materials",
+        "parent_category_name": "",
+        "child_category_id": "floors-walls-materials/floor-wall-tiles",
+        "child_category_name": "Floor Wall Tiles",
+        "child_category_url": "https://www.dohome.co.th/category/floors-walls-materials/floor-wall-tiles",
+        "relative_url": "/category/floors-walls-materials/floor-wall-tiles",
+        "level": 2,
+        "path": "floors-walls-materials/floor-wall-tiles",
+        "children": [
+          {
+            "parent_category_slug": "floors-walls-materials/floor-wall-tiles",
+            "parent_category_name": "",
+            "child_category_id": "floors-walls-materials/floor-wall-tiles/floor-tiles",
+            "child_category_name": "Floor Tiles",
+            "child_category_url": "https://www.dohome.co.th/category/floors-walls-materials/floor-wall-tiles/floor-tiles",
+            "relative_url": "/category/floors-walls-materials/floor-wall-tiles/floor-tiles",
+            "level": 3,
+            "path": "floors-walls-materials/floor-wall-tiles/floor-tiles",
+            "children": [],
+            "is_deepest": true
+          }
+        ],
+        "is_deepest": false
+      }
+    ],
+    "max_depth": 3,
+    "total_descendants": 2,
+    "is_deepest": false
+  },
+  {
+    "category_slug": "furniture-home-decoration",
+    "category_name": "เฟอร์นิเจอร์",
+    "category_url": "https://www.dohome.co.th/category/furniture-home-decoration",
+    "relative_url": "/category/furniture-home-decoration",
+    "level": 1,
+    "path": "เฟอร์นิเจอร์",
+    "children": [
+      {
+        "parent_category_slug": "furniture-home-decoration",
+        "parent_category_name": "",
+        "child_category_id": "furniture-home-decoration/bedroom-furniture",
+        "child_category_name": "ห้องนอน",
+        "child_category_url": "https://www.dohome.co.th/category/furniture-home-decoration/bedroom-furniture",
+        "relative_url": "/category/furniture-home-decoration/bedroom-furniture",
+        "level": 2,
+        "path": "furniture-home-decoration/bedroom-furniture",
+        "children": [],
+        "is_deepest": true
+      }
+    ],
+    "max_depth": 2,
+    "total_descendants": 1,
+    "is_deepest": false
+  },
+  {
+    "category_slug": "tools-hardware",
+    "category_name": "เครื่องมือช่าง",
+    "category_url": "https://www.dohome.co.th/category/tools-hardware",
+    "relative_url": "/category/tools-hardware",
+    "level": 1,
+    "path": "เครื่องมือช่าง",
+    "children": [],
+    "max_depth": 1,
+    "total_descendants": 0,
+    "is_deepest": true
+  }
+]

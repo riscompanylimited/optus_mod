@@ -1,0 +1,225 @@
+{
+  "timestamp": "2025-10-04T20:37:52.705726",
+  "scraper_version": "1.0",
+  "total_categories": 24,
+  "total_products_scraped": 43626,
+  "total_products_expected": 43628,
+  "categories": [
+    {
+      "id": 3,
+      "name": "เครื่องใช้ไฟฟ้า",
+      "url": "https://globalhouse.co.th/category/3",
+      "expected_products": 902,
+      "scraped_products": 927,
+      "status": "success",
+      "file": "เครื่องใช้ไฟฟ้า.json"
+    },
+    {
+      "id": 4,
+      "name": "ทีวีและเครื่องเสียง",
+      "url": "https://globalhouse.co.th/category/4",
+      "expected_products": 132,
+      "scraped_products": 132,
+      "status": "success",
+      "file": "ทีวีและเครื่องเสียง.json"
+    },
+    {
+      "id": 5,
+      "name": "เฟอร์นิเจอร์",
+      "url": "https://globalhouse.co.th/category/5",
+      "expected_products": 2226,
+      "scraped_products": 2226,
+      "status": "success",
+      "file": "เฟอร์นิเจอร์.json"
+    },
+    {
+      "id": 6,
+      "name": "ของใช้และของตกแต่งบ้าน",
+      "url": "https://globalhouse.co.th/category/6",
+      "expected_products": 2204,
+      "scraped_products": 2202,
+      "status": "success",
+      "file": "ของใช้และของตกแต่งบ้าน.json"
+    },
+    {
+      "id": 7,
+      "name": "ห้องน้ำ",
+      "url": "https://globalhouse.co.th/category/7",
+      "expected_products": 3996,
+      "scraped_products": 3996,
+      "status": "success",
+      "file": "ห้องน้ำ.json"
+    },
+    {
+      "id": 8,
+      "name": "ห้องนอน",
+      "url": "https://globalhouse.co.th/category/8",
+      "expected_products": 193,
+      "scraped_products": 193,
+      "status": "success",
+      "file": "ห้องนอน.json"
+    },
+    {
+      "id": 9,
+      "name": "ห้องครัว",
+      "url": "https://globalhouse.co.th/category/9",
+      "expected_products": 3915,
+      "scraped_products": 3915,
+      "status": "success",
+      "file": "ห้องครัว.json"
+    },
+    {
+      "id": 10,
+      "name": "ผลิตภัณฑ์สี",
+      "url": "https://globalhouse.co.th/category/10",
+      "expected_products": 2695,
+      "scraped_products": 2694,
+      "status": "success",
+      "file": "ผลิตภัณฑ์สี.json"
+    },
+    {
+      "id": 11,
+      "name": "โคมไฟและหลอดไฟ",
+      "url": "https://globalhouse.co.th/category/11",
+      "expected_products": 952,
+      "scraped_products": 952,
+      "status": "success",
+      "file": "โคมไฟและหลอดไฟ.json"
+    },
+    {
+      "id": 12,
+      "name": "ไฟฟ้าและอุปกรณ์ไฟฟ้า",
+      "url": "https://globalhouse.co.th/category/12",
+      "expected_products": 825,
+      "scraped_products": 825,
+      "status": "success",
+      "file": "ไฟฟ้าและอุปกรณ์ไฟฟ้า.json"
+    },
+    {
+      "id": 13,
+      "name": "พื้นและผนัง",
+      "url": "https://globalhouse.co.th/category/13",
+      "expected_products": 1432,
+      "scraped_products": 1432,
+      "status": "success",
+      "file": "พื้นและผนัง.json"
+    },
+    {
+      "id": 14,
+      "name": "ถังน้ำ อุปกรณ์ประปา",
+      "url": "https://globalhouse.co.th/category/14",
+      "expected_products": 2198,
+      "scraped_products": 2197,
+      "status": "success",
+      "file": "ถังน้ำ_อุปกรณ์ประปา.json"
+    },
+    {
+      "id": 15,
+      "name": "อุปกรณ์เกษตร และงานสวน",
+      "url": "https://globalhouse.co.th/category/15",
+      "expected_products": 3076,
+      "scraped_products": 3087,
+      "status": "success",
+      "file": "อุปกรณ์เกษตร_และงานสวน.json"
+    },
+    {
+      "id": 16,
+      "name": "เครื่องมือและฮาร์ดแวร์",
+      "url": "https://globalhouse.co.th/category/16",
+      "expected_products": 6262,
+      "scraped_products": 6228,
+      "status": "success",
+      "file": "เครื่องมือและฮาร์ดแวร์.json"
+    },
+    {
+      "id": 17,
+      "name": "ประตูหน้าต่าง",
+      "url": "https://globalhouse.co.th/category/17",
+      "expected_products": 3466,
+      "scraped_products": 3465,
+      "status": "success",
+      "file": "ประตูหน้าต่าง.json"
+    },
+    {
+      "id": 18,
+      "name": "อุปกรณ์จัดเก็บและทำความสะอาด",
+      "url": "https://globalhouse.co.th/category/18",
+      "expected_products": 1128,
+      "scraped_products": 1128,
+      "status": "success",
+      "file": "อุปกรณ์จัดเก็บและทำความสะอาด.json"
+    },
+    {
+      "id": 19,
+      "name": "กีฬาและสันทนาการ",
+      "url": "https://globalhouse.co.th/category/19",
+      "expected_products": 455,
+      "scraped_products": 455,
+      "status": "success",
+      "file": "กีฬาและสันทนาการ.json"
+    },
+    {
+      "id": 20,
+      "name": "อุปกรณ์ซ่อมแซมต่อเติมบ้าน",
+      "url": "https://globalhouse.co.th/category/20",
+      "expected_products": 5019,
+      "scraped_products": 5019,
+      "status": "success",
+      "file": "อุปกรณ์ซ่อมแซมต่อเติมบ้าน.json"
+    },
+    {
+      "id": 1027,
+      "name": "ปูน",
+      "url": "https://globalhouse.co.th/category/1027",
+      "expected_products": 43,
+      "scraped_products": 43,
+      "status": "success",
+      "file": "ปูน.json"
+    },
+    {
+      "id": 1028,
+      "name": "เหล็ก",
+      "url": "https://globalhouse.co.th/category/1028",
+      "expected_products": 564,
+      "scraped_products": 564,
+      "status": "success",
+      "file": "เหล็ก.json"
+    },
+    {
+      "id": 1276,
+      "name": "ของเล่น และแฟชั่น",
+      "url": "https://globalhouse.co.th/category/1276",
+      "expected_products": 1666,
+      "scraped_products": 1666,
+      "status": "success",
+      "file": "ของเล่น_และแฟชั่น.json"
+    },
+    {
+      "id": 1486,
+      "name": "สินค้าอุปโภค บริโภค",
+      "url": "https://globalhouse.co.th/category/1486",
+      "expected_products": 24,
+      "scraped_products": 24,
+      "status": "success",
+      "file": "สินค้าอุปโภค_บริโภค.json"
+    },
+    {
+      "id": 1667,
+      "name": "บริการติดตั้ง",
+      "url": "https://globalhouse.co.th/category/1667",
+      "expected_products": 94,
+      "scraped_products": 95,
+      "status": "success",
+      "file": "บริการติดตั้ง.json"
+    },
+    {
+      "id": 1736,
+      "name": "สัตว์เลี้ยง",
+      "url": "https://globalhouse.co.th/category/1736",
+      "expected_products": 161,
+      "scraped_products": 161,
+      "status": "success",
+      "file": "สัตว์เลี้ยง.json"
+    }
+  ]
+}

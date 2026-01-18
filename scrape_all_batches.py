@@ -213,8 +213,8 @@ def run_scraper(
         # Get return code
         returncode = process.returncode
         
-        # Accept exit code 0 or negative (killed/terminated) if we saw 100% completion
-        if returncode == 0 or (returncode is not None and returncode < 0 and completed_100_percent):
+        # Accept exit codes: 0 (full success), 2 (partial success), or negative (killed) if 100% complete
+        if returncode in [0, 2] or (returncode is not None and returncode < 0 and completed_100_percent):
             # With --no-incremental-save, scraper saves to dummy.json
             # Rename it to include batch number
             retailer_file = dummy_output
@@ -224,7 +224,12 @@ def run_scraper(
                 try:
                     shutil.move(str(retailer_file), str(final_output_file))
                     if verbose:
-                        print(f"      ✅ Scraping completed successfully", flush=True)
+                        if returncode == 0:
+                            print(f"      ✅ Scraping completed successfully (100%)", flush=True)
+                        elif returncode == 2:
+                            print(f"      ✅ Scraping completed with partial success (some URLs failed)", flush=True)
+                        else:
+                            print(f"      ✅ Scraping completed successfully", flush=True)
                         print(f"      💾 Saved to: {final_output_file.name}", flush=True)
                     return True
                 except Exception as e:

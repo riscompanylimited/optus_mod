@@ -603,7 +603,15 @@ def main(
 
                         async def scrape_with_semaphore(url: str) -> Optional[ProductData]:
                             async with semaphore:
-                                product = await extract_product_data(url, wrapper, adw_id, console)
+                                try:
+                                    # Add timeout to prevent hanging on problematic URLs
+                                    product = await asyncio.wait_for(
+                                        extract_product_data(url, wrapper, adw_id, console),
+                                        timeout=timeout + 30  # Extra buffer beyond crawler timeout
+                                    )
+                                except asyncio.TimeoutError:
+                                    console.print(f"[red]⏱️  Timeout scraping {url} (>{timeout + 30}s)[/red]")
+                                    return None
                                 # Add delay between requests
                                 if delay > 0:
                                     await asyncio.sleep(delay)

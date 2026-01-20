@@ -39,6 +39,8 @@ class BoonthavornHandler(BaseCategoryHandler):
         where sku is a numeric ID at the end (e.g., /kohler-1061579)
         """
         urls = []
+        
+        logger.info(f"Extracting products from: {page_url}")
 
         # Method 1: Extract from __NEXT_DATA__ JSON (most reliable for Next.js sites)
         next_data_pattern = r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>'
@@ -47,6 +49,7 @@ class BoonthavornHandler(BaseCategoryHandler):
             try:
                 next_data = json.loads(next_match.group(1))
                 json_urls = self._find_product_urls_in_json(next_data)
+                logger.debug(f"Method 1 (__NEXT_DATA__): Found {len(json_urls)} URLs")
                 urls.extend(json_urls)
             except json.JSONDecodeError:
                 pass
@@ -56,6 +59,7 @@ class BoonthavornHandler(BaseCategoryHandler):
         # Example: /kohler-1061579, /bathroom/kohler-1061579, /tiles/product-123456
         href_pattern = r'href=["\'](/[a-zA-Z0-9\-/_]*[a-zA-Z][a-zA-Z0-9\-]*-\d+)["\']'
         matches = re.findall(href_pattern, html_content)
+        logger.debug(f"Method 2 (href pattern): Found {len(matches)} URLs")
         urls.extend(matches)
 
         # Method 3: Full URL with product pattern
@@ -82,6 +86,10 @@ class BoonthavornHandler(BaseCategoryHandler):
                 if self._is_product_url(normalized):
                     normalized_urls.append(normalized)
                     seen.add(normalized)
+        
+        logger.info(f"Total extracted: {len(normalized_urls)} unique product URLs")
+        if normalized_urls:
+            logger.debug(f"Sample URLs: {normalized_urls[:3]}")
 
         return normalized_urls
 

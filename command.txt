@@ -8,6 +8,9 @@ python scrape_all_batches.py
 python scrape_all_batches.py --retailer dohome
 python scrape_all_batches.py --retailer globalhouse need fix
 python scrape_all_batches.py --retailer homepro doing
+python combine_scraped_results.py
+python download_images_selenium.py
+python extract_features_from_local.py
 
 # Thai Watsadu
 python category_crawler/crawler.py --retailer thaiwatsadu
@@ -15,16 +18,16 @@ python category_crawler/crawler.py --retailer thaiwatsadu
 # HomePro D
 python category_crawler/crawler.py --retailer homepro
 
-# MegaHome DDDD
+# MegaHome DDDD WWW
 python category_crawler/crawler.py --retailer megahome
 
-# Global House DDD
+# Global House DDD WWW
 python category_crawler/crawler.py --retailer globalhouse
 
-# Boonthavorn DDDDD
+# Boonthavorn DDDDD WW
 python category_crawler/crawler.py --retailer boonthavorn
 
-# Dohome D
+# Dohome D W
 python category_crawler/crawler.py --retailer dohome
 
 
@@ -44,3 +47,11 @@ python split_urls.py boonthavorn_all_urls.txt --chunk-size 150 --prefix btv_part
 python run_batches.py --pattern "btv_part/btv_part*.txt" --output-dir btv_part --sleep-between 10 --continue-on-error
 
 python adws/adw_ecommerce_product_scraper.py --urls-file urls.txt --output-file ./results/products10.json
+
+
+splited done
+btv_part 50
+dohome 25
+globalhouse 51
+homepro 211
+megahome 32

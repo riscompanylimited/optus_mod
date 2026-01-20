@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ดอกเจาะคอนกรีต DEWALT DW00708-B1 10x110 มม.",
+    "retailer": "Mega Home",
+    "url": "https://www.megahome.co.th/p/238569",
+    "description": null,
+    "product_key": "84f319ec94f8c549",
+    "current_price": 65.0,
+    "original_price": 110.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DEWALT",
+    "model": "DW00708-B1",
+    "sku": "238569",
+    "category": "ดอกสว่านเจาะคอนกรีต",
+    "volume": null,
+    "dimensions": null,
+    "material": null,
+    "color": null,
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/02/385/238569/1000x1000/10072021_238569$Imagec1.jpg"
+    ],
+    "scraped_at": "2026-01-20T13:47:30.914643"
+  }
+]

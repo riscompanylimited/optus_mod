@@ -111,29 +111,9 @@ def run_scraper(
     ]
     
     # Add retailer-specific settings
-    import subprocess
-    import platform
     if retailer == 'homepro':
         # Homepro needs lower concurrency to avoid browser crashes
         cmd.extend(['--max-concurrent', '3', '--delay', '2.0'])
-        
-        # Kill any orphaned browser processes before starting
-        if platform.system() == 'Windows':
-            try:
-                subprocess.run(['taskkill', '/F', '/IM', 'chrome.exe'], 
-                             capture_output=True, timeout=5)
-                subprocess.run(['taskkill', '/F', '/IM', 'msedge.exe'], 
-                             capture_output=True, timeout=5)
-            except:
-                pass
-        else:
-            try:
-                subprocess.run(['pkill', '-9', 'chrome'], 
-                             capture_output=True, timeout=5)
-                subprocess.run(['pkill', '-9', 'chromium'], 
-                             capture_output=True, timeout=5)
-            except:
-                pass
     
     # Set environment variables for proper encoding and unbuffered output
     import os
@@ -150,6 +130,14 @@ def run_scraper(
         import time
         import threading
         
+        # Calculate maximum allowed time based on number of URLs in the file
+        # Most batches complete in under 10 minutes, so give a reasonable timeout
+        with open(abs_url_file, 'r', encoding='utf-8') as f:
+            num_urls = sum(1 for line in f if line.strip())
+        
+        max_time_per_url = 8  # seconds per URL (150 URLs × 8s = 20 min max)
+        max_total_time = max(600, max_time_per_url * num_urls)  # At least 10 min, or 8s per URL
+        
         process = subprocess.Popen(
             cmd,
             env=env,
@@ -160,6 +148,9 @@ def run_scraper(
             errors='replace',
             bufsize=1
         )
+        
+        # Track start time for total timeout
+        start_time = time.time()
         
         # Flag to track if we've seen 100% completion
         completed_100_percent = False
@@ -173,6 +164,17 @@ def run_scraper(
                 if '100%' in line and 'Scraping products' in line:
                     completed_100_percent = True
                     completion_time = time.time()
+            
+            # Check if we've exceeded total timeout
+            elapsed = time.time() - start_time
+            if elapsed > max_total_time:
+                if verbose:
+                    print(f"\n      ⚠️  Process exceeded maximum time ({max_total_time}s), terminating...", flush=True)
+                process.terminate()
+                time.sleep(2)
+                if process.poll() is None:
+                    process.kill()
+                break
         
         # Close stdout
         process.stdout.close()

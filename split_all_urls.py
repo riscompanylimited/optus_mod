@@ -15,7 +15,7 @@ import math
 # Format: 'retailer_name': chunk_size
 # If a retailer is not listed here, it will use the default chunk size (150)
 RETAILER_CHUNK_SIZES = {
-    'globalhouse': 15,
+    'globalhouse': 150,
     # 'homepro': 50,
     # 'boonthavorn': 100,
     # Add more retailers as needed

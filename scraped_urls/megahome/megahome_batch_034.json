@@ -1,0 +1,27 @@
+[
+  {
+    "name": "ใบตัด SUMO SUPER CUT ใย 2 ชั้น 4 นิ้ว 1X16 มม. สีเขียว",
+    "retailer": "Mega Home",
+    "url": "https://www.megahome.co.th/p/1216192",
+    "description": null,
+    "product_key": "ddb156e8494afddc",
+    "current_price": 14.0,
+    "original_price": 16.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SUMO",
+    "model": null,
+    "sku": "1216192",
+    "category": "แผ่นตัด",
+    "volume": ".02 kg",
+    "dimensions": "10.5 x .1 x 10.5 cm",
+    "material": null,
+    "color": "สีเขียว",
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/161/1216192/1000x1000/09072024_1216192$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/161/1216192/1000x1000/09072024_1216192$Imagec2.jpg"
+    ],
+    "scraped_at": "2026-01-20T15:31:39.248951"
+  }
+]

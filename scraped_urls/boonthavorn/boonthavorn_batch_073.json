@@ -1,0 +1,30 @@
+[
+  {
+    "name": "รางลิ้นชัก 40ซม.423.54.740",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/hafele-1055440",
+    "description": "รางลิ้นชัก HAFELE รุ่น 423.54.740",
+    "product_key": "65a4c738989f2eb4",
+    "current_price": 2420.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "HAFELE",
+    "model": "423",
+    "sku": "1055440",
+    "category": "อุปกรณ์เฟอร์นิเจอร์",
+    "volume": null,
+    "dimensions": "5.1 x 40 x 4.35",
+    "material": "คุณภาพดี",
+    "color": "เหล็ก",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1055440_1055440_1_2189.jpg",
+      "https://www.boonthavorn.com/media/catalog/product/_/p/_product_image_1055440_1055440_1_2189.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/_/p/_product_image_1055440_1055440_2_2190.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/_/p/_product_image_1055440_1055440_4_2192.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1055440_1055440_1_2189.jpg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-01-21T12:57:12.587018"
+  }
+]

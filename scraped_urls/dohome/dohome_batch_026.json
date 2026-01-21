@@ -1,0 +1,54 @@
+[
+  {
+    "name": "POWER MAX หลอดไฟบัฟ LED A60 7 วัตต์ รุ่น SUPER SAVE-GEN2 (Warm White) (แพ็ค 4)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/power-max-led-bulb-7w-w-sps-gen2-p4-10425639",
+    "description": null,
+    "product_key": "ac75826e8e1ac4ea",
+    "current_price": 165.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "POWER MAX",
+    "model": "SUPER SAVE",
+    "sku": "10425639",
+    "category": "โคมไฟและหลอดไฟ",
+    "volume": "0.07 kg",
+    "dimensions": "10.9 x 10.9 x 10.9 cm",
+    "material": "พลาสติก",
+    "color": null,
+    "images": [
+      "http://localhost:3000/logo.svg",
+      "https://www.dohome.co.th/_next/static/media/empty-product.6cc6d807.svg",
+      "https://dh-media.dohome.technology/article-image/products/10425639/product_image/922ca362-88f7-46d1-b74f-a748df4f3a8e.jpg"
+    ],
+    "scraped_at": "2026-01-20T22:00:17.541492"
+  },
+  {
+    "name": "POWER MAX หลอดไฟบัฟ LED A60 7 วัตต์ รุ่น SUPER SAVE-GEN2 (Daylight) (แพ็ค 4)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/power-max-led-bulb-7w-d-sps-gen2-p4-10425638",
+    "description": null,
+    "product_key": "5cf6428a22914189",
+    "current_price": 165.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "POWER MAX",
+    "model": "SUPER SAVE",
+    "sku": "10425638",
+    "category": "โคมไฟและหลอดไฟ",
+    "volume": "0.07 kg",
+    "dimensions": "10.9 x 10.9 x 10.9 cm",
+    "material": "พลาสติก",
+    "color": null,
+    "images": [
+      "http://localhost:3000/logo.svg",
+      "https://www.dohome.co.th/_next/static/media/empty-product.6cc6d807.svg",
+      "https://dh-media.dohome.technology/article-image/products/10425638/product_image/467ee1e6-b430-4a04-86d3-e3a8435d5e98.jpg"
+    ],
+    "scraped_at": "2026-01-20T22:00:17.734972"
+  }
+]

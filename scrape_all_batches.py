@@ -74,6 +74,8 @@ def filter_unscraped_urls(url_file: Path, scraped_urls: Set[str]) -> Tuple[List[
 
 def create_filtered_url_file(urls: List[str], output_file: Path):
     """Create a temporary file with filtered URLs."""
+    # Ensure parent directory exists
+    output_file.parent.mkdir(parents=True, exist_ok=True)
     with open(output_file, 'w', encoding='utf-8') as f:
         f.write('\n'.join(urls))
 

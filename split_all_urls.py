@@ -91,7 +91,7 @@ def split_file(input_file: Path, output_dir: Path, chunk_size: int, prefix: str,
     return num_new_chunks, len(new_urls)
 
 
-def split_all_urls(input_dir: Path, output_base_dir: Path, chunk_size: int = 150, retailer_chunk_sizes: dict = None, verbose: bool = True):
+def split_all_urls(input_dir: Path, output_base_dir: Path, chunk_size: int = 150, retailer_chunk_sizes: dict = None, specific_retailer: str = None, verbose: bool = True):
     """
     Split all *_all_urls.txt files from combined_urls/ folder.
     
@@ -100,6 +100,7 @@ def split_all_urls(input_dir: Path, output_base_dir: Path, chunk_size: int = 150
         output_base_dir: Base directory for split files (default: split_urls/)
         chunk_size: Number of URLs per chunk (default)
         retailer_chunk_sizes: Dict of retailer-specific chunk sizes (e.g., {'globalhouse': 30})
+        specific_retailer: Only process this specific retailer (e.g., 'boonthavorn')
         verbose: Print progress information
     """
     if retailer_chunk_sizes is None:
@@ -110,6 +111,13 @@ def split_all_urls(input_dir: Path, output_base_dir: Path, chunk_size: int = 150
     
     # Find all *_all_urls.txt files
     url_files = sorted(input_dir.glob('*_all_urls.txt'))
+    
+    # Filter by specific retailer if provided
+    if specific_retailer:
+        url_files = [f for f in url_files if f.stem.replace('_all_urls', '') == specific_retailer]
+        if not url_files:
+            print(f"Error: No URL file found for retailer: {specific_retailer}")
+            return
     
     if not url_files:
         print(f"No *_all_urls.txt files found in {input_dir}")
@@ -208,6 +216,12 @@ def main():
         action='store_true',
         help='Suppress progress output'
     )
+    parser.add_argument(
+        '--retailer',
+        type=str,
+        default=None,
+        help='Only process this specific retailer (e.g., boonthavorn, homepro)'
+    )
     
     args = parser.parse_args()
     
@@ -226,6 +240,7 @@ def main():
         output_base_dir=args.output_dir,
         chunk_size=args.chunk_size,
         retailer_chunk_sizes=retailer_chunk_sizes,
+        specific_retailer=args.retailer,
         verbose=not args.quiet
     )
 

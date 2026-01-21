@@ -108,8 +108,38 @@ class DoHomeHandler(BaseCategoryHandler):
 
         return True
 
-    async def _fetch_page(self, url: str):
-        """Override fetch to add longer wait times for DoHome's slow-loading products."""
+    async def crawl_category(self, category, existing_urls=None):
+        """Override crawl_category to handle DoHome's infinite scroll instead of pagination.
+        
+        DoHome doesn't use traditional pagination - products load as you scroll down.
+        This method scrolls continuously until all products are loaded.
+        """
+        if existing_urls is None:
+            existing_urls = set()
+
+        all_urls = []
+        seen_urls = set(existing_urls)
+
+        logger.info(f"Starting infinite scroll crawl for category: {category.category_name} ({category.category_url})")
+
+        # Fetch the category page with infinite scroll
+        html_content = await self._fetch_page_with_infinite_scroll(category.category_url)
+
+        if not html_content:
+            logger.error(f"Failed to fetch category page: {category.category_name}")
+            return []
+
+        # Extract all product URLs from the fully loaded page
+        urls = await self.extract_product_urls(html_content, category.category_url)
+        new_urls = [url for url in urls if url not in seen_urls]
+        all_urls.extend(new_urls)
+        seen_urls.update(new_urls)
+
+        logger.info(f"Completed category '{category.category_name}': {len(all_urls)} total products found")
+        return all_urls
+
+    async def _fetch_page_with_infinite_scroll(self, url: str):
+        """Fetch DoHome page with infinite scroll to load all products."""
         if not self.crawler:
             logger.error("No crawler instance available")
             return None
@@ -126,7 +156,133 @@ class DoHomeHandler(BaseCategoryHandler):
                     CrawlerRunConfig = None
                     CacheMode = None
 
-            # Extended wait time for DoHome - products load slowly via JavaScript
+            # Infinite scroll JS code - keeps scrolling until no new products load
+            js_code = """
+(async () => {
+    console.log('Starting DoHome infinite scroll...');
+    
+    // Add a marker to track completion
+    window.doHomeScrollComplete = false;
+    
+    // Initial wait for page structure
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    
+    // Wait for initial products to appear
+    let waitTime = 0;
+    const maxInitialWait = 15000;
+    while (waitTime < maxInitialWait) {
+        const productLinks = document.querySelectorAll('a[href*="/product/"]');
+        if (productLinks.length > 0) {
+            console.log(`Initial products loaded: ${productLinks.length}`);
+            break;
+        }
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        waitTime += 1000;
+    }
+    
+    // Infinite scroll: keep scrolling until no new products appear
+    let previousProductCount = 0;
+    let currentProductCount = document.querySelectorAll('a[href*="/product/"]').length;
+    let noNewProductsCount = 0;
+    const maxScrollAttempts = 200; // Increased safety limit
+    let scrollAttempts = 0;
+    
+    console.log(`Starting with ${currentProductCount} products`);
+    
+    while (scrollAttempts < maxScrollAttempts && noNewProductsCount < 5) {
+        // Aggressive scrolling - scroll to bottom multiple times
+        for (let i = 0; i < 3; i++) {
+            window.scrollTo(0, document.body.scrollHeight);
+            await new Promise(resolve => setTimeout(resolve, 500));
+        }
+        
+        console.log(`Scroll attempt ${scrollAttempts + 1}, height: ${document.body.scrollHeight}`);
+        
+        // Wait longer for new products to load (DoHome is slow)
+        await new Promise(resolve => setTimeout(resolve, 4000));
+        
+        // Scroll one more time after waiting
+        window.scrollTo(0, document.body.scrollHeight);
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        // Check if new products appeared
+        previousProductCount = currentProductCount;
+        currentProductCount = document.querySelectorAll('a[href*="/product/"]').length;
+        
+        if (currentProductCount > previousProductCount) {
+            console.log(`New products loaded: ${currentProductCount - previousProductCount} (total: ${currentProductCount})`);
+            noNewProductsCount = 0;
+        } else {
+            noNewProductsCount++;
+            console.log(`No new products (attempt ${noNewProductsCount}/5)`);
+        }
+        
+        scrollAttempts++;
+    }
+    
+    console.log(`Finished scrolling after ${scrollAttempts} attempts. Total products: ${currentProductCount}`);
+    
+    // Final aggressive scroll and wait
+    for (let i = 0; i < 5; i++) {
+        window.scrollTo(0, document.body.scrollHeight);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+    
+    // Mark as complete
+    window.doHomeScrollComplete = true;
+    console.log('DoHome scroll complete flag set');
+})();
+            """
+
+            if CrawlerRunConfig:
+                config_kwargs = {
+                    'js_code': js_code,
+                    'wait_for': "() => window.doHomeScrollComplete === true",  # Wait for scroll completion
+                    'page_timeout': 180000,  # 3 minutes timeout for infinite scroll
+                    'delay_before_return_html': 2.0,  # Short delay after wait condition is met
+                }
+                if CacheMode:
+                    config_kwargs['cache_mode'] = CacheMode.BYPASS
+
+                config = CrawlerRunConfig(**config_kwargs)
+                result = await self.crawler.arun(url=url, config=config)
+                logger.info(f"Infinite scroll result - success: {result.success}, HTML length: {len(result.html) if result.html else 0}")
+            else:
+                logger.info(f"CrawlerRunConfig not available, using js_code directly")
+                result = await self.crawler.arun(url=url, js_code=js_code)
+
+            if result.success:
+                return result.html
+            else:
+                logger.warning(f"Failed to fetch {url}: {getattr(result, 'error_message', 'Unknown error')}")
+                return None
+
+        except Exception as e:
+            logger.error(f"Error fetching {url}: {e}")
+            return None
+
+    async def _fetch_page(self, url: str):
+        """Override fetch to add longer wait times for DoHome's slow-loading products.
+        
+        Note: This method is kept for compatibility but DoHome uses _fetch_page_with_infinite_scroll instead.
+        """
+        if not self.crawler:
+            logger.error("No crawler instance available")
+            return None
+
+        try:
+            # Import required classes
+            try:
+                from crawl4ai import CrawlerRunConfig, CacheMode
+            except ImportError:
+                try:
+                    from crawl4ai.crawler_strategy import CrawlerRunConfig
+                    CacheMode = None
+                except ImportError:
+                    CrawlerRunConfig = None
+                    CacheMode = None
+
+            # Basic scroll code for single page
             js_code = """
 (async () => {
     // Initial wait for page structure

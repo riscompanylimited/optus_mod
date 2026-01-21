@@ -2,9 +2,25 @@ python adws/adw_ecommerce_product_scraper.py --urls-file test_urls.txt --output-
 
 C:\Users\kanat\Downloads\pricehawk_temp\scrape\optus_copy
 
-python combine_urls.py
+Megahome        127       Done + Feat
+globalhouse     173       Done + Feat
+Boonthavorn     123       Done + Feat
+Dohome          70
+HomePro         427
+
+need
+btv finish
+need to combined new globalhouse
+need to scrape detail new homepro
+python scrape_all_batches.py --retailer megahome
+python scrape_all_batches.py --retailer dohome done
+python scrape_all_batches.py --retailer globalhouse
+
+python combine_urls.py  *pending for เหล็ก globalhouse
 python split_all_urls.py
 python scrape_all_batches.py
+python scrape_all_batches.py --retailer boonthavorn
+python scrape_all_batches.py --retailer megahome
 python scrape_all_batches.py --retailer dohome
 python scrape_all_batches.py --retailer globalhouse need fix
 python scrape_all_batches.py --retailer homepro doing
@@ -18,16 +34,16 @@ python category_crawler/crawler.py --retailer thaiwatsadu
 # HomePro D
 python category_crawler/crawler.py --retailer homepro
 
-# MegaHome DDDD WWW
+# MegaHome DDDD WWW S
 python category_crawler/crawler.py --retailer megahome
 
-# Global House DDD WWW
+# Global House DDD WWW SSS
 python category_crawler/crawler.py --retailer globalhouse
 
-# Boonthavorn DDDDD WW
+# Boonthavorn DDDDD WWW S
 python category_crawler/crawler.py --retailer boonthavorn
 
-# Dohome D W
+# Dohome D W S
 python category_crawler/crawler.py --retailer dohome
 
 
@@ -49,9 +65,3 @@ python run_batches.py --pattern "btv_part/btv_part*.txt" --output-dir btv_part -
 python adws/adw_ecommerce_product_scraper.py --urls-file urls.txt --output-file ./results/products10.json
 
 
-splited done
-btv_part 50
-dohome 25
-globalhouse 51
-homepro 211
-megahome 32

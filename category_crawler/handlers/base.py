@@ -170,15 +170,33 @@ class BaseCategoryHandler(ABC):
             await asyncio.sleep(self.delay_between_pages)
 
             page_url = self.get_page_url(category.category_url, page)
-            html_content = await self._fetch_page(page_url)
+            
+            # Retry logic for empty pages
+            max_retries = 2
+            new_urls = []
+            
+            for attempt in range(max_retries + 1):
+                html_content = await self._fetch_page(page_url)
 
-            if not html_content:
-                logger.warning(f"Failed to fetch page {page}")
-                consecutive_empty_pages += 1
-                continue
+                if not html_content:
+                    logger.warning(f"Failed to fetch page {page} (attempt {attempt + 1}/{max_retries + 1})")
+                    if attempt < max_retries:
+                        await asyncio.sleep(2)  # Wait before retry
+                        continue
+                    consecutive_empty_pages += 1
+                    break
 
-            urls = await self.extract_product_urls(html_content, page_url)
-            new_urls = [url for url in urls if url not in seen_urls]
+                urls = await self.extract_product_urls(html_content, page_url)
+                new_urls = [url for url in urls if url not in seen_urls]
+
+                # If we got products, break retry loop
+                if new_urls:
+                    break
+                
+                # If empty and not last attempt, retry with warning
+                if attempt < max_retries:
+                    logger.warning(f"Page {page} returned 0 products (attempt {attempt + 1}/{max_retries + 1}), retrying...")
+                    await asyncio.sleep(2)
 
             if not new_urls:
                 consecutive_empty_pages += 1

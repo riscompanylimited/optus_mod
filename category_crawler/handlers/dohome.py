@@ -161,15 +161,14 @@ class DoHomeHandler(BaseCategoryHandler):
 (async () => {
     console.log('Starting DoHome infinite scroll...');
     
-    // Add a marker to track completion
     window.doHomeScrollComplete = false;
     
-    // Initial wait for page structure
+    // Initial wait
     await new Promise(resolve => setTimeout(resolve, 3000));
     
-    // Wait for initial products to appear
+    // Wait for initial products
     let waitTime = 0;
-    const maxInitialWait = 15000;
+    const maxInitialWait = 10000;
     while (waitTime < maxInitialWait) {
         const productLinks = document.querySelectorAll('a[href*="/product/"]');
         if (productLinks.length > 0) {
@@ -180,29 +179,32 @@ class DoHomeHandler(BaseCategoryHandler):
         waitTime += 1000;
     }
     
-    // Infinite scroll: keep scrolling until no new products appear
+    // Slow incremental scroll - load products as we scroll
     let previousProductCount = 0;
     let currentProductCount = document.querySelectorAll('a[href*="/product/"]').length;
     let noNewProductsCount = 0;
-    const maxScrollAttempts = 200; // Increased safety limit
-    let scrollAttempts = 0;
+    const maxAttempts = 100;
+    let attempts = 0;
     
     console.log(`Starting with ${currentProductCount} products`);
     
-    while (scrollAttempts < maxScrollAttempts && noNewProductsCount < 5) {
-        // Aggressive scrolling - scroll to bottom multiple times
-        for (let i = 0; i < 3; i++) {
-            window.scrollTo(0, document.body.scrollHeight);
-            await new Promise(resolve => setTimeout(resolve, 500));
+    while (attempts < maxAttempts && noNewProductsCount < 7) {
+        // Scroll incrementally to trigger lazy load
+        const currentScroll = window.pageYOffset;
+        const scrollHeight = document.body.scrollHeight;
+        const viewportHeight = window.innerHeight;
+        
+        // Scroll by viewport height
+        window.scrollBy(0, viewportHeight);
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // If near bottom, scroll to absolute bottom
+        if (window.pageYOffset + viewportHeight >= scrollHeight - 200) {
+            window.scrollTo(0, scrollHeight);
+            await new Promise(resolve => setTimeout(resolve, 2000));
         }
         
-        console.log(`Scroll attempt ${scrollAttempts + 1}, height: ${document.body.scrollHeight}`);
-        
-        // Wait longer for new products to load (DoHome is slow)
-        await new Promise(resolve => setTimeout(resolve, 4000));
-        
-        // Scroll one more time after waiting
-        window.scrollTo(0, document.body.scrollHeight);
+        // Wait for new products to load
         await new Promise(resolve => setTimeout(resolve, 2000));
         
         // Check if new products appeared
@@ -210,43 +212,39 @@ class DoHomeHandler(BaseCategoryHandler):
         currentProductCount = document.querySelectorAll('a[href*="/product/"]').length;
         
         if (currentProductCount > previousProductCount) {
-            console.log(`New products loaded: ${currentProductCount - previousProductCount} (total: ${currentProductCount})`);
+            console.log(`+${currentProductCount - previousProductCount} products (total: ${currentProductCount})`);
             noNewProductsCount = 0;
         } else {
             noNewProductsCount++;
-            console.log(`No new products (attempt ${noNewProductsCount}/5)`);
+            console.log(`No new products (${noNewProductsCount}/7)`);
         }
         
-        scrollAttempts++;
+        attempts++;
     }
     
-    console.log(`Finished scrolling after ${scrollAttempts} attempts. Total products: ${currentProductCount}`);
+    console.log(`Finished: ${currentProductCount} products after ${attempts} attempts`);
     
-    // Final aggressive scroll and wait
-    for (let i = 0; i < 5; i++) {
-        window.scrollTo(0, document.body.scrollHeight);
-        await new Promise(resolve => setTimeout(resolve, 1000));
-    }
+    // Final scroll
+    window.scrollTo(0, document.body.scrollHeight);
+    await new Promise(resolve => setTimeout(resolve, 1000));
     
-    // Mark as complete
     window.doHomeScrollComplete = true;
-    console.log('DoHome scroll complete flag set');
 })();
             """
 
             if CrawlerRunConfig:
                 config_kwargs = {
                     'js_code': js_code,
-                    'wait_for': "() => window.doHomeScrollComplete === true",  # Wait for scroll completion
-                    'page_timeout': 180000,  # 3 minutes timeout for infinite scroll
-                    'delay_before_return_html': 2.0,  # Short delay after wait condition is met
+                    'wait_for': "() => window.doHomeScrollComplete === true",
+                    'page_timeout': 120000,  # 2 minutes timeout
+                    'delay_before_return_html': 1.0,
                 }
                 if CacheMode:
                     config_kwargs['cache_mode'] = CacheMode.BYPASS
 
                 config = CrawlerRunConfig(**config_kwargs)
                 result = await self.crawler.arun(url=url, config=config)
-                logger.info(f"Infinite scroll result - success: {result.success}, HTML length: {len(result.html) if result.html else 0}")
+                logger.info(f"Infinite scroll - success: {result.success}, HTML length: {len(result.html) if result.html else 0}")
             else:
                 logger.info(f"CrawlerRunConfig not available, using js_code directly")
                 result = await self.crawler.arun(url=url, js_code=js_code)

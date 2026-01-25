@@ -247,15 +247,15 @@ class BaseCategoryHandler(ABC):
             js_code = """
 (async () => {
     // Wait for initial page load
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 3000));
     
     // Quick scroll to trigger lazy load
     window.scrollTo(0, document.body.scrollHeight);
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise(resolve => setTimeout(resolve, 3000));
     
     // Scroll back to top
     window.scrollTo(0, 0);
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise(resolve => setTimeout(resolve, 1500));
 })();
             """
 

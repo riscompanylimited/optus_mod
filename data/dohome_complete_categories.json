@@ -1,14 +1,14 @@
 [
   {
-    "parent_category_slug": "other-products/automotive/safety-equipment",
-    "parent_category_name": "กล่อง",
-    "child_category_id": "tools-hardware/hand-tools/other-tools/tool-storage-equipment",
-    "child_category_name": "paint",
-    "child_category_url": "https://www.dohome.co.th/category/construction-materials/paint-accessories/paint-accessories",
-    "relative_url": "category/tools-hardware/hand-tools/other-tools/tool-storage-equipment",
-    "level": 4,
-    "path": "tools-hardware/hand-tools/other-tools/tool-storage-equipment",
-    "children": [],
-    "is_deepest": true
-  }
+  "parent_category_slug": "furniture-home-decoration/multipurpose-furniture/storage-shelves-cabinets",
+  "parent_category_name": "ชั้นวางและตู้เก็บของ",
+  "child_category_id": "furniture-home-decoration/multipurpose-furniture/storage-shelves-cabinets/drawers",
+  "child_category_name": "ตู้ลิ้นชัก",
+  "child_category_url": "https://www.dohome.co.th/category/furniture-home-decoration/multipurpose-furniture/storage-shelves-cabinets/drawers",
+  "relative_url": "/category/furniture-home-decoration/multipurpose-furniture/storage-shelves-cabinets/drawers",
+  "level": 4,
+  "path": "furniture-home-decoration/multipurpose-furniture/storage-shelves-cabinets/drawers",
+  "children": [],
+  "is_deepest": true
+}
 ]

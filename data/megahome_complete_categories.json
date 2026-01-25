@@ -1,13 +1,14 @@
 [
   {
-    "category_code": "CON",
-    "category_name": "ฉาก",
-    "category_url": "https://www.megahome.co.th/c/TOO0210",
-    "relative_url": "/c/TOO0210",
-    "level": 1,
-    "path": "ฉาก",
+    "parent_category_code": "PAI01",
+    "parent_category_name": "สีทาอาคาร",
+    "child_category_code": "PAI0101",
+    "child_category_name": "สีน้ำทาภายนอก",
+    "child_category_url": "https://www.megahome.co.th/c/PAI0101",
+    "relative_url": "/c/PAI0101",
+    "level": 3,
+    "path": "PAI/PAI01/PAI0101",
     "children": [],
-    "max_depth": 3,
     "is_deepest": true
   }
 ]

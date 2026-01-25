@@ -1,0 +1,35 @@
+[
+  {
+    "name": "สีน้ำทาภายใน ชนิดกึ่งเงา RTB SILITEX CARE BASE C สีขาว 9 ลิตร",
+    "retailer": "HomePro",
+    "url": "https://www.homepro.co.th/p/1278033",
+    "description": null,
+    "product_key": "8fe562c766be4934",
+    "current_price": 1590.0,
+    "original_price": 2299.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "RTB",
+    "model": "SILITEX",
+    "sku": "1278033",
+    "category": "สีและอุปกรณ์ทาสี",
+    "volume": "9 ลิตร",
+    "dimensions": "27.5 x 9 x 27 cm",
+    "material": "ACRYLIC",
+    "color": "ขาว",
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/780/1278033/447x447/30052025_1278033$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/780/1278033/447x447/30052025_1278033$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/780/1278033/447x447/30052025_1278033$Imagec6.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/780/1278033/1000x1000/30052025_1278033$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/780/1278033/1000x1000/30052025_1278033$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/780/1278033/1000x1000/30052025_1278033$Imagec6.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/10/480/1048074/447x447/14102024_1048074$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/11/556/1155670/447x447/10072021_1155670$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/11/113/1111313/447x447/10072021_1111313$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/952/1295259/447x447/09062025_1295259$Imagec1.jpg"
+    ],
+    "scraped_at": "2026-01-25T09:24:00.058835"
+  }
+]

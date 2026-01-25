@@ -424,26 +424,44 @@ class Crawl4AIWrapper:
                         css_selector=css_selector or "body",
                         simulate_user=self.config.simulate_user,
                         override_navigator=True,
+                        page_timeout=45000,  # 45 second hard timeout for page load
                     )
-                    crawl_result = await self.crawler.arun(url=url, config=run_config)
+                    # Wrap arun with asyncio timeout to catch frozen pages
+                    try:
+                        crawl_result = await asyncio.wait_for(
+                            self.crawler.arun(url=url, config=run_config),
+                            timeout=60  # 60 second total timeout
+                        )
+                    except asyncio.TimeoutError:
+                        logger.error(f"Page load timeout for {url} - freezing detected")
+                        result.error_message = "Page load timeout - likely frozen"
+                        continue
                 else:
                     # Fallback for older versions or non-browser mode
-                    crawl_result = await self.crawler.arun(
-                        url=url,
-                        word_count_threshold=self.config.min_content_length,
-                        extraction_strategy=extraction_strategy,
-                        bypass_cache=False,
-                        js_code=js_scroll_code if self.config.use_browser else None,
-                        wait_for=wait_for or ("""
-                        () => document.readyState === 'complete' &&
-                        document.body && document.body.innerText.length > 100
-                        """ if self.config.use_browser else None),
-                        css_selector=css_selector or ("""
-                        body
-                        """ if self.config.use_browser else None),
-                        simulate_user=self.config.simulate_user,
-                        override_navigator=True,
-                    )
+                    try:
+                        crawl_result = await asyncio.wait_for(
+                            self.crawler.arun(
+                                url=url,
+                                word_count_threshold=self.config.min_content_length,
+                                extraction_strategy=extraction_strategy,
+                                bypass_cache=False,
+                                js_code=js_scroll_code if self.config.use_browser else None,
+                                wait_for=wait_for or ("""
+                                () => document.readyState === 'complete' &&
+                                document.body && document.body.innerText.length > 100
+                                """ if self.config.use_browser else None),
+                                css_selector=css_selector or ("""
+                                body
+                                """ if self.config.use_browser else None),
+                                simulate_user=self.config.simulate_user,
+                                override_navigator=True,
+                            ),
+                            timeout=60  # 60 second total timeout
+                        )
+                    except asyncio.TimeoutError:
+                        logger.error(f"Page load timeout for {url} - freezing detected")
+                        result.error_message = "Page load timeout - likely frozen"
+                        continue
 
                 if crawl_result.success:
                     result.success = True

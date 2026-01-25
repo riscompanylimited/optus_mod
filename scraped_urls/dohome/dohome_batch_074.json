@@ -1,0 +1,53 @@
+[
+  {
+    "name": "NASCO สะดืออ่างล้างหน้า แบบดึงล็อค รุ่น FP-6401-SP",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/pull-lock-washbasin-navel-fp-6401-sp-10381535",
+    "description": null,
+    "product_key": "9d7af59ce3d87857",
+    "current_price": 279.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NASCO",
+    "model": "FP-6401-SP",
+    "sku": "10381535",
+    "category": "ห้องน้ำและอุปกรณ์",
+    "volume": "0.2 kg",
+    "dimensions": "12 x 6 x 17 cm",
+    "material": "ทองเหลืองชุปโครเมี่ยม",
+    "color": "โครเมี่ยม",
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10381535/images/9cabd9a9-213a-477f-b065-980acf85a4c3/10381535_ea_p3.jpg"
+    ],
+    "scraped_at": "2026-01-25T05:25:14.798128"
+  },
+  {
+    "name": "HEAP โซฟาเบด หนัง 1.80 เมตร รุ่น PORTER สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/pu-leather-sofa-bed-no-porter-brown-10310315",
+    "description": null,
+    "product_key": "6ca80263aefe24e5",
+    "current_price": 6890.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "HEAP",
+    "model": "Porter",
+    "sku": "10310315",
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "36 kg",
+    "dimensions": "98 x 180 x 36 cm",
+    "material": "ไม้ และ หนัง",
+    "color": "น้ำตาล",
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10310315/images/f60730fb-ecfc-4c51-b1e6-14b0fc4b5bdb/10310315_ab_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10310315/images/727279e2-47f8-4f1f-986e-64abeaf2fee2/10310315_ab_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10310315/images/569d727d-c031-415a-8555-72f3e6b7a899/10310315_ab_1200_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10310315/images/4f0b76be-9e14-41e7-a6c2-60961f0b4d3d/10310315-makeover-1.jpg"
+    ],
+    "scraped_at": "2026-01-25T05:25:14.819144"
+  }
+]

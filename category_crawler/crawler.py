@@ -199,18 +199,29 @@ async def crawl_retailer(
             logger.info(f"\n[{i}/{len(categories)}] Processing: {category.category_name}")
             logger.info(f"  Path: {category.path}")
             logger.info(f"  URL: {category.category_url}")
+            
+            # Prepare category file for incremental saves
+            safe_name = str(category.category_id).replace('/', '_').replace('\\', '_')
+            safe_name = ''.join(c if c.isalnum() or c in '-_' else '_' for c in safe_name)
+            category_file = output_dir / f"{safe_name}.txt"
+            
+            # Define callback for incremental saves during crawl
+            async def save_progress(urls_batch):
+                """Save progress incrementally during large category crawls."""
+                with open(category_file, 'w', encoding='utf-8') as f:
+                    for url in sorted(urls_batch):
+                        f.write(url + '\n')
+                logger.debug(f"  💾 Saved {len(urls_batch)} URLs to checkpoint")
+            
+            # Attach callback to category object
+            category._save_callback = save_progress
 
             try:
                 urls = await handler.crawl_category(category, existing_urls=all_urls)
                 new_count = len(urls)
 
-                # Save to individual category file
+                # Final save to individual category file
                 if urls:
-                    # Create safe filename from category name/id
-                    safe_name = str(category.category_id).replace('/', '_').replace('\\', '_')
-                    safe_name = ''.join(c if c.isalnum() or c in '-_' else '_' for c in safe_name)
-                    category_file = output_dir / f"{safe_name}.txt"
-
                     with open(category_file, 'w', encoding='utf-8') as f:
                         for url in sorted(urls):
                             f.write(url + '\n')

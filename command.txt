@@ -13,25 +13,24 @@ btv finish
 need to combined new globalhouse
 need to scrape detail new homepro
 
-python scrape_all_batches.py --retailer megahome
-python scrape_all_batches.py --retailer dohome
-python scrape_all_batches.py --retailer globalhouse
-python scrape_all_batches.py --retailer boonthavorn
-python scrape_all_batches.py --retailer homepro
 
+python category_crawler/crawler.py --retailer boonthavorn
+python category_crawler/crawler.py --retailer dohome
+python category_crawler/crawler.py --retailer globalhouse
+python category_crawler/crawler.py --retailer homepro
 python category_crawler/crawler.py --retailer megahome
 
-
-python combine_urls.py  *pending for เหล็ก globalhouse
+python combine_urls.py
 python split_all_urls.py
+
 python scrape_all_batches.py
 python scrape_all_batches.py --retailer boonthavorn
-python scrape_all_batches.py --retailer megahome
 python scrape_all_batches.py --retailer dohome
-python scrape_all_batches.py --retailer globalhouse need fix
-python scrape_all_batches.py --retailer homepro doing
+python scrape_all_batches.py --retailer globalhouse
+python scrape_all_batches.py --retailer homepro
+python scrape_all_batches.py --retailer megahome
 
-python combine_scraped_results.py 
+python combine_scraped_results.py
 python download_images_selenium.py
 
 python extract_features_from_local.py --retailer globalhouse

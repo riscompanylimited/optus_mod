@@ -206,6 +206,13 @@ class BaseCategoryHandler(ABC):
                 seen_urls.update(new_urls)
 
             logger.info(f"Page {page}/{total_pages}: Found {len(new_urls)} new products (Total: {len(all_urls)})")
+            
+            # Incremental save every 10 pages to prevent memory buildup
+            if page % 10 == 0:
+                logger.info(f"💾 Memory checkpoint at page {page} - {len(all_urls)} products collected")
+                # Trigger callback if crawler provided one
+                if hasattr(category, '_save_callback') and category._save_callback:
+                    await category._save_callback(list(all_urls))
 
         logger.info(f"Completed category '{category.category_name}': {len(all_urls)} total products")
         return all_urls

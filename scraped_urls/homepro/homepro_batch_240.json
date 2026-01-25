@@ -1,0 +1,35 @@
+[
+  {
+    "name": "แก๊สกระป๋อง SUPER GAS PRV แพ็ก 3 กระป๋อง",
+    "retailer": "HomePro",
+    "url": "https://www.homepro.co.th/p/1263018",
+    "description": null,
+    "product_key": "37b03df75c85450d",
+    "current_price": 135.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SUPER GAS",
+    "model": null,
+    "sku": "1263018",
+    "category": "เตาแก๊ส",
+    "volume": null,
+    "dimensions": "6.8 x 6.8 x 20 cm",
+    "material": null,
+    "color": "ฟ้า",
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/1000x1000/28112024_1263018$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/447x447/28112024_1263018$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/447x447/28112024_1263018$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/447x447/28112024_1263018$Imagec3.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/447x447/28112024_1263018$Imagec4.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/447x447/28112024_1263018$Imagep1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/1000x1000/28112024_1263018$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/1000x1000/28112024_1263018$Imagec3.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/1000x1000/28112024_1263018$Imagec4.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/630/1263018/1000x1000/28112024_1263018$Imagep1.jpg"
+    ],
+    "scraped_at": "2026-01-25T09:19:28.223307"
+  }
+]

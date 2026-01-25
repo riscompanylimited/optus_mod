@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ลูกล้อไนลอนคู่ TMC สกรูหมุน ไม่มีเบรก 1.5 นิ้ว สีดำ",
+    "retailer": "Mega Home",
+    "url": "https://www.megahome.co.th/p/249697",
+    "description": null,
+    "product_key": "8392c4f4f6a5c39c",
+    "current_price": 49.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TMC",
+    "model": null,
+    "sku": "249697",
+    "category": "ลูกล้อ",
+    "volume": ".39 kg",
+    "dimensions": "5 x 4.5 x 7 cm",
+    "material": "ไนล่อน",
+    "color": "ดำ",
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/02/496/249697/1000x1000/10072021_249697$Imagec1.jpg"
+    ],
+    "scraped_at": "2026-01-25T11:53:56.419230"
+  }
+]

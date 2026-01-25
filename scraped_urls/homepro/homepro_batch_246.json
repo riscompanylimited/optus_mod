@@ -1,0 +1,35 @@
+[
+  {
+    "name": "มือจับ VECO PHB16W164AB 160 มม. สีทองเหลืองรมดำ",
+    "retailer": "HomePro",
+    "url": "https://www.homepro.co.th/p/248959",
+    "description": null,
+    "product_key": "0ecd4bae2aa0ca0e",
+    "current_price": 419.0,
+    "original_price": 439.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "VECO",
+    "model": null,
+    "sku": "248959",
+    "category": "มือจับประตู",
+    "volume": "160MM",
+    "dimensions": "16 x 4 x 2.5 cm",
+    "material": "เหล็ก",
+    "color": "ทองเหลืองรมดำ",
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/02/489/248959/447x447/10072021_248959$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/02/489/248959/1000x1000/10072021_248959$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/10/480/1048074/447x447/14102024_1048074$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/11/556/1155670/447x447/10072021_1155670$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/11/113/1111313/447x447/10072021_1111313$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/952/1295259/447x447/09062025_1295259$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/11/430/1143071/447x447/19022025_1143071$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/088/1308825/447x447/08122025_1308825$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/11/113/1111314/447x447/16122024_1111314$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/11/113/1111307/447x447/13082025_1111307$Imagec1.jpg"
+    ],
+    "scraped_at": "2026-01-25T09:36:28.295700"
+  }
+]

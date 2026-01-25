@@ -1,0 +1,35 @@
+[
+  {
+    "name": "กาวร้อน SQ 20 ก.",
+    "retailer": "HomePro",
+    "url": "https://www.homepro.co.th/p/285959",
+    "description": null,
+    "product_key": "5b62bd7b7927907e",
+    "current_price": 39.0,
+    "original_price": 45.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SQ",
+    "model": null,
+    "sku": "285959",
+    "category": "กาว",
+    "volume": null,
+    "dimensions": "7.5 x 3 x 16 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/02/859/285959/447x447/01032023_285959$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/02/859/285959/447x447/01032023_285959$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/02/859/285959/1000x1000/01032023_285959$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/02/859/285959/1000x1000/01032023_285959$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/161/16193/447x447/04092025_16193$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/161/16195/447x447/04092025_16195$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/189/18989/447x447/30042024_18989$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/189/18991/447x447/10052024_18991$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/189/18999/447x447/10072021_18999$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/190/19002/447x447/10072021_19002$Imagec1.jpg"
+    ],
+    "scraped_at": "2026-01-25T20:14:51.667300"
+  }
+]

@@ -243,27 +243,16 @@ class BaseCategoryHandler(ABC):
                     CrawlerRunConfig = None
                     CacheMode = None
 
-            # Enhanced JS wait for page load - handles React/Next.js sites
+            # Lightweight JS for category pages - just basic load wait
             js_code = """
 (async () => {
-    // Initial wait for hydration
-    await new Promise(resolve => setTimeout(resolve, 3000));
-
-    // Scroll incrementally to load lazy content
-    const scrollHeight = document.body.scrollHeight;
-    const viewportHeight = window.innerHeight;
-    let currentPosition = 0;
-
-    while (currentPosition < scrollHeight) {
-        currentPosition += viewportHeight * 0.5;
-        window.scrollTo(0, currentPosition);
-        await new Promise(resolve => setTimeout(resolve, 500));
-    }
-
-    // Scroll to bottom and wait
+    // Wait for initial page load
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    // Quick scroll to trigger lazy load
     window.scrollTo(0, document.body.scrollHeight);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
     // Scroll back to top
     window.scrollTo(0, 0);
     await new Promise(resolve => setTimeout(resolve, 500));
@@ -273,6 +262,7 @@ class BaseCategoryHandler(ABC):
             if CrawlerRunConfig:
                 config_kwargs = {
                     'js_code': js_code,
+                    'page_timeout': 20000,  # 20 second page timeout
                     'wait_for': "() => document.readyState === 'complete'",
                 }
                 # Use CacheMode.BYPASS if available (new API)
@@ -280,11 +270,15 @@ class BaseCategoryHandler(ABC):
                     config_kwargs['cache_mode'] = CacheMode.BYPASS
 
                 config = CrawlerRunConfig(**config_kwargs)
-                result = await self.crawler.arun(url=url, config=config)
+                # Add timeout to prevent hanging
+                result = await asyncio.wait_for(
+                    self.crawler.arun(url=url, config=config),
+                    timeout=25  # 25 second total timeout
+                )
             else:
-                result = await self.crawler.arun(
-                    url=url,
-                    js_code=js_code,
+                result = await asyncio.wait_for(
+                    self.crawler.arun(url=url, js_code=js_code),
+                    timeout=25  # 25 second total timeout
                 )
 
             if result.success:
@@ -293,6 +287,9 @@ class BaseCategoryHandler(ABC):
                 logger.warning(f"Failed to fetch {url}: {getattr(result, 'error_message', 'Unknown error')}")
                 return None
 
+        except asyncio.TimeoutError:
+            logger.error(f"Timeout fetching {url} - page took too long to load")
+            return None
         except Exception as e:
             logger.error(f"Error fetching {url}: {e}")
             return None

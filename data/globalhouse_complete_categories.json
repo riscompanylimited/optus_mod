@@ -1,13 +1,13 @@
 [
-      {
-        "parent_category_id": 16,
-        "parent_category_name": "เครื่องมือช่าง",
-        "child_category_id": 224,
-        "child_category_name": "paint",
-        "child_category_url": "https://globalhouse.co.th/category/190",
-        "relative_url": "/category/190",
-        "level": 2,
-        "children": [],
-        "is_deepest": true
-      }
+  {
+    "parent_category_id": 16,
+    "parent_category_name": "เครื่องมือช่าง",
+    "child_category_id": 189,
+    "child_category_name": "เครื่องมือไฟฟ้า",
+    "child_category_url": "https://www.globalhouse.co.th/category/189",
+    "relative_url": "/category/189",
+    "level": 2,
+    "children": [],
+    "is_deepest": true
+  }
 ]

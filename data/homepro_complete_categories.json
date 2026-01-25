@@ -1,13 +1,13 @@
 [
-      {
-        "parent_category_code": "DOW",
-        "parent_category_name": "ประตูและหน้าต่าง",
-        "child_category_code": "DOW0503",
-        "child_category_name": "ฉาก",
-        "child_category_url": "https://www.homepro.co.th/c/TOO0814",
-        "relative_url": "c/TOO0814",
-        "level": 2,
-        "children": [],
-        "is_deepest": true
-      }
-    ]
+  {
+    "parent_category_code": "DOW0204",
+    "parent_category_name": "กลอนประตู",
+    "child_category_code": "DOW020403",
+    "child_category_name": "กลอนทั่วไป",
+    "child_category_url": "https://www.homepro.co.th/c/DOW020403",
+    "relative_url": "https://www.homepro.co.th/c/DOW020403",
+    "level": 3,
+    "children": [],
+    "is_deepest": true
+  }
+]

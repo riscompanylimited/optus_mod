@@ -184,7 +184,7 @@ class GlobalHouseHandler(BaseCategoryHandler):
             html_content: HTML content of the page
 
         Returns:
-            Total number of products
+            Total number of products (returns high estimate if not found)
         """
         # Method 1: Look for count in HTML text
         patterns = [
@@ -194,6 +194,8 @@ class GlobalHouseHandler(BaseCategoryHandler):
             r'"totalProducts"\s*:\s*(\d+)',  # JSON totalProducts
             r'"count"\s*:\s*(\d+)',  # JSON count
             r'data-total=["\'](\d+)["\']',  # data attribute
+            r'"totalCount"\s*:\s*(\d+)',  # JSON totalCount
+            r'total["\']?\s*:\s*["\']?(\d+)',  # Flexible total field
         ]
 
         for pattern in patterns:
@@ -201,11 +203,20 @@ class GlobalHouseHandler(BaseCategoryHandler):
             if match:
                 try:
                     total_str = match.group(1).replace(',', '')
-                    return int(total_str)
+                    total = int(total_str)
+                    # Skip suspiciously low counts (likely wrong match)
+                    if total < 40:
+                        logger.info(f"Skipping low count {total} from pattern {pattern} - likely wrong match")
+                        continue
+                    logger.info(f"Found total products: {total} using pattern: {pattern}")
+                    return total
                 except ValueError:
                     continue
 
-        return 0
+        # If we can't find total, return a high number to ensure pagination continues
+        # The crawler will stop when it hits 3 consecutive empty pages anyway
+        logger.info("Could not determine total products, defaulting to 9999 to enable pagination")
+        return 9999
 
     def get_page_url(self, base_url: str, page_number: int) -> str:
         """Get URL for a specific page number.

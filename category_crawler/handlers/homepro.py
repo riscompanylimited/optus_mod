@@ -8,6 +8,7 @@ Product URL pattern: /p/{sku}
 import re
 import json
 import logging
+import asyncio
 from typing import List, Dict, Any
 from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 
@@ -30,6 +31,47 @@ class HomeProHandler(BaseCategoryHandler):
     @property
     def base_domain(self) -> str:
         return "www.homepro.co.th"
+
+    def get_js_wait_code(self) -> str:
+        """Get JavaScript code for waiting for products to load.
+        
+        HomePro needs extra wait time for products to appear.
+        Returns JS code that waits up to 20 seconds for products.
+        """
+        return """
+        (async () => {
+            console.log('HomePro: Starting wait for products...');
+            const startTime = Date.now();
+            const maxWaitTime = 20000; // 20 seconds max wait
+            const checkInterval = 500; // Check every 500ms
+            
+            // Wait for products to appear
+            while (Date.now() - startTime < maxWaitTime) {
+                const products = document.querySelectorAll('a[href*="/p/"]');
+                if (products.length > 0) {
+                    console.log(`HomePro: Found ${products.length} products after ${Date.now() - startTime}ms`);
+                    break;
+                }
+                await new Promise(resolve => setTimeout(resolve, checkInterval));
+            }
+            
+            // Additional wait for lazy loading
+            console.log('HomePro: Scrolling and waiting for lazy load...');
+            window.scrollTo(0, document.body.scrollHeight / 2);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            window.scrollTo(0, document.body.scrollHeight);
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            
+            // Final check
+            const finalCount = document.querySelectorAll('a[href*="/p/"]').length;
+            console.log(`HomePro: Final product count: ${finalCount}`);
+            
+            return {
+                productsFound: finalCount,
+                waitTime: Date.now() - startTime
+            };
+        })();
+        """
 
     async def extract_product_urls(self, html_content: str, page_url: str) -> List[str]:
         """Extract product URLs from HomePro category page.

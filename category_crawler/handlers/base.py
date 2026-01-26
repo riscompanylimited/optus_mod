@@ -254,7 +254,11 @@ class BaseCategoryHandler(ABC):
                     CacheMode = None
 
             # Lightweight JS for category pages - just basic load wait
-            js_code = """
+            # Use custom JS code from handler if available
+            if hasattr(self, 'get_js_wait_code'):
+                js_code = self.get_js_wait_code()
+            else:
+                js_code = """
 (async () => {
     // Wait for initial page load
     await new Promise(resolve => setTimeout(resolve, 3000));
@@ -292,7 +296,6 @@ class BaseCategoryHandler(ABC):
                     'js_code': js_code,
                     'page_timeout': 20000,  # 20 second page timeout
                     'wait_for': "() => document.readyState === 'complete'",
-                    'bypass_cache': True,  # Don't use cache
                 }
                 # Use CacheMode.BYPASS if available (new API)
                 if CacheMode:

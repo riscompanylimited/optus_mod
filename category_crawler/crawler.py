@@ -248,6 +248,26 @@ async def crawl_retailer(
                 progress.total_products_found = len(all_urls)
 
                 logger.info(f"  Found {new_count} new products (Total: {len(all_urls)})")
+                
+                # Restart browser every 10 categories to prevent memory buildup
+                if i % 10 == 0 and i < len(categories):
+                    logger.info(f"  🔄 Restarting browser after {i} categories to free memory...")
+                    await crawler.close()
+                    import gc
+                    gc.collect()
+                    await asyncio.sleep(2)
+                    # Recreate crawler
+                    crawler = AsyncWebCrawler(**browser_config)
+                    await crawler.__aenter__()
+                    handler = handler_class(
+                        crawler=crawler,
+                        config={
+                            'max_pages': max_pages,
+                            'delay_between_pages': delay
+                        }
+                    )
+                    logger.info(f"  ✓ Browser restarted")
+
 
             except Exception as e:
                 logger.error(f"  Error processing category: {e}")

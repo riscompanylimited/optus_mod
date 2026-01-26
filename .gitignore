@@ -1,8 +1,6 @@
 /downloaded_images
 /temp_files
 
-
-**/__pycache__/
 **/__pycache__/
 
 # Ignore all .pyc files at any level

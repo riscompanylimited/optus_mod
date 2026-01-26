@@ -15,9 +15,9 @@ need to combined new globalhouse
 need to scrape detail new homepro
 
 
-python category_crawler/crawler.py --retailer boonthavorn
+python category_crawler/crawler.py --retailer boonthavorn    d
 python category_crawler/crawler.py --retailer dohome ff
-python category_crawler/crawler.py --retailer globalhouse
+python category_crawler/crawler.py --retailer globalhouse    d
 python category_crawler/crawler.py --retailer homepro
 python category_crawler/crawler.py --retailer megahome ff
 
@@ -25,7 +25,7 @@ python combine_urls.py
 python split_all_urls.py
 
 python scrape_all_batches.py
-python scrape_all_batches.py --retailer boonthavorn
+python scrape_all_batches.py --retailer boonthavorn 
 python scrape_all_batches.py --retailer dohome
 python scrape_all_batches.py --retailer globalhouse
 python scrape_all_batches.py --retailer homepro

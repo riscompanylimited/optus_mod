@@ -153,6 +153,9 @@ class BaseCategoryHandler(ABC):
         new_urls = [url for url in urls if url not in seen_urls]
         all_urls.extend(new_urls)
         seen_urls.update(new_urls)
+        
+        # Clear HTML content to free memory
+        del html_content
 
         if not new_urls:
             consecutive_empty_pages += 1
@@ -188,6 +191,9 @@ class BaseCategoryHandler(ABC):
 
                 urls = await self.extract_product_urls(html_content, page_url)
                 new_urls = [url for url in urls if url not in seen_urls]
+                
+                # Clear HTML content immediately to free memory
+                del html_content
 
                 # If we got products, break retry loop
                 if new_urls:
@@ -213,6 +219,10 @@ class BaseCategoryHandler(ABC):
                 # Trigger callback if crawler provided one
                 if hasattr(category, '_save_callback') and category._save_callback:
                     await category._save_callback(list(all_urls))
+                
+                # Clear old URL lists to free memory
+                import gc
+                gc.collect()
 
         logger.info(f"Completed category '{category.category_name}': {len(all_urls)} total products")
         return all_urls
@@ -249,13 +259,31 @@ class BaseCategoryHandler(ABC):
     // Wait for initial page load
     await new Promise(resolve => setTimeout(resolve, 3000));
     
-    // Quick scroll to trigger lazy load
+    // Wait for products to appear
+    let productCount = 0;
+    let waitCount = 0;
+    while (waitCount < 10) {
+        productCount = document.querySelectorAll('a[href*="/p/"]').length;
+        if (productCount > 0) break;
+        await new Promise(resolve => setTimeout(resolve, 500));
+        waitCount++;
+    }
+    
+    console.log(`Found ${productCount} products before scroll`);
+    
+    // Scroll to trigger lazy load
     window.scrollTo(0, document.body.scrollHeight);
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    // Wait for more products to load
     await new Promise(resolve => setTimeout(resolve, 3000));
+    
+    const finalCount = document.querySelectorAll('a[href*="/p/"]').length;
+    console.log(`Found ${finalCount} products after scroll`);
     
     // Scroll back to top
     window.scrollTo(0, 0);
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise(resolve => setTimeout(resolve, 1000));
 })();
             """
 
@@ -264,6 +292,7 @@ class BaseCategoryHandler(ABC):
                     'js_code': js_code,
                     'page_timeout': 20000,  # 20 second page timeout
                     'wait_for': "() => document.readyState === 'complete'",
+                    'bypass_cache': True,  # Don't use cache
                 }
                 # Use CacheMode.BYPASS if available (new API)
                 if CacheMode:

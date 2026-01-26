@@ -15,10 +15,10 @@ need to scrape detail new homepro
 
 
 python category_crawler/crawler.py --retailer boonthavorn
-python category_crawler/crawler.py --retailer dohome
+python category_crawler/crawler.py --retailer dohome ff
 python category_crawler/crawler.py --retailer globalhouse
 python category_crawler/crawler.py --retailer homepro
-python category_crawler/crawler.py --retailer megahome
+python category_crawler/crawler.py --retailer megahome ff
 
 python combine_urls.py
 python split_all_urls.py

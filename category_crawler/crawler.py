@@ -183,7 +183,17 @@ async def crawl_retailer(
     logger.info(f"Output directory: {output_dir}")
     logger.info(f"Each category will be saved to a separate file")
 
-    async with AsyncWebCrawler(headless=True, verbose=False) as crawler:
+    # Configure crawler with minimal cache to prevent disk space issues
+    browser_config = {
+        "headless": True,
+        "verbose": False,
+        "browser_type": "chromium",
+        "user_data_dir": None,  # Don't persist user data
+        "use_managed_browser": True,
+        "ignore_https_errors": True,
+    }
+    
+    async with AsyncWebCrawler(**browser_config) as crawler:
         # Create handler
         handler_class = retailer_config['handler']
         handler = handler_class(

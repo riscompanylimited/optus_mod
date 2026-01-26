@@ -1,6 +1,7 @@
 python adws/adw_ecommerce_product_scraper.py --urls-file test_urls.txt --output-file ./results/products.json
 
 C:\Users\kanat\Downloads\pricehawk_temp\scrape\optus_copy
+D:\Users\bokanate\Desktop\price\optus_copy
 
 Megahome        145       Done + Feat
 globalhouse     192       Done + Feat

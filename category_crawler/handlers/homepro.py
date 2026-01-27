@@ -34,17 +34,20 @@ class HomeProHandler(BaseCategoryHandler):
 
     def get_js_wait_code(self) -> str:
         """Get JavaScript code for waiting for products to load.
-        
+
         HomePro needs extra wait time for products to appear.
-        Returns JS code that waits up to 20 seconds for products.
+        Returns JS code that waits up to 40 seconds for products.
         """
         return """
         (async () => {
             console.log('HomePro: Starting wait for products...');
             const startTime = Date.now();
-            const maxWaitTime = 20000; // 20 seconds max wait
+            const maxWaitTime = 40000; // 40 seconds max wait (increased from 20s)
             const checkInterval = 500; // Check every 500ms
-            
+
+            // Initial wait for page to settle
+            await new Promise(resolve => setTimeout(resolve, 3000));
+
             // Wait for products to appear
             while (Date.now() - startTime < maxWaitTime) {
                 const products = document.querySelectorAll('a[href*="/p/"]');
@@ -54,18 +57,18 @@ class HomeProHandler(BaseCategoryHandler):
                 }
                 await new Promise(resolve => setTimeout(resolve, checkInterval));
             }
-            
-            // Additional wait for lazy loading
+
+            // Additional wait for lazy loading with longer delays
             console.log('HomePro: Scrolling and waiting for lazy load...');
             window.scrollTo(0, document.body.scrollHeight / 2);
-            await new Promise(resolve => setTimeout(resolve, 2000));
+            await new Promise(resolve => setTimeout(resolve, 4000)); // Increased from 2s to 4s
             window.scrollTo(0, document.body.scrollHeight);
-            await new Promise(resolve => setTimeout(resolve, 3000));
-            
+            await new Promise(resolve => setTimeout(resolve, 5000)); // Increased from 3s to 5s
+
             // Final check
             const finalCount = document.querySelectorAll('a[href*="/p/"]').length;
             console.log(`HomePro: Final product count: ${finalCount}`);
-            
+
             return {
                 productsFound: finalCount,
                 waitTime: Date.now() - startTime

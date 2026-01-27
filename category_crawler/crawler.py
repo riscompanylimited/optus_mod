@@ -184,6 +184,7 @@ async def crawl_retailer(
     logger.info(f"Each category will be saved to a separate file")
 
     # Configure crawler with minimal cache to prevent disk space issues
+    # For HomePro, add extra anti-detection measures
     browser_config = {
         "headless": True,
         "verbose": False,
@@ -192,6 +193,9 @@ async def crawl_retailer(
         "use_managed_browser": True,
         "ignore_https_errors": True,
     }
+
+    # For HomePro, use more frequent browser restarts to avoid detection
+    browser_restart_interval = 5 if retailer == 'homepro' else 10
     
     async with AsyncWebCrawler(**browser_config) as crawler:
         # Create handler
@@ -248,15 +252,18 @@ async def crawl_retailer(
                 progress.total_products_found = len(all_urls)
 
                 logger.info(f"  Found {new_count} new products (Total: {len(all_urls)})")
-                
-                # Restart browser every 10 categories to prevent memory buildup
-                if i % 10 == 0 and i < len(categories):
-                    logger.info(f"  🔄 Restarting browser after {i} categories to free memory...")
+
+                # Restart browser periodically to prevent detection and memory buildup
+                # More frequent for HomePro (every 5 categories) vs others (every 10)
+                if i % browser_restart_interval == 0 and i < len(categories):
+                    logger.info(f"  🔄 Restarting browser after {i} categories (anti-detection + memory management)...")
                     await crawler.close()
                     import gc
                     gc.collect()
-                    await asyncio.sleep(2)
-                    # Recreate crawler
+                    # Longer delay for HomePro to look less bot-like
+                    wait_time = 5 if retailer == 'homepro' else 2
+                    await asyncio.sleep(wait_time)
+                    # Recreate crawler with fresh context
                     crawler = AsyncWebCrawler(**browser_config)
                     await crawler.__aenter__()
                     handler = handler_class(
@@ -266,15 +273,16 @@ async def crawl_retailer(
                             'delay_between_pages': delay
                         }
                     )
-                    logger.info(f"  ✓ Browser restarted")
+                    logger.info(f"  ✓ Browser restarted with fresh session")
 
 
             except Exception as e:
                 logger.error(f"  Error processing category: {e}")
                 progress.failed_categories.append(category.category_name)
 
-            # Small delay between categories
-            await asyncio.sleep(0.5)
+            # Small delay between categories (longer for HomePro to avoid rate limiting)
+            category_delay = 2.0 if retailer == 'homepro' else 0.5
+            await asyncio.sleep(category_delay)
 
     # Convert to sorted list for return value
     url_list = sorted(all_urls)

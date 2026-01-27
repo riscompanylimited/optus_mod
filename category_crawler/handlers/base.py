@@ -294,7 +294,7 @@ class BaseCategoryHandler(ABC):
             if CrawlerRunConfig:
                 config_kwargs = {
                     'js_code': js_code,
-                    'page_timeout': 20000,  # 20 second page timeout
+                    'page_timeout': 60000,  # 60 second page timeout (allows JS wait code to complete)
                     'wait_for': "() => document.readyState === 'complete'",
                 }
                 # Use CacheMode.BYPASS if available (new API)
@@ -305,12 +305,12 @@ class BaseCategoryHandler(ABC):
                 # Add timeout to prevent hanging
                 result = await asyncio.wait_for(
                     self.crawler.arun(url=url, config=config),
-                    timeout=25  # 25 second total timeout
+                    timeout=65  # 65 second total timeout (allows JS wait code to complete)
                 )
             else:
                 result = await asyncio.wait_for(
                     self.crawler.arun(url=url, js_code=js_code),
-                    timeout=25  # 25 second total timeout
+                    timeout=60  # 60 second total timeout (allows JS wait code to complete)
                 )
 
             if result.success:

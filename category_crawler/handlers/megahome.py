@@ -98,3 +98,50 @@ class MegaHomeHandler(BaseCategoryHandler):
             parsed.scheme, parsed.netloc, parsed.path,
             parsed.params, new_query, parsed.fragment
         ))
+
+    def get_js_wait_code(self) -> str:
+        """Get JavaScript code for waiting for products to load.
+
+        MegaHome needs extra wait time for all products to appear.
+        This uses a simpler synchronous approach with multiple scroll-and-wait steps.
+        """
+        return """
+// MegaHome: Scroll through page slowly to trigger lazy loading
+console.log('MegaHome: Starting scroll sequence...');
+
+// Initial wait for page to settle
+setTimeout(() => {
+    console.log('MegaHome: Initial count:', document.querySelectorAll('a[href*="/p/"]').length);
+    window.scrollTo(0, document.body.scrollHeight / 4);
+}, 2000);
+
+// Scroll to 50% after delay
+setTimeout(() => {
+    console.log('MegaHome: After 25% scroll:', document.querySelectorAll('a[href*="/p/"]').length);
+    window.scrollTo(0, document.body.scrollHeight / 2);
+}, 6000);
+
+// Scroll to 75% after delay
+setTimeout(() => {
+    console.log('MegaHome: After 50% scroll:', document.querySelectorAll('a[href*="/p/"]').length);
+    window.scrollTo(0, document.body.scrollHeight * 3 / 4);
+}, 10000);
+
+// Scroll to bottom after delay
+setTimeout(() => {
+    console.log('MegaHome: After 75% scroll:', document.querySelectorAll('a[href*="/p/"]').length);
+    window.scrollTo(0, document.body.scrollHeight);
+}, 14000);
+
+// Scroll back to top to trigger any missed items
+setTimeout(() => {
+    console.log('MegaHome: After bottom scroll:', document.querySelectorAll('a[href*="/p/"]').length);
+    window.scrollTo(0, 0);
+}, 18000);
+
+// Log final count after all scrolls
+setTimeout(() => {
+    const finalCount = document.querySelectorAll('a[href*="/p/"]').length;
+    console.log(`MegaHome: Final product count: ${finalCount}`);
+}, 22000);
+"""

@@ -134,28 +134,47 @@ class BaseCategoryHandler(ABC):
 
         logger.info(f"Starting crawl for category: {category.category_name} ({category.category_url})")
 
-        # First page - get total products
+        # First page - get total products with retry logic
         first_page_url = self.get_page_url(category.category_url, 1)
-        html_content = await self._fetch_page(first_page_url)
+        max_retries = 2
+        html_content = None
+        new_urls = []
 
-        if not html_content:
-            logger.error(f"Failed to fetch first page for category: {category.category_name}")
-            return []
+        for attempt in range(max_retries + 1):
+            html_content = await self._fetch_page(first_page_url)
 
-        total_products = await self.get_total_products(html_content)
-        total_pages = (total_products // self.products_per_page) + 1 if total_products > 0 else self.max_pages
-        total_pages = min(total_pages, self.max_pages)
+            if not html_content:
+                logger.warning(f"Failed to fetch page 1 (attempt {attempt + 1}/{max_retries + 1})")
+                if attempt < max_retries:
+                    await asyncio.sleep(2)  # Wait before retry
+                    continue
+                logger.error(f"Failed to fetch first page for category: {category.category_name} after {max_retries + 1} attempts")
+                return []
 
-        logger.info(f"Category '{category.category_name}': {total_products} products, ~{total_pages} pages")
+            total_products = await self.get_total_products(html_content)
+            total_pages = (total_products // self.products_per_page) + 1 if total_products > 0 else self.max_pages
+            total_pages = min(total_pages, self.max_pages)
 
-        # Process first page
-        urls = await self.extract_product_urls(html_content, first_page_url)
-        new_urls = [url for url in urls if url not in seen_urls]
+            logger.info(f"Category '{category.category_name}': {total_products} products, ~{total_pages} pages")
+
+            # Process first page
+            urls = await self.extract_product_urls(html_content, first_page_url)
+            new_urls = [url for url in urls if url not in seen_urls]
+
+            # Clear HTML content immediately to free memory
+            del html_content
+
+            # If we got products, break retry loop
+            if new_urls:
+                break
+
+            # If empty and not last attempt, retry with warning
+            if attempt < max_retries:
+                logger.warning(f"Page 1 returned 0 products (attempt {attempt + 1}/{max_retries + 1}), retrying...")
+                await asyncio.sleep(2)
+
         all_urls.extend(new_urls)
         seen_urls.update(new_urls)
-        
-        # Clear HTML content to free memory
-        del html_content
 
         if not new_urls:
             consecutive_empty_pages += 1
@@ -292,10 +311,12 @@ class BaseCategoryHandler(ABC):
             """
 
             if CrawlerRunConfig:
+                # In crawl4ai 0.7.x, js_code should be a list of JS strings
+                # Each will be executed sequentially
                 config_kwargs = {
-                    'js_code': js_code,
-                    'page_timeout': 60000,  # 60 second page timeout (allows JS wait code to complete)
-                    'wait_for': "() => document.readyState === 'complete'",
+                    'js_code': [js_code] if isinstance(js_code, str) else js_code,
+                    'page_timeout': 70000,  # 70 second page timeout (allows JS wait code to complete)
+                    'delay_before_return_html': 25.0,  # Wait 25s after JS execution before capturing HTML (allows timeouts to complete)
                 }
                 # Use CacheMode.BYPASS if available (new API)
                 if CacheMode:
@@ -305,7 +326,7 @@ class BaseCategoryHandler(ABC):
                 # Add timeout to prevent hanging
                 result = await asyncio.wait_for(
                     self.crawler.arun(url=url, config=config),
-                    timeout=65  # 65 second total timeout (allows JS wait code to complete)
+                    timeout=75  # 75 second total timeout (allows JS wait code to complete)
                 )
             else:
                 result = await asyncio.wait_for(

@@ -1,0 +1,35 @@
+[
+  {
+    "name": "ใบเลื่อยตัดไม้ DEWALT DW4804 12 นิ้ว แพ็ก 5 ใบ",
+    "retailer": "HomePro",
+    "url": "https://www.homepro.co.th/p/1252976",
+    "description": null,
+    "product_key": "b456f288a5f2cf75",
+    "current_price": 690.0,
+    "original_price": 859.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DEWALT",
+    "model": null,
+    "sku": "1252976",
+    "category": "แบตเตอรี่ & อุปกรณ์เครื่องมือไร้สาย",
+    "volume": null,
+    "dimensions": "1.5 x 4.5 x 37.8 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/529/1252976/447x447/24012024_1252976$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/529/1252976/447x447/24012024_1252976$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/529/1252976/1000x1000/24012024_1252976$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/12/529/1252976/1000x1000/24012024_1252976$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/022/2276/447x447/10072021_2276$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/318/31887/447x447/10072021_31887$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/318/31888/447x447/10072021_31888$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/318/31889/447x447/10072021_31889$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/403/40384/447x447/10072021_40384$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/00/589/58932/447x447/10072021_58932$Imagec1.jpg"
+    ],
+    "scraped_at": "2026-01-28T06:58:43.952061"
+  }
+]

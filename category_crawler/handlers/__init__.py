@@ -10,6 +10,7 @@ from .homepro import HomeProHandler
 from .dohome import DoHomeHandler
 from .boonthavorn import BoonthavornHandler
 from .megahome import MegaHomeHandler
+from .hardwarehouse import HardwareWarehouseHandler
 
 __all__ = [
     'BaseCategoryHandler',
@@ -22,4 +23,5 @@ __all__ = [
     'DoHomeHandler',
     'BoonthavornHandler',
     'MegaHomeHandler',
+    'HardwareWarehouseHandler',
 ]

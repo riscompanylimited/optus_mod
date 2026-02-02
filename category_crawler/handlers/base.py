@@ -61,8 +61,10 @@ class BaseCategoryHandler(ABC):
         self.crawler = crawler
         self.config = config or {}
         self.products_per_page = self.config.get('products_per_page', 24)
-        self.max_pages = self.config.get('max_pages', 100)  # Safety limit
+        self.max_pages = self.config.get('max_pages', 10000)  # Safety limit (high limit for large catalogs)
         self.delay_between_pages = self.config.get('delay_between_pages', 1.0)
+        self.restart_browser_callback = self.config.get('restart_browser_callback', None)
+        self.pages_crawled_since_restart = 0  # Track pages for mid-category restarts
 
     @property
     @abstractmethod
@@ -134,6 +136,9 @@ class BaseCategoryHandler(ABC):
 
         logger.info(f"Starting crawl for category: {category.category_name} ({category.category_url})")
 
+        # Reset page counter for this category
+        self.pages_crawled_since_restart = 0
+
         # First page - get total products with retry logic
         first_page_url = self.get_page_url(category.category_url, 1)
         max_retries = 2
@@ -188,6 +193,15 @@ class BaseCategoryHandler(ABC):
             if consecutive_empty_pages >= 3:
                 logger.info(f"Stopping early - {consecutive_empty_pages} consecutive empty pages")
                 break
+
+            # Restart browser every 50 pages to avoid detection (for long categories)
+            self.pages_crawled_since_restart += 1
+            if self.restart_browser_callback and self.pages_crawled_since_restart >= 50:
+                logger.info(f"  ⏸ Restarting browser after {self.pages_crawled_since_restart} pages...")
+                new_handler = await self.restart_browser_callback()
+                # Update self with new handler's crawler
+                self.crawler = new_handler.crawler
+                self.pages_crawled_since_restart = 0
 
             await asyncio.sleep(self.delay_between_pages)
 

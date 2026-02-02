@@ -20,12 +20,13 @@ python category_crawler/crawler.py --retailer dohome ff
 python category_crawler/crawler.py --retailer globalhouse    d
 python category_crawler/crawler.py --retailer homepro
 python category_crawler/crawler.py --retailer megahome ff
+python category_crawler/crawler.py --retailer hardwarehouse
 
 python combine_urls.py
 python split_all_urls.py
 
 python scrape_all_batches.py
-python scrape_all_batches.py --retailer boonthavorn 
+python scrape_all_batches.py --retailer boonthavorn
 python scrape_all_batches.py --retailer dohome
 python scrape_all_batches.py --retailer globalhouse
 python scrape_all_batches.py --retailer homepro
@@ -34,11 +35,10 @@ python scrape_all_batches.py --retailer megahome
 python combine_scraped_results.py
 python download_images_selenium.py
 
-python extract_features_from_local.py --retailer globalhouse
+python extract_features_from_local.py --retailer globalhouse D
 python extract_features_from_local.py --retailer homepro
-
-python extract_features_from_local.py --retailer dohome
-python extract_features_from_local.py --retailer megahome
+python extract_features_from_local.py --retailer dohome D
+python extract_features_from_local.py --retailer megahome D
 python extract_features_from_local.py --retailer boonthavorn
 
 

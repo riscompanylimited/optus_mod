@@ -57,6 +57,7 @@ from handlers import (
     DoHomeHandler,
     BoonthavornHandler,
     MegaHomeHandler,
+    HardwareWarehouseHandler,
     load_categories_universal,
     CrawlProgress,
 )
@@ -100,13 +101,18 @@ SUPPORTED_RETAILERS = {
         'categories_file': 'data/megahome_complete_categories.json',
         'name': 'MegaHome'
     },
+    'hardwarehouse': {
+        'handler': HardwareWarehouseHandler,
+        'categories_file': 'data/hardwarehouse_complete_categories.json',
+        'name': 'HardwareWarehouse'
+    },
 }
 
 
 async def crawl_retailer(
     retailer: str,
     category_ids: Optional[List[str]] = None,
-    max_pages: int = 100,
+    max_pages: int = 10000,
     max_categories: Optional[int] = None,
     output_file: Optional[str] = None,
     delay: float = 1.0,
@@ -194,17 +200,43 @@ async def crawl_retailer(
         "ignore_https_errors": True,
     }
 
-    # For HomePro, use more frequent browser restarts to avoid detection
-    browser_restart_interval = 5 if retailer == 'homepro' else 10
+    # For HomePro and HardwareWarehouse, use more frequent browser restarts to avoid detection
+    browser_restart_interval = 5 if retailer in ['homepro', 'hardwarehouse'] else 10
     
     async with AsyncWebCrawler(**browser_config) as crawler:
         # Create handler
         handler_class = retailer_config['handler']
+
+        # Define browser restart callback for long-running categories
+        async def restart_browser_callback():
+            """Restart browser to avoid detection during long category crawls."""
+            nonlocal crawler, handler
+            logger.info(f"  🔄 Restarting browser mid-category (anti-detection)...")
+            await crawler.close()
+            import gc
+            gc.collect()
+            wait_time = 5 if retailer in ['homepro', 'hardwarehouse'] else 2
+            await asyncio.sleep(wait_time)
+            # Recreate crawler with fresh context
+            crawler = AsyncWebCrawler(**browser_config)
+            await crawler.__aenter__()
+            handler = handler_class(
+                crawler=crawler,
+                config={
+                    'max_pages': max_pages,
+                    'delay_between_pages': delay,
+                    'restart_browser_callback': restart_browser_callback,
+                }
+            )
+            logger.info(f"  ✓ Browser restarted with fresh session")
+            return handler
+
         handler = handler_class(
             crawler=crawler,
             config={
                 'max_pages': max_pages,
-                'delay_between_pages': delay
+                'delay_between_pages': delay,
+                'restart_browser_callback': restart_browser_callback,
             }
         )
 
@@ -280,8 +312,8 @@ async def crawl_retailer(
                 logger.error(f"  Error processing category: {e}")
                 progress.failed_categories.append(category.category_name)
 
-            # Small delay between categories (longer for HomePro to avoid rate limiting)
-            category_delay = 2.0 if retailer == 'homepro' else 0.5
+            # Small delay between categories (longer for HomePro and HardwareWarehouse to avoid rate limiting)
+            category_delay = 2.0 if retailer in ['homepro', 'hardwarehouse'] else 0.5
             await asyncio.sleep(category_delay)
 
     # Convert to sorted list for return value

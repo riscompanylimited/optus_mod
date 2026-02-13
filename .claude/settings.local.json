@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(ls:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(grep:*)",
+      "Bash(for f in hardwarehouse_part_002.txt hardwarehouse_part_003.txt hardwarehouse_part_004.txt)",
+      "Bash(done)"
     ]
   }
 }

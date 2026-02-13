@@ -1,4 +1,5 @@
 python adws/adw_ecommerce_product_scraper.py --urls-file test_urls.txt --output-file ./results/products.json
+python adws/adw_ecommerce_product_scraper.py --urls-file twdnew300.txt --output-file ./results/products.json
 
 C:\Users\kanat\Downloads\pricehawk_temp\scrape\optus_copy
 D:\Users\bokanate\Desktop\price\optus_copy
@@ -31,6 +32,7 @@ python scrape_all_batches.py --retailer dohome
 python scrape_all_batches.py --retailer globalhouse
 python scrape_all_batches.py --retailer homepro
 python scrape_all_batches.py --retailer megahome
+python scrape_all_batches.py --retailer hardwarehouse
 
 python combine_scraped_results.py
 python download_images_selenium.py

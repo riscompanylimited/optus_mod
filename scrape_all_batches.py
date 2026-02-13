@@ -111,9 +111,13 @@ def run_scraper(
         '--output-file', str(dummy_output),
         '--no-incremental-save',  # Disable incremental save for better performance
     ]
-    
+
     # Add retailer-specific settings
-    if retailer == 'homepro':
+    if retailer == 'hardwarehouse':
+        # HardwareWarehouse requires non-headless mode to bypass bot detection
+        # Also needs fresh browser for each product (handled in scraper)
+        cmd.extend(['--no-headless', '--max-concurrent', '2', '--delay', '1.0'])
+    elif retailer == 'homepro':
         # Homepro needs lower concurrency to avoid browser crashes
         cmd.extend(['--max-concurrent', '3', '--delay', '2.0'])
     

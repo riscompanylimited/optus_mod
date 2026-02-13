@@ -45,6 +45,14 @@ from rich.table import Table
 from rich.rule import Rule
 from rich.progress import Progress, TaskID, BarColumn, TextColumn
 
+# Fix Windows encoding issues
+if sys.platform == 'win32':
+    os.environ['PYTHONIOENCODING'] = 'utf-8'
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    if hasattr(sys.stderr, 'reconfigure'):
+        sys.stderr.reconfigure(encoding='utf-8')
+
 # Add the parent directory to the path so we can import adw_modules as a package
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -201,7 +209,7 @@ def load_urls_from_file(file_path: str) -> List[str]:
         raise click.ClickException(f"Failed to load URLs from {file_path}: {e}")
 
 
-async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, console: Console) -> Optional[ProductData]:
+async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, console: Console, config: ScrapingConfig = None) -> Optional[ProductData]:
     """Extract product data from a single URL."""
     try:
         # Determine specific wait conditions per retailer
@@ -215,9 +223,25 @@ async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, 
         elif 'homepro.co.th' in url:
             # HomePro needs to wait for price element to load (React SPA)
             wait_for = "() => document.querySelector('[class*=\"price\"]') !== null && document.body.innerText.includes('฿')"
+        elif 'hardwarehouse.co.th' in url:
+            # HardwareWarehouse loads product details dynamically
+            # Wait for carousel products to load (ensures page JavaScript has executed)
+            # Main product data might be in JSON-LD or loaded separately
+            wait_for = "() => document.querySelectorAll('h5.titlePd').length > 3 && document.body.innerText.includes('฿')"
 
-        # Scrape the URL
-        result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
+        # SPECIAL CASE: HardwareWarehouse requires fresh browser for each product
+        # Their anti-bot system detects browser reuse and redirects to homepage
+        if 'hardwarehouse.co.th' in url:
+            if config is None:
+                raise ValueError("config required for HardwareWarehouse")
+
+            # Create fresh browser instance just for this product
+            fresh_wrapper = Crawl4AIWrapper(config)
+            async with fresh_wrapper:
+                result = await fresh_wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
+        else:
+            # Use shared wrapper for all other retailers
+            result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
 
         if not result.success:
             print_status_panel(console, f"Failed to scrape: {result.error_message}", adw_id, "extraction", "error", url)
@@ -408,8 +432,8 @@ def generate_summary_stats(products: List[ProductData]) -> Dict[str, Any]:
 @click.option(
     "--max-concurrent",
     type=int,
-    default=3,
-    help="Maximum concurrent requests"
+    default=2,
+    help="Maximum concurrent requests (default: 2, recommended for stability)"
 )
 @click.option(
     "--delay",
@@ -588,7 +612,7 @@ def main(
                 if len(urls) == 1:
                     # Single product scraping
                     print_status_panel(console, f"Scraping {urls[0]}", adw_id, "scraping", urls[0])
-                    product = await extract_product_data(urls[0], wrapper, adw_id, console)
+                    product = await extract_product_data(urls[0], wrapper, adw_id, console, config)
                     return [product] if product else []
                 else:
                     # Batch scraping with progress indicator
@@ -607,7 +631,7 @@ def main(
                                     # Add aggressive timeout to prevent hanging on problematic URLs
                                     # Use timeout value (not timeout + 30) for faster failure
                                     product = await asyncio.wait_for(
-                                        extract_product_data(url, wrapper, adw_id, console),
+                                        extract_product_data(url, wrapper, adw_id, console, config),
                                         timeout=timeout + 10  # Just 10s buffer beyond crawler timeout
                                     )
                                 except asyncio.TimeoutError:
@@ -618,21 +642,24 @@ def main(
                                     await asyncio.sleep(delay)
                                 return product
 
-                        # Process URLs in smaller batches to avoid memory issues
-                        # Create tasks in chunks to prevent creating all 30+ tasks at once
-                        chunk_size = max(1, min(max_concurrent * 2, 5))  # Process in small chunks
-                        
-                        for i in range(0, len(urls), chunk_size):
-                            url_chunk = urls[i:i + chunk_size]
+                        # Process URLs in chunks with browser restart between chunks
+                        # Strategy: Process 10 URLs concurrently (with max_concurrent limit), then restart browser
+                        urls_per_chunk = 10  # Process 10 URLs, then restart browser
+                        urls_processed = 0
+
+                        for i in range(0, len(urls), urls_per_chunk):
+                            url_chunk = urls[i:i + urls_per_chunk]
+
+                            # Process this chunk with concurrency control (respects semaphore)
                             tasks = [scrape_with_semaphore(url) for url in url_chunk]
-                            
-                            # Wait for this chunk to complete before moving to next chunk
+
+                            # Wait for all tasks in this chunk to complete
                             for future in asyncio.as_completed(tasks):
                                 try:
                                     result = await future
                                     if result:
                                         products.append(result)
-                                        
+
                                         # Incremental save - separate files per retailer (only if enabled)
                                         if not no_incremental_save:
                                             try:
@@ -642,21 +669,32 @@ def main(
                                                 for p in products:
                                                     retailer_name = p.retailer.lower().replace(' ', '_') if p.retailer else 'unknown'
                                                     products_by_retailer[retailer_name].append(p.to_dict())
-                                                
+
                                                 # Save each retailer to a separate file
                                                 output_dir = os.path.dirname(output_file_full_path)
                                                 os.makedirs(output_dir, exist_ok=True)
-                                                
+
                                                 for retailer_name, retailer_products in products_by_retailer.items():
                                                     retailer_file = os.path.join(output_dir, f"{retailer_name}.json")
                                                     with open(retailer_file, 'w', encoding='utf-8') as f:
                                                         json.dump(retailer_products, f, ensure_ascii=False, indent=2)
                                             except Exception as e:
                                                 console.print(f"[yellow]Warning: Failed to save incremental results: {e}[/yellow]")
+
+                                    urls_processed += 1
+                                    progress.advance(task_id)
+
                                 except Exception as e:
                                     console.print(f"[red]Error in scraping task: {str(e)}[/red]")
-                                finally:
                                     progress.advance(task_id)
+
+                            # Restart browser BETWEEN chunks (after all tasks in chunk complete)
+                            if i + urls_per_chunk < len(urls):
+                                console.print(f"[yellow]🔄 Restarting browser after {urls_processed} URLs to free resources...[/yellow]")
+                                await wrapper.restart()
+                                # Add delay after restart to let system stabilize
+                                await asyncio.sleep(3)
+                                console.print(f"[green]✅ Browser restarted successfully[/green]")
 
                     # Save file immediately after scraping
                     if products:

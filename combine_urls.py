@@ -7,32 +7,37 @@ from pathlib import Path
 from collections import defaultdict
 
 
-def combine_retailer_urls(outputs_dir: Path, output_dir: Path = None, verbose: bool = True):
+def combine_retailer_urls(outputs_dir: Path, output_dir: Path = None, verbose: bool = True, retailer: str = None):
     """
     Combine all _all_urls.txt files for each retailer.
-    
+
     Args:
         outputs_dir: Path to category_crawler/outputs directory
         output_dir: Directory to save combined files (default: combined_urls/)
         verbose: Print progress information
+        retailer: Optional specific retailer to process (e.g., 'hardwarehouse')
     """
     if not outputs_dir.exists():
         print(f"Error: Directory not found: {outputs_dir}")
         return
-    
+
     if output_dir is None:
         output_dir = Path('combined_urls')
     output_dir.mkdir(parents=True, exist_ok=True)
-    
+
     # Dictionary to store URLs per retailer
     retailer_urls = defaultdict(set)
-    
+
     # Scan each retailer folder
     for retailer_dir in sorted(outputs_dir.iterdir()):
         if not retailer_dir.is_dir():
             continue
-        
+
         retailer_name = retailer_dir.name
+
+        # Skip if specific retailer requested and this isn't it
+        if retailer and retailer_name != retailer:
+            continue
         if verbose:
             print(f"\n📁 Processing retailer: {retailer_name}")
         
@@ -103,17 +108,24 @@ def main():
         help='Directory to save combined files (default: combined_urls/)'
     )
     parser.add_argument(
+        '--retailer',
+        type=str,
+        default=None,
+        help='Process only specific retailer (e.g., hardwarehouse, homepro, etc.)'
+    )
+    parser.add_argument(
         '--quiet',
         action='store_true',
         help='Suppress progress output'
     )
-    
+
     args = parser.parse_args()
-    
+
     combine_retailer_urls(
         outputs_dir=args.outputs_dir,
         output_dir=args.output_dir,
-        verbose=not args.quiet
+        verbose=not args.quiet,
+        retailer=args.retailer
     )
 
 

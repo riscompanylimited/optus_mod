@@ -2793,6 +2793,143 @@ class GlobalHouseExtractor(ProductExtractor):
         return None
 
 
+class HardwareWarehouseExtractor(ProductExtractor):
+    """Extractor for hardwarehouse.co.th products.
+
+    Note: HardwareWarehouse loads product details dynamically, so we extract from
+    the simpler structure that's available in the initial HTML (product cards).
+    """
+
+    def extract_from_html(self, html_content: str, url: str = None) -> Optional[ProductData]:
+        """Extract product information from HardwareWarehouse page."""
+        product = ProductData(url=url)
+
+        # Extract SKU from URL (most reliable)
+        # URL pattern: https://www.hardwarehouse.co.th/product/1113110-BKT
+        if url:
+            sku_match = re.search(r'/product/([A-Z0-9\-]+)', url)
+            if sku_match:
+                product.sku = sku_match.group(1)
+
+        # Find the product section matching this URL
+        # HardwareWarehouse shows products in carousel/grid with href matching the URL
+        # Note: There are typically TWO anchor tags - one for image, one for title+prices
+        # We need the one containing titlePd
+        if url and product.sku:
+            # Find the anchor tag that contains titlePd and prices
+            product_block_pattern = rf'<a href="{re.escape(url)}"[^>]*>.*?<h5[^>]*class="[^"]*titlePd[^"]*"[^>]*>(.*?)</a>'
+            product_block_match = re.search(product_block_pattern, html_content, re.DOTALL)
+
+            if product_block_match:
+                product_html = product_block_match.group(0)  # Get entire match including <a> tag
+
+                # 1. Extract name from <h5 class="titlePd">
+                name_match = re.search(r'<h5[^>]*class="[^"]*titlePd[^"]*"[^>]*>(.*?)</h5>', product_html, re.DOTALL)
+                if name_match:
+                    name = self._clean_text(name_match.group(1))
+                    if name:
+                        product.name = name
+
+                # 2. Extract prices
+                # Check if there's a discount (priceS section exists)
+                price_s_match = re.search(r'<div[^>]*class="[^"]*priceS[^"]*"[^>]*>฿([\d,]+(?:\.\d{2})?)\s*<span>\s*฿([\d,]+(?:\.\d{2})?)</span>', product_html, re.DOTALL)
+                if price_s_match:
+                    # priceS format: current price + original price in span
+                    current_price = price_s_match.group(1).replace(',', '')
+                    original_price = price_s_match.group(2).replace(',', '')
+                    product.current_price = float(current_price)
+                    product.original_price = float(original_price)
+                else:
+                    # No discount - just priceN
+                    price_n_match = re.search(r'<div[^>]*class="[^"]*priceN[^"]*"[^>]*>฿([\d,]+(?:\.\d{2})?)</div>', product_html)
+                    if price_n_match:
+                        current_price = price_n_match.group(1).replace(',', '')
+                        product.current_price = float(current_price)
+
+        # Fallback: If we didn't find the product in a block, try broader patterns
+        if not product.name:
+            # Try to find titlePd anywhere with the SKU nearby
+            if product.sku:
+                # Look for titlePd near the SKU
+                sku_context_pattern = rf'{re.escape(product.sku)}[^<]*?<h5[^>]*class="[^"]*titlePd[^"]*"[^>]*>(.*?)</h5>'
+                name_match = re.search(sku_context_pattern, html_content, re.DOTALL)
+                if name_match:
+                    name = self._clean_text(name_match.group(1))
+                    if name:
+                        product.name = name
+
+        # 3. Extract images - look for images inside the product link
+        if url:
+            # Find the imgpd div containing the product link, then extract img inside
+            img_pattern = rf'<div[^>]*class="[^"]*imgpd[^"]*"[^>]*>.*?<a href="{re.escape(url)}"[^>]*>.*?<img[^>]*src="([^"]+)"'
+            img_match = re.search(img_pattern, html_content, re.DOTALL)
+            if img_match:
+                img_url = img_match.group(1)
+                if img_url.startswith('http'):
+                    product.images = [img_url]
+                elif img_url.startswith('/'):
+                    product.images = [f"https://www.hardwarehouse.co.th{img_url}"]
+
+        # 4. Extract brand - try multiple methods
+        # Method 1: Extract from product name (common brands appear at end of name in uppercase)
+        if product.name:
+            # Common Thai hardware brands
+            common_brands = ['NIPPON', '3M', 'TOA', 'BEGER', 'JOTUN', 'DULUX', 'SIKA', 'BOSCH', 'MAKITA',
+                           'DEWALT', 'BLACK DECKER', 'STANLEY', 'SCG', 'TOTO', 'AMERICAN STANDARD']
+            name_upper = product.name.upper()
+            for brand in common_brands:
+                if brand in name_upper:
+                    product.brand = brand
+                    break
+
+        # Method 2: Extract from images if not found in name
+        if not product.brand:
+            brand_img_pattern = r'https://www\.hardwarehouse\.co\.th/assets/images/\d+([a-zA-Z]+)\.(?:png|jpg)'
+            brand_matches = re.findall(brand_img_pattern, html_content)
+            if brand_matches:
+                # Filter out common non-brand words
+                filtered_brands = [b.upper() for b in brand_matches
+                                  if b.lower() not in ['logo', 'icon', 'banner', 'header', 'footer', 'b']]
+                if filtered_brands:
+                    # Take the first real brand found
+                    product.brand = filtered_brands[0]
+
+        # 5. Extract category - try multiple methods
+        # Method 1: From catalog links with category parameters
+        catalog_pattern = r'href="[^"]*catalog\?category=([^"&]+)(?:&amp;subcategory=([^"&]+))?(?:&amp;childcategory=([^"&]+))?'
+        catalog_match = re.search(catalog_pattern, html_content)
+        if catalog_match:
+            categories = []
+            if catalog_match.group(1):
+                categories.append(catalog_match.group(1).replace('-', ' ').replace('+', ' '))
+            if catalog_match.group(2):
+                categories.append(catalog_match.group(2).replace('-', ' ').replace('+', ' '))
+            if catalog_match.group(3):
+                categories.append(catalog_match.group(3).replace('-', ' ').replace('+', ' '))
+            if categories:
+                product.category = ' > '.join(categories)
+
+        # Method 2: From breadcrumb if catalog method didn't work
+        if not product.category:
+            breadcrumb_pattern = r'<nav[^>]*aria-label="breadcrumb"[^>]*>.*?</nav>'
+            breadcrumb_match = re.search(breadcrumb_pattern, html_content, re.DOTALL)
+            if breadcrumb_match:
+                breadcrumb_html = breadcrumb_match.group(0)
+                # Find all link texts in breadcrumb (excluding "Home" and product name)
+                link_texts = re.findall(r'<a[^>]*>([^<]+)</a>', breadcrumb_html)
+                if link_texts:
+                    # Filter out common non-category items
+                    categories = [self._clean_text(text) for text in link_texts
+                                 if text.lower() not in ['home', 'หน้าแรก']]
+                    if categories:
+                        # Join all categories or take the last one
+                        product.category = categories[-1] if len(categories) == 1 else ' > '.join(categories)
+
+        # 6. Set retailer
+        product.retailer = "HardwareWarehouse"
+        return product
+
+
 def get_extractor(url: str) -> ProductExtractor:
     """Get the appropriate extractor for the given URL."""
     domain = urlparse(url).netloc.lower()
@@ -2809,6 +2946,8 @@ def get_extractor(url: str) -> ProductExtractor:
         return MegaHomeExtractor(url)
     elif 'globalhouse.co.th' in domain:
         return GlobalHouseExtractor(url)
+    elif 'hardwarehouse.co.th' in domain:
+        return HardwareWarehouseExtractor(url)
     else:
         return ProductExtractor(url)
 

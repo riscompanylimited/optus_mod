@@ -48,6 +48,9 @@ from rich.progress import Progress, TaskID, BarColumn, TextColumn
 # Fix Windows encoding issues
 if sys.platform == 'win32':
     os.environ['PYTHONIOENCODING'] = 'utf-8'
+    # Force Rich to use ANSI mode (not legacy Win32 console) so Unicode chars don't crash
+    os.environ['TERM'] = 'xterm-256color'
+    os.environ['COLORTERM'] = 'truecolor'
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     if hasattr(sys.stderr, 'reconfigure'):
@@ -222,117 +225,154 @@ async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, 
             wait_for = "() => { const hasPrice = document.body.innerText.includes('฿') || document.body.innerText.includes('บาท'); const noShimmer = !document.querySelector('[class*=\"shimmer\"]') || document.querySelectorAll('[class*=\"shimmer\"]').length < 3; return hasPrice && noShimmer; }"
         elif 'homepro.co.th' in url:
             # HomePro needs to wait for price element to load (React SPA)
+            # Use AND: both price element AND ฿ symbol must be present
             wait_for = "() => document.querySelector('[class*=\"price\"]') !== null && document.body.innerText.includes('฿')"
         elif 'hardwarehouse.co.th' in url:
-            # HardwareWarehouse loads product details dynamically
-            # Wait for carousel products to load (ensures page JavaScript has executed)
-            # Main product data might be in JSON-LD or loaded separately
-            wait_for = "() => document.querySelectorAll('h5.titlePd').length > 3 && document.body.innerText.includes('฿')"
+            # Wait for the product detail heading — only present on product pages, not catalog/home
+            wait_for = "() => document.querySelector('[class*=\"p-title-main\"]') !== null && document.body.innerText.includes('฿')"
 
-        # SPECIAL CASE: HardwareWarehouse requires fresh browser for each product
-        # Their anti-bot system detects browser reuse and redirects to homepage
+        # SPECIAL CASE: HardwareWarehouse — use plain requests (Playwright triggers anti-bot redirect)
         if 'hardwarehouse.co.th' in url:
-            if config is None:
-                raise ValueError("config required for HardwareWarehouse")
-
-            # Create fresh browser instance just for this product
-            fresh_wrapper = Crawl4AIWrapper(config)
-            async with fresh_wrapper:
-                result = await fresh_wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
+            import requests as _requests
+            from adw_modules.crawl4ai_wrapper import ScrapingResult
+            _hw_headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+                'Accept-Language': 'th-TH,th;q=0.9,en-US;q=0.8,en;q=0.7',
+                'Connection': 'keep-alive',
+            }
+            try:
+                _resp = _requests.get(url, headers=_hw_headers, timeout=30)
+                result = ScrapingResult(url=url, success=True, html=_resp.text, content=_resp.text)
+                print(f"[SCRAPER] HardwareWarehouse: requests OK, HTML={len(_resp.text)} chars", flush=True, file=sys.stderr)
+            except Exception as hw_err:
+                result = ScrapingResult(url=url, success=False, error_message=str(hw_err))
+                print(f"[SCRAPER] HardwareWarehouse: requests FAILED: {hw_err}", flush=True, file=sys.stderr)
         else:
             # Use shared wrapper for all other retailers
             result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
+
+        # HomePro: Retry once if we get empty page (execution context destroyed)
+        if 'homepro.co.th' in url and result.success and result.html and len(result.html) < 100:
+            print(f"[SCRAPER] WARNING: HomePro: Empty page detected ({len(result.html)} chars), retrying once...", flush=True, file=sys.stderr)
+            print(f"[SCRAPER] This happens when page navigation destroys execution context during wait_for", flush=True, file=sys.stderr)
+
+            import asyncio
+            await asyncio.sleep(5)
+
+            print(f"[SCRAPER] HomePro RETRY: Adding 25s initial delay...", flush=True, file=sys.stderr)
+            await asyncio.sleep(25)
+            print(f"[SCRAPER] HomePro RETRY: Now attempting scrape...", flush=True, file=sys.stderr)
+
+            result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
+
+            if result.success and result.html and len(result.html) > 100:
+                print(f"[SCRAPER] Retry succeeded! HTML length: {len(result.html)}", flush=True, file=sys.stderr)
+            else:
+                print(f"[SCRAPER] Retry still failed. HTML length: {len(result.html) if result.html else 0}", flush=True, file=sys.stderr)
+
+        # HomePro: Validate captured page state
+        if 'homepro.co.th' in url and result.success and result.html:
+            import re
+            body_match = re.search(r'<body[^>]*>', result.html)
+            if body_match:
+                body_tag = body_match.group(0)
+                print(f"[SCRAPER] HomePro: Captured page body tag: {body_tag}", flush=True, file=sys.stderr)
+                if 'home-page' in body_tag:
+                    print(f"[SCRAPER] WARNING: Page still in home-page state! This should not happen.", flush=True, file=sys.stderr)
+                elif 'product-page' in body_tag or 'pdp-' in body_tag:
+                    print(f"[SCRAPER] Page correctly in product-page state", flush=True, file=sys.stderr)
+                else:
+                    print(f"[SCRAPER] WARNING: UNKNOWN page state (not home-page or product-page)", flush=True, file=sys.stderr)
+
+        print(f"[SCRAPER] Scrape result - Success: {result.success}", flush=True, file=sys.stderr)
+        if result.success:
+            print(f"[SCRAPER] HTML length: {len(result.html) if result.html else 0}", flush=True, file=sys.stderr)
+            print(f"[SCRAPER] Content length: {len(result.content) if result.content else 0}", flush=True, file=sys.stderr)
+
+            if 'homepro.co.th' in url and result.html and len(result.html) < 500:
+                print(f"[SCRAPER] WARNING: EMPTY PAGE: HomePro HTML only {len(result.html)} chars - wait_for passed but page is blank!", flush=True, file=sys.stderr)
 
         if not result.success:
             print_status_panel(console, f"Failed to scrape: {result.error_message}", adw_id, "extraction", "error", url)
             return None
 
-        print_status_panel(console, f"Extracted {len(result.content) if result.content else 0} characters", adw_id, "extraction", "success", url)
+        html_length = len(result.html) if result.html else 0
+        content_length = len(result.content) if result.content else 0
+        print_status_panel(console, f"Extracted HTML: {html_length} chars, Content: {content_length} chars", adw_id, "extraction", "success", url)
 
-        # Debug: Save HTML for HomePro analysis (each product separately)
-        # if 'homepro.co.th' in url and result.html:
-        #     import re as re_debug
-        #     sku_match = re_debug.search(r'/p/(\d+)', url)
-        #     sku = sku_match.group(1) if sku_match else 'unknown'
-        #     debug_path = Path(f"results/homepro_debug_{sku}.html")
-        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
-        #     with open(debug_path, "w", encoding="utf-8") as f:
-        #         f.write(result.html)
-
-        # # Debug: Save HTML for MegaHome analysis (each product separately)
-        # if 'megahome.co.th' in url and result.html:
-        #     import re as re_debug
-        #     # MegaHome URL format: /p/1234567
-        #     sku_match = re_debug.search(r'/p/(\d+)', url)
-        #     sku = sku_match.group(1) if sku_match else 'unknown'
-        #     debug_path = Path(f"results/megahome_debug_{sku}.html")
-        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
-        #     with open(debug_path, "w", encoding="utf-8") as f:
-        #         f.write(result.html)
-
-        # # Debug: Save HTML for Boonthavorn analysis (each product separately)
-        # if 'boonthavorn.com' in url and result.html:
-        #     import re as re_debug
-        #     # Boonthavorn URL format: /brand-SKU (e.g., /3m-1161387)
-        #     sku_match = re_debug.search(r'/([^/]+)-(\d+)', url)
-        #     sku = sku_match.group(2) if sku_match else 'unknown'
-        #     debug_path = Path(f"results/boonthavorn_debug_{sku}.html")
-        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
-        #     with open(debug_path, "w", encoding="utf-8") as f:
-        #         f.write(result.html)
-
-        # # Debug: Save HTML for GlobalHouse analysis (each product separately)
-        # if 'globalhouse.co.th' in url and result.html:
-        #     import re as re_debug
-        #     # GlobalHouse URL format: .../product/...-i.5722007601022
-        #     sku_match = re_debug.search(r'i\.(\d+)', url)
-        #     sku = sku_match.group(1) if sku_match else 'unknown'
-        #     debug_path = Path(f"results/globalhouse_debug_{sku}.html")
-        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
-        #     with open(debug_path, "w", encoding="utf-8") as f:
-        #         f.write(result.html)
-
-        # # Debug: Save HTML for DoHome analysis (each product separately)
-        # if 'dohome.co.th' in url and result.html:
-        #     import re as re_debug
-        #     # DoHome URL format: .../product/name-12345678 (SKU at end after last dash)
-        #     sku_match = re_debug.search(r'-(\d+)(?:\?|$)', url)
-        #     sku = sku_match.group(1) if sku_match else 'unknown'
-        #     debug_path = Path(f"results/dohome_debug_{sku}.html")
-        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
-        #     with open(debug_path, "w", encoding="utf-8") as f:
-        #         f.write(result.html)
-
-        # # Debug: Save HTML for Thaiwatsadu analysis (each product separately)
-        # if 'thaiwatsadu.com' in url and result.html:
-        #     import re as re_debug
-        #     # Thaiwatsadu URL format: .../sku/12345678
-        #     sku_match = re_debug.search(r'/sku/(\d+)', url)
-        #     sku = sku_match.group(1) if sku_match else 'unknown'
-        #     debug_path = Path(f"results/thaiwatsadu_debug_{sku}.html")
-        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
-        #     with open(debug_path, "w", encoding="utf-8") as f:
-        #         f.write(result.html)
+        # DEBUG: For HomePro, check if key elements are present
+        if 'homepro.co.th' in url and result.html:
+            has_json_ld = 'application/ld+json' in result.html
+            has_price_element = 'price' in result.html.lower()
+            has_product_name = '<h1' in result.html
+            print(f"[HomePro DEBUG] HTML analysis:", flush=True, file=sys.stderr)
+            print(f"  Has JSON-LD: {has_json_ld}", flush=True, file=sys.stderr)
+            print(f"  Has price element: {has_price_element}", flush=True, file=sys.stderr)
+            print(f"  Has H1 tag: {has_product_name}", flush=True, file=sys.stderr)
 
         # Get appropriate extractor for the URL
         extractor = get_extractor(url)
-        
+        print(f"[SCRAPER] Using extractor: {type(extractor).__name__}", flush=True, file=sys.stderr)
+
         # Extract product data
+        print(f"[SCRAPER] Starting extraction...", flush=True, file=sys.stderr)
         product = extractor.extract_from_html(result.html or result.content, url)
-        
-        # LLM Fallback Logic - TEMPORARILY DISABLED due to LLMConfig ForwardRef issue in crawl4ai
-        # The primary extraction with JSON-LD and Quick Info parsing should be sufficient
-        # TODO: Re-enable once LLMConfig import issue is resolved
-        # if not product or not product.name or not product.current_price:
-        #     api_key = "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"
-        #     if api_key:
-        #         print_status_panel(console, "Primary extraction incomplete. Attempting LLM fallback (OpenRouter)...", adw_id, "extraction", "warning", url)
-        #         # ... (LLM fallback code commented out)
+        print(f"[SCRAPER] Extraction complete. Product returned: {product is not None}", flush=True, file=sys.stderr)
+
+        if product:
+            print(f"[SCRAPER] Product extracted successfully:", flush=True, file=sys.stderr)
+            print(f"    Name: {product.name}", flush=True, file=sys.stderr)
+            print(f"    Price: {product.current_price}", flush=True, file=sys.stderr)
+        else:
+            print(f"[SCRAPER] Extraction returned None!", flush=True, file=sys.stderr)
+
+        # Generic Retry: If price extraction failed, retry for non-HardwareWarehouse retailers
+        extraction_attempt = 1
+        max_extraction_retries = 3
+
+        while extraction_attempt <= max_extraction_retries and 'hardwarehouse.co.th' not in url:
+            if not product or not product.current_price:
+                print(f"[SCRAPER DEBUG] Extraction completed for: {url}", flush=True, file=sys.stderr)
+                print(f"  Name: {product.name if product else None}", flush=True, file=sys.stderr)
+                print(f"  Price: {product.current_price if product else None}", flush=True, file=sys.stderr)
+
+                if extraction_attempt < max_extraction_retries:
+                    print(f"[SCRAPER] WARNING: Price not found (attempt {extraction_attempt}/{max_extraction_retries}), retrying...", flush=True, file=sys.stderr)
+
+                    import asyncio
+                    retry_delay = 5
+                    print(f"[SCRAPER] RETRY: Waiting {retry_delay}s before re-scraping...", flush=True, file=sys.stderr)
+                    await asyncio.sleep(retry_delay)
+
+                    print(f"[SCRAPER] RETRY: Re-scraping page (attempt {extraction_attempt + 1})...", flush=True, file=sys.stderr)
+                    result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
+
+                    if result.success and result.html:
+                        print(f"[SCRAPER] RETRY: Scrape successful, HTML length: {len(result.html)}", flush=True, file=sys.stderr)
+                        product = extractor.extract_from_html(result.html or result.content, url)
+
+                        if product and product.current_price:
+                            print(f"[SCRAPER] RETRY SUCCEEDED! Got Price={product.current_price}", flush=True, file=sys.stderr)
+                            break
+                        else:
+                            print(f"[SCRAPER] RETRY: Price still not found", flush=True, file=sys.stderr)
+                    else:
+                        print(f"[SCRAPER] RETRY: Scrape failed: {result.error_message if result else 'No result'}", flush=True, file=sys.stderr)
+
+                    extraction_attempt += 1
+                else:
+                    print(f"[SCRAPER] All {max_extraction_retries} extraction attempts failed!", flush=True, file=sys.stderr)
+                    break
+            else:
+                break
 
         if product:
             print_status_panel(console, f"Successfully extracted: {product.name[:50]}...", adw_id, "extraction", "success", url)
+            print(f"[SCRAPER] Returning product object", flush=True, file=sys.stderr)
             return product
         else:
+            print(f"[SCRAPER] EXTRACTION FAILED - Returning None for {url}", flush=True, file=sys.stderr)
             print_status_panel(console, "Failed to extract product data", adw_id, "extraction", "error", url)
             return None
 
@@ -484,6 +524,11 @@ def generate_summary_stats(products: List[ProductData]) -> Dict[str, Any]:
     is_flag=True,
     help="Disable incremental saving (saves only at the end, reduces memory and I/O)"
 )
+@click.option(
+    "--proxy",
+    default=None,
+    help="Proxy URL for HomePro only (e.g. http://user:pass@host:port). Other retailers are unaffected."
+)
 def main(
     url: Optional[str],
     urls_file: Optional[str],
@@ -501,6 +546,7 @@ def main(
     use_browser: bool,
     test: bool,
     no_incremental_save: bool,
+    proxy: Optional[str],
 ):
     """E-commerce product data scraper."""
 
@@ -554,6 +600,22 @@ def main(
         os.makedirs(output_dir, exist_ok=True)
         base_output_folder = output_dir
 
+    # Parse proxy into homepro_proxy dict if provided
+    homepro_proxy_config = None
+    if proxy:
+        # crawl4ai expects {"server": "http://host:port", "username": "...", "password": "..."}
+        # but also accepts a plain URL string via the server field
+        homepro_proxy_config = {"server": proxy}
+
+    # Check if any URLs are HomePro and reduce max_concurrent automatically
+    homepro_urls = [u for u in urls if 'homepro.co.th' in u.lower()]
+    if homepro_urls and max_concurrent > 1:
+        original_max_concurrent = max_concurrent
+        max_concurrent = 1  # Force sequential scraping for HomePro stability
+        print(f"\n[HOMEPRO AUTO-ADJUST] Detected {len(homepro_urls)} HomePro URLs out of {len(urls)} total", flush=True, file=sys.stderr)
+        print(f"[HOMEPRO AUTO-ADJUST] Reducing max_concurrent: {original_max_concurrent} -> 1", flush=True, file=sys.stderr)
+        print(f"[HOMEPRO AUTO-ADJUST] HomePro React pages require sequential scraping for stability\n", flush=True, file=sys.stderr)
+
     # Create scraping configuration
     config = create_simple_config(
         max_concurrent=max_concurrent,
@@ -564,6 +626,7 @@ def main(
         retry_attempts=retry_attempts,
         retry_delay=retry_delay,
         use_browser=use_browser,
+        homepro_proxy=homepro_proxy_config,
     )
 
     # Display configuration
@@ -628,14 +691,16 @@ def main(
                         async def scrape_with_semaphore(url: str) -> Optional[ProductData]:
                             async with semaphore:
                                 try:
-                                    # Add aggressive timeout to prevent hanging on problematic URLs
-                                    # Use timeout value (not timeout + 30) for faster failure
+                                    # HomePro: cap at 25s (20s crawler + 5s buffer)
+                                    # Other sites: timeout + 10s buffer
+                                    per_url_timeout = 25 if 'homepro.co.th' in url else timeout + 10
                                     product = await asyncio.wait_for(
                                         extract_product_data(url, wrapper, adw_id, console, config),
-                                        timeout=timeout + 10  # Just 10s buffer beyond crawler timeout
+                                        timeout=per_url_timeout
                                     )
                                 except asyncio.TimeoutError:
-                                    console.print(f"[red]⏱️  Timeout scraping {url} (>{timeout + 10}s) - skipping[/red]")
+                                    per_url_timeout = 25 if 'homepro.co.th' in url else timeout + 10
+                                    console.print(f"[red]Timeout scraping {url} (>{per_url_timeout}s) - skipping[/red]")
                                     return None
                                 # Add delay between requests
                                 if delay > 0:

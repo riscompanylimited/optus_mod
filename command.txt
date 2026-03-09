@@ -4,11 +4,12 @@ python adws/adw_ecommerce_product_scraper.py --urls-file twdnew300.txt --output-
 C:\Users\kanat\Downloads\pricehawk_temp\scrape\optus_copy
 D:\Users\bokanate\Desktop\price\optus_copy
 
-Megahome        145       Done + Feat
-globalhouse     192       Done + Feat
-Boonthavorn     128       Done + Feat
-Dohome          73
-HomePro         446
+Megahome        160 161
+globalhouse     225 236
+Boonthavorn     198 199
+Dohome          104 108
+HomePro         578 583
+Hardwarehouse   267
 
 need
 btv finish
@@ -36,6 +37,12 @@ python scrape_all_batches.py --retailer hardwarehouse
 
 python combine_scraped_results.py
 python download_images_selenium.py
+
+python download_images_selenium.py --retailer globalhouse
+python download_images_selenium.py --retailer homepro
+python download_images_selenium.py --retailer dohome
+python download_images_selenium.py --retailer megahome
+python download_images_selenium.py --retailer boonthavorn
 
 python extract_features_from_local.py --retailer globalhouse D
 python extract_features_from_local.py --retailer homepro
@@ -79,5 +86,6 @@ python split_urls.py boonthavorn_all_urls.txt --chunk-size 150 --prefix btv_part
 python run_batches.py --pattern "btv_part/btv_part*.txt" --output-dir btv_part --sleep-between 10 --continue-on-error
 
 python adws/adw_ecommerce_product_scraper.py --urls-file urls.txt --output-file ./results/products10.json
-
+python adws/adw_ecommerce_product_scraper.py --urls-file test_homepro5.txt --output-file ./results/test_homepro5.json
+python adws/adw_ecommerce_product_scraper.py --urls-file test_hardwarehouse.txt --output-file ./results/test_hardwarehouse.json
 

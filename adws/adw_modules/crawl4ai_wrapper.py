@@ -48,7 +48,15 @@ except ImportError:
     LLMConfig = None
     CrawlerRunConfig = None
 
-# Setup logging
+# On Windows, reconfigure stdout/stderr to UTF-8 so crawl4ai's progress chars
+# (↓ ✓ ◆ ●) don't crash with UnicodeEncodeError on cp1252 terminals
+import sys as _sys
+if _sys.platform == 'win32':
+    if hasattr(_sys.stdout, 'reconfigure'):
+        _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    if hasattr(_sys.stderr, 'reconfigure'):
+        _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
@@ -65,10 +73,19 @@ class ScrapingConfig:
     retry_attempts: int = 3
     retry_delay: float = 2.0
 
+    # Browser launch retry settings
+    browser_launch_retries: int = 3
+    browser_launch_retry_delay: float = 2.0
+
     # Anti-bot measures
     respect_robots_txt: bool = True
     use_browser: bool = True
     simulate_user: bool = True
+
+    # HomePro-only proxy (to bypass Cloudflare Turnstile)
+    # Format: {"server": "http://host:port", "username": "user", "password": "pass"}
+    # Only applied to homepro.co.th URLs - all other retailers are unaffected
+    homepro_proxy: Optional[dict] = None
 
     # Content filtering
     min_content_length: int = 100
@@ -125,6 +142,10 @@ class Crawl4AIWrapper:
             )
 
         self.crawler = None
+        self._current_mode = None
+        self._browser_reinit_attempts = 0
+        self._scrape_count = 0
+        self._max_scrapes_before_restart = 10  # Restart browser every 10 scrapes
 
     async def __aenter__(self):
         """Async context manager entry."""
@@ -135,47 +156,116 @@ class Crawl4AIWrapper:
         """Async context manager exit."""
         await self.close()
 
-    async def initialize(self):
-        """Initialize the crawler instance."""
-        try:
-            # Import BrowserConfig to enable stealth mode
+    async def _cleanup_browser(self):
+        """Safely close and clear the crawler instance."""
+        if self.crawler:
             try:
-                from crawl4ai import BrowserConfig
-                browser_config = BrowserConfig(
-                    headless=self.config.headless,
-                    verbose=self.config.verbose,
-                    user_agent=self.config.user_agent,
-                    enable_stealth=True,  # Enable stealth mode to bypass bot detection
-                    viewport_width=1920,  # Larger window size
-                    viewport_height=1080,
-                )
+                await self.crawler.close()
+                logger.debug("Browser cleanup successful")
+            except Exception as e:
+                logger.debug(f"Browser cleanup note (may be already closed): {e}")
+            finally:
+                self.crawler = None
+                self._current_mode = None
+
+    def _is_browser_alive(self) -> bool:
+        """Check if the browser instance is still valid."""
+        if self.crawler is None:
+            return False
+        try:
+            if hasattr(self.crawler, 'browser_context') and self.crawler.browser_context is None:
+                return False
+            if hasattr(self.crawler, 'browser') and self.crawler.browser is None:
+                return False
+            return True
+        except Exception:
+            return False
+
+    def _is_browser_closed_error(self, error: Exception) -> bool:
+        """Check if an exception indicates the browser was closed."""
+        error_str = str(error)
+        return (
+            "Target page, context or browser has been closed" in error_str or
+            "BrowserType.launch" in error_str or
+            "Browser closed" in error_str or
+            "Connection closed" in error_str or
+            "Browser has been closed" in error_str or
+            "page.goto: Target closed" in error_str
+        )
+
+    async def initialize(self, force_text_mode: bool = False):
+        """Initialize the crawler instance with retry logic."""
+        await self._cleanup_browser()
+
+        last_error = None
+
+        # Try browser mode with retries
+        if not force_text_mode:
+            for attempt in range(self.config.browser_launch_retries):
+                try:
+                    await self._cleanup_browser()
+                    try:
+                        from crawl4ai import BrowserConfig as _BC
+                        import sys as _sys_init
+                        safe_verbose = False if _sys_init.platform == 'win32' else self.config.verbose
+                        browser_config = _BC(
+                            headless=self.config.headless,
+                            verbose=safe_verbose,
+                            user_agent=self.config.user_agent,
+                            enable_stealth=True,
+                            viewport_width=1920,
+                            viewport_height=1080,
+                        )
+                        self.crawler = AsyncWebCrawler(config=browser_config)
+                    except (ImportError, TypeError):
+                        self.crawler = AsyncWebCrawler(
+                            headless=self.config.headless,
+                            verbose=False,
+                            user_agent=self.config.user_agent,
+                        )
+                    await self.crawler.start()
+                    self._current_mode = 'browser'
+                    logger.info(f"Crawl4AI crawler initialized (attempt {attempt + 1})")
+                    return
+                except Exception as browser_err:
+                    last_error = browser_err
+                    logger.warning(f"Browser launch failed (attempt {attempt + 1}/{self.config.browser_launch_retries}): {browser_err}")
+                    await self._cleanup_browser()
+                    if attempt < self.config.browser_launch_retries - 1:
+                        delay = self.config.browser_launch_retry_delay * (2 ** attempt)
+                        await asyncio.sleep(delay)
+
+            logger.warning(f"Browser mode failed after {self.config.browser_launch_retries} attempts")
+
+        # Fallback: text mode (no full browser)
+        try:
+            await self._cleanup_browser()
+            try:
+                from crawl4ai import BrowserConfig as _BC2
+                browser_config = _BC2(headless=True, text_mode=True, verbose=False)
                 self.crawler = AsyncWebCrawler(config=browser_config)
             except (ImportError, TypeError):
-                # Fallback for older versions without BrowserConfig or enable_stealth
-                self.crawler = AsyncWebCrawler(
-                    headless=self.config.headless,
-                    verbose=self.config.verbose,
-                    user_agent=self.config.user_agent,
-                )
+                self.crawler = AsyncWebCrawler(headless=True, verbose=False)
             await self.crawler.start()
-            logger.info("Crawl4AI crawler initialized successfully")
+            self._current_mode = 'text'
+            logger.info("Crawl4AI crawler initialized in text mode (fallback)")
         except Exception as e:
             logger.error(f"Failed to initialize Crawl4AI crawler: {e}")
+            await self._cleanup_browser()
+            if last_error:
+                raise last_error
             raise
 
     async def close(self):
         """Close the crawler instance."""
-        if self.crawler:
-            try:
-                await self.crawler.close()
-                logger.info("Crawl4AI crawler closed successfully")
-            except Exception as e:
-                logger.error(f"Error closing Crawl4AI crawler: {e}")
+        await self._cleanup_browser()
+        logger.info("Crawl4AI crawler closed successfully")
 
     async def restart(self):
         """Restart the crawler instance (close and reinitialize)."""
         logger.info("Restarting Crawl4AI crawler to free resources")
-        await self.close()
+        await self._cleanup_browser()
+        await asyncio.sleep(1)
         await self.initialize()
 
     def validate_url(self, url: str) -> Tuple[bool, Optional[str]]:
@@ -268,10 +358,21 @@ class Crawl4AIWrapper:
 
         url = normalized_url_or_error
 
-        if not self.crawler:
+        # Proactive browser restart every N scrapes to prevent memory buildup
+        self._scrape_count += 1
+        if self._scrape_count >= self._max_scrapes_before_restart:
+            logger.info(f"Proactive browser restart after {self._scrape_count} scrapes...")
+            self._scrape_count = 0
+            await self._cleanup_browser()
+            await asyncio.sleep(1)
+
+        # Reinitialize if browser is not alive
+        if not self._is_browser_alive():
+            logger.debug("Browser not alive, reinitializing...")
             await self.initialize()
 
         result = ScrapingResult(url=url, success=False)
+        max_browser_reinit = 2
 
         for attempt in range(self.config.retry_attempts):
             try:
@@ -413,14 +514,14 @@ class Crawl4AIWrapper:
         }
     }
 
-    // HardwareWarehouse specific - Remove popup with CSS then wait
+    // HardwareWarehouse specific - block popup overlays
     if (window.location.href.includes('hardwarehouse.co.th')) {
-        console.log('HardwareWarehouse: Blocking popup with CSS...');
+        console.log('HardwareWarehouse: current URL:', window.location.href);
 
-        // Inject CSS to hide the notification popup overlay
+        // Block popup overlays so they don't obscure content
         const style = document.createElement('style');
         style.textContent = `
-            /* Hide notification permission popup and overlays */
+            .mfp-bg, .mfp-wrap, .mfp-ready,
             .modal, .popup, [class*="modal"], [class*="popup"],
             [class*="notification"], [class*="permission"],
             .swal2-container, .sweet-alert, [role="dialog"],
@@ -428,18 +529,11 @@ class Crawl4AIWrapper:
                 display: none !important;
                 visibility: hidden !important;
             }
-            /* Remove overlay backgrounds */
-            body > div[style*="position: fixed"],
-            body > div[style*="position: absolute"][style*="top: 0"] {
-                display: none !important;
-            }
         `;
         document.head.appendChild(style);
 
-        // Wait 3 seconds for page to load with popup hidden
         await new Promise(resolve => setTimeout(resolve, 3000));
-
-        console.log('HardwareWarehouse: Popup blocked, page loaded');
+        console.log('HardwareWarehouse: Done waiting, current URL:', window.location.href);
     } else {
         // Wait for initial page load for other sites
         await new Promise(resolve => setTimeout(resolve, 1500));
@@ -463,32 +557,48 @@ class Crawl4AIWrapper:
 })();
                 """
 
+                # Inject actual URL into HardwareWarehouse JS code (for redirect detection)
+                js_scroll_code = js_scroll_code.replace('__HW_TARGET_URL__', url)
+
                 # Perform the crawl using CrawlerRunConfig if available (v0.7.x+)
                 if CrawlerRunConfig is not None and self.config.use_browser:
-                    # HardwareWarehouse needs longer timeout due to popup handling + dynamic content
                     is_hardwarehouse = 'hardwarehouse.co.th' in url
-                    timeout_ms = 60000 if is_hardwarehouse else 45000
+                    is_homepro = 'homepro.co.th' in url
+                    # HardwareWarehouse needs longer timeout; HomePro capped at 20s to avoid hanging
+                    if is_hardwarehouse:
+                        timeout_ms = 90000
+                    elif is_homepro:
+                        timeout_ms = 20000  # Hard cap: don't wait more than 20s for HomePro
+                    else:
+                        timeout_ms = 45000
                     # Delay before capturing HTML to ensure API responses are rendered
-                    # HardwareWarehouse loads main product data via delayed API, need 5+ second delay
-                    delay_before_html = 10.0 if is_hardwarehouse else 0.1
+                    delay_before_html = 0.5 if is_hardwarehouse else 0.1
+
+                    # For HomePro only: attach proxy config if provided (bypasses Cloudflare)
+                    homepro_proxy_config = None
+                    if is_homepro and self.config.homepro_proxy:
+                        homepro_proxy_config = self.config.homepro_proxy
 
                     run_config = CrawlerRunConfig(
                         word_count_threshold=self.config.min_content_length,
                         extraction_strategy=extraction_strategy,
-                        js_code=js_scroll_code,  # Enable JavaScript for all sites including HardwareWarehouse (for popup blocking)
+                        js_code=js_scroll_code,
                         wait_until='domcontentloaded',
-                        wait_for=None if is_hardwarehouse else (wait_for or "() => document.readyState === 'complete' && document.body && document.body.innerText.length > 100"),  # NO wait_for for HardwareWarehouse
+                        wait_for=wait_for or ("() => document.querySelector('[class*=\"p-title-main\"]') !== null && document.body.innerText.includes('฿')" if is_hardwarehouse else "() => document.readyState === 'complete' && document.body && document.body.innerText.length > 100"),
                         css_selector=css_selector or "body",
                         simulate_user=self.config.simulate_user,
                         override_navigator=True,
                         page_timeout=timeout_ms,
                         delay_before_return_html=delay_before_html,
+                        proxy_config=homepro_proxy_config,
+                        remove_overlay_elements=is_hardwarehouse,
                     )
                     # Wrap arun with asyncio timeout to catch frozen pages
+                    # Use 120s to accommodate HomePro's 25s retry delay + page load time
                     try:
                         crawl_result = await asyncio.wait_for(
                             self.crawler.arun(url=url, config=run_config),
-                            timeout=60  # 60 second total timeout
+                            timeout=120
                         )
                     except asyncio.TimeoutError:
                         logger.error(f"Page load timeout for {url} - freezing detected")
@@ -575,30 +685,36 @@ class Crawl4AIWrapper:
                     logger.warning(f"Failed to scrape {url}: {error_msg}")
 
             except Exception as e:
-                error_str = str(e)
+                error_str = str(e).encode('ascii', 'replace').decode('ascii')
                 result.error_message = f"Scraping error: {error_str}"
-                logger.error(f"Error scraping {url} (attempt {attempt + 1}): {e}")
+                logger.error(f"Error scraping {url} (attempt {attempt + 1}): {error_str}")
 
-                # Check if browser crashed - need to reinitialize
-                if "Target page, context or browser has been closed" in error_str or "Browser.new_context" in error_str:
-                    logger.warning(f"Browser crashed while scraping {url}, attempting to reinitialize...")
-                    try:
-                        await self.close()
-                        await self.initialize()
-                        logger.info("Browser reinitialized successfully after crash")
-                        # Add delay after restart
-                        await asyncio.sleep(2)
-                        # Don't break - continue to next retry attempt with fresh browser
-                        continue
-                    except Exception as restart_error:
-                        logger.error(f"Failed to reinitialize browser: {restart_error}")
-                        # If restart failed, break out
-                        break
+                # Check if browser crashed - reinitialize with retry limit
+                if self._is_browser_closed_error(e):
+                    if self._browser_reinit_attempts < max_browser_reinit:
+                        self._browser_reinit_attempts += 1
+                        logger.warning(
+                            f"Browser closed during scraping, reinitializing "
+                            f"(reinit {self._browser_reinit_attempts}/{max_browser_reinit})..."
+                        )
+                        try:
+                            await self.initialize()
+                            await asyncio.sleep(2)
+                            continue
+                        except Exception as reinit_err:
+                            logger.error(f"Failed to reinitialize browser: {reinit_err}")
+                            try:
+                                await self.initialize(force_text_mode=True)
+                                continue
+                            except Exception as text_err:
+                                logger.error(f"Text mode fallback also failed: {text_err}")
+                    else:
+                        logger.warning(f"Max browser reinit attempts ({max_browser_reinit}) reached")
 
                 if attempt == self.config.retry_attempts - 1:
-                    # Final attempt failed
                     break
 
+        self._browser_reinit_attempts = 0
         return result
 
     async def scrape_urls(

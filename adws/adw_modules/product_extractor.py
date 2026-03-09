@@ -2811,17 +2811,94 @@ class HardwareWarehouseExtractor(ProductExtractor):
             if sku_match:
                 product.sku = sku_match.group(1)
 
+        # ── PRODUCT DETAIL PAGE ─────────────────────────────────────────────
+        # Detect detail page by presence of the p-title-main heading
+        is_detail_page = bool(re.search(r'class="[^"]*p-title-main[^"]*"', html_content))
+
+        if is_detail_page:
+            # 1. Name — <h4 class="... p-title-main ...">
+            name_match = re.search(r'<h[1-6][^>]*class="[^"]*p-title-main[^"]*"[^>]*>(.*?)</h[1-6]>', html_content, re.DOTALL)
+            if name_match:
+                product.name = self._clean_text(name_match.group(1))
+
+            # 2. SKU from page (overrides URL if present)
+            sku_page = re.search(r'รหัสสินค้า:\s*([A-Z0-9\-]+)', html_content)
+            if sku_page:
+                product.sku = sku_page.group(1)
+
+            # 3. Price — <h2 class="text-blue1 ...">฿21,870.00</h2>
+            price_match = re.search(r'<h2[^>]*class="[^"]*text-blue1[^"]*"[^>]*>฿([\d,]+(?:\.\d{2})?)</h2>', html_content)
+            if price_match:
+                product.current_price = float(price_match.group(1).replace(',', ''))
+
+            # 4. Original price — look for a second price in price-area (strikethrough/original)
+            #    Pattern: price-area contains two prices (discounted + original)
+            price_area_match = re.search(r'class="[^"]*price-area[^"]*"[^>]*>(.*?)</span>', html_content, re.DOTALL)
+            if price_area_match:
+                price_area_html = price_area_match.group(1)
+                all_prices = re.findall(r'฿([\d,]+(?:\.\d{2})?)', price_area_html)
+                if len(all_prices) >= 2:
+                    # First is current (lowest), second is original
+                    prices_float = [float(p.replace(',', '')) for p in all_prices]
+                    product.current_price = min(prices_float)
+                    product.original_price = max(prices_float)
+
+            # 5. Image — twitter:image meta tag is the reliable product image
+            img_meta = re.search(r'twitter:image["\s][^>]*content="(https://[^"]+)"', html_content)
+            if img_meta:
+                product.images = [img_meta.group(1)]
+            elif product.sku:
+                # Fallback: construct image URL from SKU pattern
+                sku_num = re.match(r'^(\d+)', product.sku)
+                if sku_num:
+                    product.images = [f"https://www.hardwarehouse.co.th/assets/images/{sku_num.group(1)}_1.jpg"]
+
+            # 6. Category — from the product breadcrumb section (anchored by 'หมวดสินค้าทั้งหมด:')
+            #    Extract the section between that label and the SKU line to avoid nav sidebar
+            breadcrumb_section_match = re.search(
+                r'หมวดสินค้าทั้งหมด:</span>(.*?)รหัสสินค้า:', html_content, re.DOTALL)
+            if breadcrumb_section_match:
+                bc_html = breadcrumb_section_match.group(1)
+                # childcategory is most specific
+                child_cat = re.search(r'catalog\?childcategory=([^"&\s]+)', bc_html)
+                if child_cat:
+                    product.category = child_cat.group(1).replace('-', ' ')
+                else:
+                    sub_cat = re.search(r'catalog\?subcategory=([^"&\s]+)', bc_html)
+                    if sub_cat:
+                        product.category = sub_cat.group(1).replace('-', ' ')
+                    else:
+                        cat = re.search(r'catalog\?category=([^"&\s]+)', bc_html)
+                        if cat:
+                            product.category = cat.group(1).replace('-', ' ')
+
+            # 7. Brand — ALL-CAPS word(s) in the product name (may be at start or end)
+            if product.name:
+                # Find all sequences of uppercase-only tokens (brand names like CHAMPION, SCHEPPACH)
+                caps_words = re.findall(r'\b([A-Z][A-Z0-9\-\.]+)\b', product.name)
+                if caps_words:
+                    product.brand = caps_words[-1]  # Last caps word is usually brand
+
+            # 8. Description — p.text-muted contains short description / spec summary
+            desc_match = re.search(r'<p[^>]*class="text-muted"[^>]*>(.*?)</p>', html_content, re.DOTALL)
+            if desc_match:
+                desc = self._clean_text(desc_match.group(1))
+                if desc and desc != product.name:
+                    product.description = desc
+
+            # 9. Set retailer and return early
+            product.retailer = "HardwareWarehouse"
+            return product
+
+        # ── CATALOG / CAROUSEL PAGE (legacy) ────────────────────────────────
         # Find the product section matching this URL
-        # HardwareWarehouse shows products in carousel/grid with href matching the URL
-        # Note: There are typically TWO anchor tags - one for image, one for title+prices
-        # We need the one containing titlePd
         if url and product.sku:
             # Find the anchor tag that contains titlePd and prices
             product_block_pattern = rf'<a href="{re.escape(url)}"[^>]*>.*?<h5[^>]*class="[^"]*titlePd[^"]*"[^>]*>(.*?)</a>'
             product_block_match = re.search(product_block_pattern, html_content, re.DOTALL)
 
             if product_block_match:
-                product_html = product_block_match.group(0)  # Get entire match including <a> tag
+                product_html = product_block_match.group(0)
 
                 # 1. Extract name from <h5 class="titlePd">
                 name_match = re.search(r'<h5[^>]*class="[^"]*titlePd[^"]*"[^>]*>(.*?)</h5>', product_html, re.DOTALL)
@@ -2831,36 +2908,29 @@ class HardwareWarehouseExtractor(ProductExtractor):
                         product.name = name
 
                 # 2. Extract prices
-                # Check if there's a discount (priceS section exists)
                 price_s_match = re.search(r'<div[^>]*class="[^"]*priceS[^"]*"[^>]*>฿([\d,]+(?:\.\d{2})?)\s*<span>\s*฿([\d,]+(?:\.\d{2})?)</span>', product_html, re.DOTALL)
                 if price_s_match:
-                    # priceS format: current price + original price in span
                     current_price = price_s_match.group(1).replace(',', '')
                     original_price = price_s_match.group(2).replace(',', '')
                     product.current_price = float(current_price)
                     product.original_price = float(original_price)
                 else:
-                    # No discount - just priceN
                     price_n_match = re.search(r'<div[^>]*class="[^"]*priceN[^"]*"[^>]*>฿([\d,]+(?:\.\d{2})?)</div>', product_html)
                     if price_n_match:
                         current_price = price_n_match.group(1).replace(',', '')
                         product.current_price = float(current_price)
 
-        # Fallback: If we didn't find the product in a block, try broader patterns
-        if not product.name:
-            # Try to find titlePd anywhere with the SKU nearby
-            if product.sku:
-                # Look for titlePd near the SKU
-                sku_context_pattern = rf'{re.escape(product.sku)}[^<]*?<h5[^>]*class="[^"]*titlePd[^"]*"[^>]*>(.*?)</h5>'
-                name_match = re.search(sku_context_pattern, html_content, re.DOTALL)
-                if name_match:
-                    name = self._clean_text(name_match.group(1))
-                    if name:
-                        product.name = name
+        # Fallback: titlePd anywhere near the SKU
+        if not product.name and product.sku:
+            sku_context_pattern = rf'{re.escape(product.sku)}[^<]*?<h5[^>]*class="[^"]*titlePd[^"]*"[^>]*>(.*?)</h5>'
+            name_match = re.search(sku_context_pattern, html_content, re.DOTALL)
+            if name_match:
+                name = self._clean_text(name_match.group(1))
+                if name:
+                    product.name = name
 
         # 3. Extract images - look for images inside the product link
         if url:
-            # Find the imgpd div containing the product link, then extract img inside
             img_pattern = rf'<div[^>]*class="[^"]*imgpd[^"]*"[^>]*>.*?<a href="{re.escape(url)}"[^>]*>.*?<img[^>]*src="([^"]+)"'
             img_match = re.search(img_pattern, html_content, re.DOTALL)
             if img_match:

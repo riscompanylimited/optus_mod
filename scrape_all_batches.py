@@ -85,7 +85,8 @@ def run_scraper(
     output_dir: Path,
     retailer: str,
     batch_number: int,
-    verbose: bool = True
+    verbose: bool = True,
+    homepro_proxy: str = None
 ) -> bool:
     """Run the scraper on a URL file."""
     
@@ -120,12 +121,19 @@ def run_scraper(
     elif retailer == 'homepro':
         # Homepro needs lower concurrency to avoid browser crashes
         cmd.extend(['--max-concurrent', '3', '--delay', '2.0'])
+        # Add proxy if provided (to bypass Cloudflare Turnstile)
+        if homepro_proxy:
+            cmd.extend(['--proxy', homepro_proxy])
     
     # Set environment variables for proper encoding and unbuffered output
     import os
     env = os.environ.copy()
     env['PYTHONIOENCODING'] = 'utf-8'
     env['PYTHONUNBUFFERED'] = '1'
+    # Force Rich to use ANSI mode instead of legacy Win32 console
+    # This prevents UnicodeEncodeError from crawl4ai's Unicode progress chars (↓ ✓ ◆ ●)
+    env['TERM'] = 'xterm-256color'
+    env['COLORTERM'] = 'truecolor'
     
     if verbose:
         print(f"      🔄 Scraping in progress...", flush=True)
@@ -266,7 +274,8 @@ def scrape_retailer_batches(
     temp_dir: Path,
     sleep_between: int = 10,
     continue_on_error: bool = True,
-    verbose: bool = True
+    verbose: bool = True,
+    homepro_proxy: str = None
 ):
     """Scrape all batches for a retailer with smart deduplication."""
     
@@ -335,7 +344,7 @@ def scrape_retailer_batches(
         create_filtered_url_file(unscraped_urls, temp_file)
         
         # Run scraper with incremental batch counter
-        success = run_scraper(temp_file, scraped_dir, retailer, batch_counter, verbose)
+        success = run_scraper(temp_file, scraped_dir, retailer, batch_counter, verbose, homepro_proxy=homepro_proxy)
         
         # Clean up temp file
         try:
@@ -388,7 +397,8 @@ def scrape_all_retailers(
     sleep_between: int = 10,
     continue_on_error: bool = True,
     verbose: bool = True,
-    specific_retailer: str = None
+    specific_retailer: str = None,
+    homepro_proxy: str = None
 ):
     """Scrape all retailers automatically."""
     
@@ -439,7 +449,8 @@ def scrape_all_retailers(
             temp_dir=temp_dir,
             sleep_between=sleep_between,
             continue_on_error=continue_on_error,
-            verbose=verbose
+            verbose=verbose,
+            homepro_proxy=homepro_proxy
         )
     
     # Clean up temp directory
@@ -507,9 +518,15 @@ def main():
         default=None,
         help='Process only this specific retailer (e.g., globalhouse, homepro)'
     )
-    
+    parser.add_argument(
+        '--homepro-proxy',
+        type=str,
+        default=None,
+        help='Proxy URL for HomePro only, to bypass Cloudflare (e.g. http://user:pass@host:port)'
+    )
+
     args = parser.parse_args()
-    
+
     scrape_all_retailers(
         split_base_dir=args.split_dir,
         scraped_base_dir=args.output_dir,
@@ -517,7 +534,8 @@ def main():
         sleep_between=args.sleep_between,
         continue_on_error=args.continue_on_error,
         verbose=not args.quiet,
-        specific_retailer=args.retailer
+        specific_retailer=args.retailer,
+        homepro_proxy=args.homepro_proxy
     )
 
 

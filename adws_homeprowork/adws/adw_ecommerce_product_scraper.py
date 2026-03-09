@@ -48,28 +48,6 @@ from rich.progress import Progress, TaskID, BarColumn, TextColumn
 # Add the parent directory to the path so we can import adw_modules as a package
 sys.path.insert(0, os.path.dirname(__file__))
 
-# Load environment variables
-try:
-    from dotenv import load_dotenv
-    env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.env')
-    load_dotenv(env_path)
-except ImportError:
-    pass
-
-
-def _env_bool(key: str, default: bool = False) -> bool:
-    """Get boolean value from environment variable."""
-    value = os.environ.get(key, '').lower()
-    if value in ('true', '1', 'yes', 'on'):
-        return True
-    elif value in ('false', '0', 'no', 'off'):
-        return False
-    return default
-
-
-# Check if writing to agents folder is enabled
-WRITE_AGENTS_FOLDER = _env_bool('SCRAPER_WRITE_AGENTS_FOLDER', True)
-
 from adw_modules.crawl4ai_wrapper import (
     Crawl4AIWrapper,
     ScrapingConfig,
@@ -116,18 +94,14 @@ def print_status_panel(
 
     content = f"{icon} {action}"
 
-    try:
-        console.print(
-            Panel(
-                content,
-                title=f"[bold {border_style}]{title}[/bold {border_style}]",
-                border_style=border_style,
-                padding=(0, 1),
-            )
+    console.print(
+        Panel(
+            content,
+            title=f"[bold {border_style}]{title}[/bold {border_style}]",
+            border_style=border_style,
+            padding=(0, 1),
         )
-    except Exception as e:
-        # Fallback for Windows terminal rendering issues
-        print(f"[{title}] {action}", flush=True)
+    )
 
 
 def create_output_directory_structure(base_output_folder: str, adw_id: str, organization_type: str = "date") -> str:
@@ -227,17 +201,8 @@ def load_urls_from_file(file_path: str) -> List[str]:
         raise click.ClickException(f"Failed to load URLs from {file_path}: {e}")
 
 
-async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, console: Console, gbh_location: Optional[str] = None) -> Optional[ProductData]:
-    """Extract product data from a single URL.
-
-    Args:
-        url: Product URL to scrape
-        wrapper: Crawl4AI wrapper instance
-        adw_id: ADW ID for tracking
-        console: Rich console for output
-        gbh_location: Optional location name for GlobalHouse price by location
-    """
-    # import sys  # Ensure sys is available for error logging
+async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, console: Console) -> Optional[ProductData]:
+    """Extract product data from a single URL."""
     try:
         # Determine specific wait conditions per retailer
         css_selector = None
@@ -250,163 +215,86 @@ async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, 
         elif 'homepro.co.th' in url:
             # HomePro needs to wait for price element to load (React SPA)
             wait_for = "() => document.querySelector('[class*=\"price\"]') !== null && document.body.innerText.includes('฿')"
-        elif 'globalhouse.co.th' in url and gbh_location:
-            # GlobalHouse with location selection - wait for location selection JavaScript to complete
-            # Check for SUCCESS or ERROR message in page content
-            wait_for = "() => document.body.innerText.includes('SUCCESS: Location selection complete') || document.body.innerText.includes('[LOCATION ERROR]')"
-        else:
-            # Default wait condition for other retailers (Thai Watsadu, DoHome, MegaHome, Global House without location)
-            # Ensure page has meaningful content before scraping
-            wait_for = "() => document.readyState === 'complete' && document.body && document.body.innerText.length > 500"
 
-        # Scrape the URL (with optional GlobalHouse location selection)
-        result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for, gbh_location=gbh_location)
-        
-        # HomePro: Retry once if we get empty page (execution context destroyed)
-        if 'homepro.co.th' in url and result.success and result.html and len(result.html) < 100:
-            print(f"[SCRAPER] ⚠️ HomePro: Empty page detected ({len(result.html)} chars), retrying once...", flush=True, file=sys.stderr)
-            print(f"[SCRAPER] This happens when page navigation destroys execution context during wait_for", flush=True, file=sys.stderr)
-            
-            import asyncio
-            # Wait a bit before retry
-            await asyncio.sleep(5)
-            
-            # Retry with longer delay
-            print(f"[SCRAPER] HomePro RETRY: Adding 25s initial delay...", flush=True, file=sys.stderr)
-            await asyncio.sleep(25)
-            print(f"[SCRAPER] HomePro RETRY: Now attempting scrape...", flush=True, file=sys.stderr)
+        # Scrape the URL
+        result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
 
-            result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for, gbh_location=gbh_location)
-            
-            if result.success and result.html and len(result.html) > 100:
-                print(f"[SCRAPER] ✓ Retry succeeded! HTML length: {len(result.html)}", flush=True, file=sys.stderr)
-            else:
-                print(f"[SCRAPER] ✗ Retry still failed. HTML length: {len(result.html) if result.html else 0}", flush=True, file=sys.stderr)
-        
-        # HomePro: Validate captured page state
-        if 'homepro.co.th' in url and result.success and result.html:
-            import re
-            # Check body tag to verify we captured the right state
-            body_match = re.search(r'<body[^>]*>', result.html)
-            if body_match:
-                body_tag = body_match.group(0)
-                print(f"[SCRAPER] HomePro: Captured page body tag: {body_tag}", flush=True, file=sys.stderr)
-                if 'home-page' in body_tag:
-                    print(f"[SCRAPER] ⚠️ WARNING: Page still in home-page state! This should not happen.", flush=True, file=sys.stderr)
-                elif 'product-page' in body_tag or 'pdp-' in body_tag:
-                    print(f"[SCRAPER] ✓ Page correctly in product-page state", flush=True, file=sys.stderr)
-                else:
-                    print(f"[SCRAPER] ⚠️ UNKNOWN page state (not home-page or product-page)", flush=True, file=sys.stderr)
-        
-        # DISABLED: Post-load wait and cleanup - they don't help if HTML is already empty
-        # # HomePro: Give extra time for React to fully render (especially in slow networks)
-        # if 'homepro.co.th' in url and result.success:
-        #     import asyncio
-        #     print(f"[SCRAPER] HomePro: Waiting 20 extra seconds for React rendering...", flush=True, file=sys.stderr)
-        #     await asyncio.sleep(20)
-        #     print(f"[SCRAPER] HomePro: Extra wait complete", flush=True, file=sys.stderr)
-        #     
-        #     # Force browser cleanup to prevent state pollution for next HomePro scrape
-        #     print(f"[SCRAPER] HomePro: Cleaning browser state for next scrape...", flush=True, file=sys.stderr)
-        #     await wrapper._cleanup_browser()
-        #     print(f"[SCRAPER] HomePro: Browser cleanup complete", flush=True, file=sys.stderr)
-
-        print(f"[SCRAPER] Scrape result - Success: {result.success}", flush=True, file=sys.stderr)
-        if result.success:
-            print(f"[SCRAPER] HTML length: {len(result.html) if result.html else 0}", flush=True, file=sys.stderr)
-            print(f"[SCRAPER] Content length: {len(result.content) if result.content else 0}", flush=True, file=sys.stderr)
-            
-            # HomePro: Detect if page didn't actually load despite wait_for passing
-            if 'homepro.co.th' in url and result.html and len(result.html) < 500:
-                print(f"[SCRAPER] ⚠️  EMPTY PAGE: HomePro HTML only {len(result.html)} chars - wait_for passed but page is blank!", flush=True, file=sys.stderr)
-                print(f"[SCRAPER] This suggests wait_for has a bug or page is being cleared", flush=True, file=sys.stderr)
-                # Don't mark as failed yet - let extraction handle it
-        
         if not result.success:
             print_status_panel(console, f"Failed to scrape: {result.error_message}", adw_id, "extraction", "error", url)
             return None
 
-        html_length = len(result.html) if result.html else 0
-        content_length = len(result.content) if result.content else 0
-        print_status_panel(console, f"Extracted HTML: {html_length} chars, Content: {content_length} chars", adw_id, "extraction", "success", url)
-        
-        # DEBUG: For HomePro, check if key elements are present
-        if 'homepro.co.th' in url and result.html:
-            has_json_ld = 'application/ld+json' in result.html
-            has_price_element = 'price' in result.html.lower()
-            has_product_name = '<h1' in result.html
-            print(f"[HomePro DEBUG] HTML analysis:")
-            print(f"  Has JSON-LD: {has_json_ld}")
-            print(f"  Has price element: {has_price_element}")
-            print(f"  Has H1 tag: {has_product_name}")
+        print_status_panel(console, f"Extracted {len(result.content) if result.content else 0} characters", adw_id, "extraction", "success", url)
+
+        # Debug: Save HTML for HomePro analysis (each product separately)
+        # if 'homepro.co.th' in url and result.html:
+        #     import re as re_debug
+        #     sku_match = re_debug.search(r'/p/(\d+)', url)
+        #     sku = sku_match.group(1) if sku_match else 'unknown'
+        #     debug_path = Path(f"results/homepro_debug_{sku}.html")
+        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
+        #     with open(debug_path, "w", encoding="utf-8") as f:
+        #         f.write(result.html)
+
+        # # Debug: Save HTML for MegaHome analysis (each product separately)
+        # if 'megahome.co.th' in url and result.html:
+        #     import re as re_debug
+        #     # MegaHome URL format: /p/1234567
+        #     sku_match = re_debug.search(r'/p/(\d+)', url)
+        #     sku = sku_match.group(1) if sku_match else 'unknown'
+        #     debug_path = Path(f"results/megahome_debug_{sku}.html")
+        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
+        #     with open(debug_path, "w", encoding="utf-8") as f:
+        #         f.write(result.html)
+
+        # # Debug: Save HTML for Boonthavorn analysis (each product separately)
+        # if 'boonthavorn.com' in url and result.html:
+        #     import re as re_debug
+        #     # Boonthavorn URL format: /brand-SKU (e.g., /3m-1161387)
+        #     sku_match = re_debug.search(r'/([^/]+)-(\d+)', url)
+        #     sku = sku_match.group(2) if sku_match else 'unknown'
+        #     debug_path = Path(f"results/boonthavorn_debug_{sku}.html")
+        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
+        #     with open(debug_path, "w", encoding="utf-8") as f:
+        #         f.write(result.html)
+
+        # # Debug: Save HTML for GlobalHouse analysis (each product separately)
+        # if 'globalhouse.co.th' in url and result.html:
+        #     import re as re_debug
+        #     # GlobalHouse URL format: .../product/...-i.5722007601022
+        #     sku_match = re_debug.search(r'i\.(\d+)', url)
+        #     sku = sku_match.group(1) if sku_match else 'unknown'
+        #     debug_path = Path(f"results/globalhouse_debug_{sku}.html")
+        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
+        #     with open(debug_path, "w", encoding="utf-8") as f:
+        #         f.write(result.html)
+
+        # # Debug: Save HTML for DoHome analysis (each product separately)
+        # if 'dohome.co.th' in url and result.html:
+        #     import re as re_debug
+        #     # DoHome URL format: .../product/name-12345678 (SKU at end after last dash)
+        #     sku_match = re_debug.search(r'-(\d+)(?:\?|$)', url)
+        #     sku = sku_match.group(1) if sku_match else 'unknown'
+        #     debug_path = Path(f"results/dohome_debug_{sku}.html")
+        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
+        #     with open(debug_path, "w", encoding="utf-8") as f:
+        #         f.write(result.html)
+
+        # # Debug: Save HTML for Thaiwatsadu analysis (each product separately)
+        # if 'thaiwatsadu.com' in url and result.html:
+        #     import re as re_debug
+        #     # Thaiwatsadu URL format: .../sku/12345678
+        #     sku_match = re_debug.search(r'/sku/(\d+)', url)
+        #     sku = sku_match.group(1) if sku_match else 'unknown'
+        #     debug_path = Path(f"results/thaiwatsadu_debug_{sku}.html")
+        #     debug_path.parent.mkdir(parents=True, exist_ok=True)
+        #     with open(debug_path, "w", encoding="utf-8") as f:
+        #         f.write(result.html)
 
         # Get appropriate extractor for the URL
-        # import sys
         extractor = get_extractor(url)
-        print(f"[SCRAPER] Using extractor: {type(extractor).__name__}", flush=True, file=sys.stderr)
         
         # Extract product data
-        print(f"[SCRAPER] Starting extraction...", flush=True, file=sys.stderr)
         product = extractor.extract_from_html(result.html or result.content, url)
-        print(f"[SCRAPER] Extraction complete. Product returned: {product is not None}", flush=True, file=sys.stderr)
-        
-        if product:
-            print(f"[SCRAPER] ✓ Product extracted successfully:", flush=True, file=sys.stderr)
-            print(f"    Name: {product.name}", flush=True, file=sys.stderr)
-            print(f"    Retailer: {product.retailer}", flush=True, file=sys.stderr)
-            print(f"    SKU: {product.sku}", flush=True, file=sys.stderr)
-            print(f"    Price: {product.current_price}", flush=True, file=sys.stderr)
-            print(f"    Brand: {product.brand}", flush=True, file=sys.stderr)
-        else:
-            print(f"[SCRAPER] ✗ Extraction returned None!", flush=True, file=sys.stderr)
-        
-        # Generic Retry: If price extraction failed, retry for ALL retailers
-        extraction_attempt = 1
-        max_extraction_retries = 3
-        
-        while extraction_attempt <= max_extraction_retries:
-            # Check if price is missing (critical field)
-            if not product or not product.current_price:
-                print(f"[SCRAPER DEBUG] Extraction completed for: {url}", flush=True, file=sys.stderr)
-                print(f"  Name: {product.name if product else None}", flush=True, file=sys.stderr)
-                print(f"  Price: {product.current_price if product else None}", flush=True, file=sys.stderr)
-                
-                if extraction_attempt < max_extraction_retries:
-                    print(f"[SCRAPER] ⚠️ Price not found (attempt {extraction_attempt}/{max_extraction_retries}), retrying...", flush=True, file=sys.stderr)
-                    
-                    import asyncio
-                    # Wait before retry (5 seconds each attempt)
-                    retry_delay = 5
-                    print(f"[SCRAPER] RETRY: Waiting {retry_delay}s before re-scraping...", flush=True, file=sys.stderr)
-                    await asyncio.sleep(retry_delay)
-                    
-                    # Re-scrape the page
-                    print(f"[SCRAPER] RETRY: Re-scraping page (attempt {extraction_attempt + 1})...", flush=True, file=sys.stderr)
-                    result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for, gbh_location=gbh_location)
-                    
-                    if result.success and result.html:
-                        print(f"[SCRAPER] RETRY: Scrape successful, HTML length: {len(result.html)}", flush=True, file=sys.stderr)
-                        
-                        # Re-extract
-                        print(f"[SCRAPER] RETRY: Re-extracting data...", flush=True, file=sys.stderr)
-                        product = extractor.extract_from_html(result.html or result.content, url)
-                        
-                        if product and product.current_price:
-                            print(f"[SCRAPER] ✓ RETRY SUCCEEDED! Got Price={product.current_price}", flush=True, file=sys.stderr)
-                            break  # Success! Exit retry loop
-                        else:
-                            print(f"[SCRAPER] ✗ RETRY: Price still not found", flush=True, file=sys.stderr)
-                    else:
-                        print(f"[SCRAPER] ✗ RETRY: Scrape failed: {result.error_message if result else 'No result'}", flush=True, file=sys.stderr)
-                    
-                    extraction_attempt += 1
-                else:
-                    # Final attempt failed
-                    print(f"[SCRAPER] ✗✗✗ All {max_extraction_retries} extraction attempts failed!", flush=True, file=sys.stderr)
-                    break
-            else:
-                # Extraction succeeded, exit retry loop
-                break
         
         # LLM Fallback Logic - TEMPORARILY DISABLED due to LLMConfig ForwardRef issue in crawl4ai
         # The primary extraction with JSON-LD and Quick Info parsing should be sufficient
@@ -419,11 +307,8 @@ async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, 
 
         if product:
             print_status_panel(console, f"Successfully extracted: {product.name[:50]}...", adw_id, "extraction", "success", url)
-            print(f"[SCRAPER] Returning product object", flush=True, file=sys.stderr)
             return product
         else:
-            # import sys
-            print(f"[SCRAPER] ✗✗✗ EXTRACTION FAILED - Returning None for {url}", flush=True, file=sys.stderr)
             print_status_panel(console, "Failed to extract product data", adw_id, "extraction", "error", url)
             return None
 
@@ -502,8 +387,8 @@ def generate_summary_stats(products: List[ProductData]) -> Dict[str, Any]:
 )
 @click.option(
     "--output-file",
-    default="products.json",
-    help="Output file path for scraped product data"
+    default=None,
+    help="Output file path for scraped product data (defaults to retailer_name.json)"
 )
 @click.option(
     "--output-folder",
@@ -523,8 +408,8 @@ def generate_summary_stats(products: List[ProductData]) -> Dict[str, Any]:
 @click.option(
     "--max-concurrent",
     type=int,
-    default=int(os.getenv('SCRAPER_MAX_CONCURRENT', '3')),
-    help="Maximum concurrent requests (auto-reduced to 1 for HomePro)"
+    default=3,
+    help="Maximum concurrent requests"
 )
 @click.option(
     "--delay",
@@ -571,15 +456,14 @@ def generate_summary_stats(products: List[ProductData]) -> Dict[str, Any]:
     help="Run in test mode with minimal output"
 )
 @click.option(
-    "--gbh-location",
-    type=str,
-    default=None,
-    help="GlobalHouse location name for price by location (e.g., 'นครปฐม', 'ขอนแก่น')"
+    "--no-incremental-save",
+    is_flag=True,
+    help="Disable incremental saving (saves only at the end, reduces memory and I/O)"
 )
 def main(
     url: Optional[str],
     urls_file: Optional[str],
-    output_file: str,
+    output_file: Optional[str],
     output_folder: Optional[str],
     organization: str,
     adw_id: Optional[str],
@@ -592,7 +476,7 @@ def main(
     retry_delay: float,
     use_browser: bool,
     test: bool,
-    gbh_location: Optional[str],
+    no_incremental_save: bool,
 ):
     """E-commerce product data scraper."""
 
@@ -624,46 +508,27 @@ def main(
     if not urls:
         raise click.ClickException("No URLs found to scrape")
 
-    # DEBUG: Log working directory and paths
-    import sys as sys_module
-    print(f"\n[DEBUG] Working directory: {os.getcwd()}", flush=True, file=sys_module.stderr)
-    print(f"[DEBUG] Script location: {os.path.abspath(__file__)}", flush=True, file=sys_module.stderr)
-    print(f"[DEBUG] Output file parameter: {output_file}", flush=True, file=sys_module.stderr)
-    print(f"[DEBUG] Output folder parameter: {output_folder}", flush=True, file=sys_module.stderr)
-    print(f"[DEBUG] WRITE_AGENTS_FOLDER: {WRITE_AGENTS_FOLDER}\n", flush=True, file=sys_module.stderr)
-
     # Handle output directory structure
     if output_folder:
         # Create organized output directory structure
         output_dir = create_output_directory_structure(output_folder, adw_id, organization)
-        output_file_full_path = os.path.join(output_dir, output_file)
-        base_output_folder = output_dir
-    elif WRITE_AGENTS_FOLDER:
-        # Use legacy ADW structure (only if enabled via env)
-        output_dir = f"./agents/{adw_id}/ecommerce_scraper"
-        os.makedirs(output_dir, exist_ok=True)
-        output_file_full_path = os.path.join(output_dir, output_file)
+        # Use custom filename or default to combined.json
+        output_filename = output_file if output_file else "combined.json"
+        output_file_full_path = os.path.join(output_dir, output_filename)
         base_output_folder = output_dir
     else:
-        # No folder writing - use current directory
-        output_dir = "."
-        output_file_full_path = output_file
-        base_output_folder = "."
-
-    # DEBUG: Show resolved paths
-    print(f"[DEBUG] Resolved output_dir: {output_dir}", flush=True, file=sys_module.stderr)
-    print(f"[DEBUG] Resolved output_file_full_path: {output_file_full_path}", flush=True, file=sys_module.stderr)
-    print(f"[DEBUG] Resolved base_output_folder: {base_output_folder}\n", flush=True, file=sys_module.stderr)
-
-    # Check if any URLs are HomePro and reduce max_concurrent automatically
-    homepro_urls = [url for url in urls if 'homepro.co.th' in url.lower()]
-    if homepro_urls and max_concurrent > 1:
-        original_max_concurrent = max_concurrent
-        max_concurrent = 1  # Force sequential scraping for HomePro stability
-        # import sys
-        print(f"\n[HOMEPRO AUTO-ADJUST] Detected {len(homepro_urls)} HomePro URLs out of {len(urls)} total", flush=True, file=sys.stderr)
-        print(f"[HOMEPRO AUTO-ADJUST] Reducing max_concurrent: {original_max_concurrent} → 1", flush=True, file=sys.stderr)
-        print(f"[HOMEPRO AUTO-ADJUST] HomePro React pages require sequential scraping for stability\n", flush=True, file=sys.stderr)
+        # Use legacy ADW structure or results folder
+        if output_file:
+            # Custom output file specified
+            output_file_full_path = output_file
+            output_dir = os.path.dirname(output_file) or "./results"
+        else:
+            # No output file specified - will use retailer-based naming in results folder
+            output_dir = "./results"
+            output_file_full_path = os.path.join(output_dir, "combined.json")
+        
+        os.makedirs(output_dir, exist_ok=True)
+        base_output_folder = output_dir
 
     # Create scraping configuration
     config = create_simple_config(
@@ -697,30 +562,14 @@ def main(
     config_table.add_row("Use browser", str(use_browser))
     config_table.add_row("Headless", str(headless))
 
-    try:
-        console.print(
-            Panel(
-                config_table,
-                title=f"[bold blue]🛍️  E-commerce Product Scraper Configuration[/bold blue]",
-                border_style="blue",
-            )
+    console.print(
+        Panel(
+            config_table,
+            title=f"[bold blue]🛍️  E-commerce Product Scraper Configuration[/bold blue]",
+            border_style="blue",
         )
-    except Exception as e:
-        # Fallback for Windows terminal rendering issues
-        print(f"E-commerce Product Scraper Configuration:", flush=True)
-        print(f"  ADW ID: {adw_id}", flush=True)
-        print(f"  Products to scrape: {len(urls)}", flush=True)
-        print(f"  Input source: {source_description}", flush=True)
-        print(f"  Output file: {output_file_full_path}", flush=True)
-        if output_folder:
-            print(f"  Base output folder: {output_folder}", flush=True)
-        print(f"  Max concurrent: {max_concurrent}", flush=True)
-        print(f"  Timeout (seconds): {timeout}", flush=True)
-    
-    try:
-        console.print()
-    except:
-        pass
+    )
+    console.print()
 
     # Prepare for scraping
     products = []
@@ -739,7 +588,7 @@ def main(
                 if len(urls) == 1:
                     # Single product scraping
                     print_status_panel(console, f"Scraping {urls[0]}", adw_id, "scraping", urls[0])
-                    product = await extract_product_data(urls[0], wrapper, adw_id, console, gbh_location)
+                    product = await extract_product_data(urls[0], wrapper, adw_id, console)
                     return [product] if product else []
                 else:
                     # Batch scraping with progress indicator
@@ -755,59 +604,94 @@ def main(
                         async def scrape_with_semaphore(url: str) -> Optional[ProductData]:
                             async with semaphore:
                                 try:
-                                    product = await extract_product_data(url, wrapper, adw_id, console, gbh_location)
-                                    # Add delay between requests
-                                    if delay > 0:
-                                        await asyncio.sleep(delay)
-                                    return product
+                                    # Add aggressive timeout to prevent hanging on problematic URLs
+                                    # Use timeout value (not timeout + 30) for faster failure
+                                    product = await asyncio.wait_for(
+                                        extract_product_data(url, wrapper, adw_id, console),
+                                        timeout=timeout + 10  # Just 10s buffer beyond crawler timeout
+                                    )
+                                except asyncio.TimeoutError:
+                                    console.print(f"[red]⏱️  Timeout scraping {url} (>{timeout + 10}s) - skipping[/red]")
+                                    return None
+                                # Add delay between requests
+                                if delay > 0:
+                                    await asyncio.sleep(delay)
+                                return product
+
+                        # Process URLs in smaller batches to avoid memory issues
+                        # Create tasks in chunks to prevent creating all 30+ tasks at once
+                        chunk_size = max(1, min(max_concurrent * 2, 5))  # Process in small chunks
+                        
+                        for i in range(0, len(urls), chunk_size):
+                            url_chunk = urls[i:i + chunk_size]
+                            tasks = [scrape_with_semaphore(url) for url in url_chunk]
+                            
+                            # Wait for this chunk to complete before moving to next chunk
+                            for future in asyncio.as_completed(tasks):
+                                try:
+                                    result = await future
+                                    if result:
+                                        products.append(result)
+                                        
+                                        # Incremental save - separate files per retailer (only if enabled)
+                                        if not no_incremental_save:
+                                            try:
+                                                # Group products by retailer
+                                                from collections import defaultdict
+                                                products_by_retailer = defaultdict(list)
+                                                for p in products:
+                                                    retailer_name = p.retailer.lower().replace(' ', '_') if p.retailer else 'unknown'
+                                                    products_by_retailer[retailer_name].append(p.to_dict())
+                                                
+                                                # Save each retailer to a separate file
+                                                output_dir = os.path.dirname(output_file_full_path)
+                                                os.makedirs(output_dir, exist_ok=True)
+                                                
+                                                for retailer_name, retailer_products in products_by_retailer.items():
+                                                    retailer_file = os.path.join(output_dir, f"{retailer_name}.json")
+                                                    with open(retailer_file, 'w', encoding='utf-8') as f:
+                                                        json.dump(retailer_products, f, ensure_ascii=False, indent=2)
+                                            except Exception as e:
+                                                console.print(f"[yellow]Warning: Failed to save incremental results: {e}[/yellow]")
+                                except Exception as e:
+                                    console.print(f"[red]Error in scraping task: {str(e)}[/red]")
                                 finally:
-                                    # Update progress regardless of success/failure
                                     progress.advance(task_id)
 
-                        # Process all URLs concurrently
-                        tasks = [scrape_with_semaphore(url) for url in urls]
-                        
-                        # Use as_completed to process results as they finish
-                        for future in asyncio.as_completed(tasks):
-                            try:
-                                result = await future
-                                if result:
-                                    products.append(result)
-                                    print(f"[DEBUG] Added product to list. Total products: {len(products)}", flush=True)
-                                    print(f"[DEBUG] Product retailer: {result.retailer}", flush=True)
-                                    
-                                    # Incremental save - separate files per retailer
-                                    try:
-                                        # Group products by retailer
-                                        from collections import defaultdict
-                                        products_by_retailer = defaultdict(list)
-                                        for p in products:
-                                            retailer_name = p.retailer.lower().replace(' ', '_') if p.retailer else 'unknown'
-                                            products_by_retailer[retailer_name].append(p.to_dict())
-                                        
-                                        # Save each retailer to a separate file
-                                        output_dir = os.path.dirname(output_file_full_path)
-                                        os.makedirs(output_dir, exist_ok=True)
-                                        
-                                        for retailer_name, retailer_products in products_by_retailer.items():
-                                            retailer_file = os.path.join(output_dir, f"{retailer_name}.json")
-                                            print(f"[DEBUG] Writing {len(retailer_products)} products to: {retailer_file}", flush=True)
-                                            with open(retailer_file, 'w', encoding='utf-8') as f:
-                                                json.dump(retailer_products, f, ensure_ascii=False, indent=2)
-                                            print(f"[DEBUG] Successfully wrote file: {retailer_file}", flush=True)
-                                    except Exception as e:
-                                        print(f"[ERROR] Failed to save incremental results: {e}", flush=True)
-                                        import traceback
-                                        traceback.print_exc()
-                                        console.print(f"[yellow]Warning: Failed to save incremental results: {e}[/yellow]")
-                                else:
-                                    print(f"[DEBUG] Result was None - extraction failed for URL", flush=True)
-                                        
-                                progress.advance(task_id)
-                            except Exception as e:
-                                console.print(f"[red]Error in scraping task: {str(e)}[/red]")
-                                progress.advance(task_id)
-
+                    # Save file immediately after scraping
+                    if products:
+                        try:
+                            import sys
+                            from collections import defaultdict
+                            products_by_retailer = defaultdict(list)
+                            for p in products:
+                                retailer_name = p.retailer.lower().replace(' ', '_') if p.retailer else 'unknown'
+                                products_by_retailer[retailer_name].append(p.to_dict())
+                            
+                            output_dir = os.path.dirname(output_file_full_path) or "./results"
+                            os.makedirs(output_dir, exist_ok=True)
+                            
+                            if output_file:
+                                # Save all products to the specified file
+                                all_products_dict = [p.to_dict() for p in products]
+                                print(f"\n💾 Saving {len(all_products_dict)} products...")
+                                sys.stdout.flush()
+                                with open(output_file_full_path, 'w', encoding='utf-8') as f:
+                                    json.dump(all_products_dict, f, ensure_ascii=False, indent=2)
+                                print(f"✅ File saved: {output_file_full_path}")
+                                sys.stdout.flush()
+                            else:
+                                # Save separate file per retailer
+                                for retailer_name, retailer_products in products_by_retailer.items():
+                                    retailer_file = os.path.join(output_dir, f"{retailer_name}.json")
+                                    with open(retailer_file, 'w', encoding='utf-8') as f:
+                                        json.dump(retailer_products, f, ensure_ascii=False, indent=2)
+                                print(f"✅ Saved {len(products_by_retailer)} retailer files")
+                                sys.stdout.flush()
+                        except Exception as e:
+                            print(f"❌ Failed to save results: {e}")
+                            sys.stdout.flush()
+                    
                     return products
 
         # Run the scraping
@@ -853,29 +737,33 @@ def main(
             retailer_name = product.retailer.lower().replace(' ', '_') if product.retailer else 'unknown'
             products_by_retailer[retailer_name].append(product.to_dict())
 
-        # Save results - separate file per retailer
-        output_dir = os.path.dirname(output_file_full_path)
-        # Safeguard: if output_dir is empty, use current directory
-        if not output_dir:
-            output_dir = "."
+        # Save results
+        output_dir = os.path.dirname(output_file_full_path) or "./results"
         os.makedirs(output_dir, exist_ok=True)
         
         saved_files = []
-        for retailer_name, retailer_products in products_by_retailer.items():
-            retailer_file = os.path.join(output_dir, f"{retailer_name}.json")
-            print_status_panel(console, f"Saving {len(retailer_products)} {retailer_name} products to {retailer_file}", adw_id, "output")
-            with open(retailer_file, 'w', encoding='utf-8') as f:
-                json.dump(retailer_products, f, ensure_ascii=False, indent=2)
-            saved_files.append((retailer_name, retailer_file, len(retailer_products)))
-            # DEBUG: Confirm file was written
-            full_path = os.path.abspath(retailer_file)
-            file_exists = os.path.exists(retailer_file)
-            file_size = os.path.getsize(retailer_file) if file_exists else 0
-            print(f"[DEBUG] Saved {retailer_name}: {full_path} (exists={file_exists}, size={file_size})", flush=True)
         
-        print_status_panel(console, f"Saved {len(saved_files)} retailer files to {output_dir}", adw_id, "output", "success")
+        # If custom output file was specified, save to that file only
+        if output_file:
+            # Save all products to the specified file
+            all_products_dict = [p.to_dict() for p in products]
+            print_status_panel(console, f"Saving {len(all_products_dict)} products to {output_file_full_path}", adw_id, "output")
+            with open(output_file_full_path, 'w', encoding='utf-8') as f:
+                json.dump(all_products_dict, f, ensure_ascii=False, indent=2)
+            saved_files.append(("all", output_file_full_path, len(all_products_dict)))
+        else:
+            # No custom output file - save separate file per retailer
+            for retailer_name, retailer_products in products_by_retailer.items():
+                retailer_file = os.path.join(output_dir, f"{retailer_name}.json")
+                print_status_panel(console, f"Saving {len(retailer_products)} {retailer_name} products to {retailer_file}", adw_id, "output")
+                with open(retailer_file, 'w', encoding='utf-8') as f:
+                    json.dump(retailer_products, f, ensure_ascii=False, indent=2)
+                saved_files.append((retailer_name, retailer_file, len(retailer_products)))
         
-        print_status_panel(console, f"Results saved to {output_file_full_path}", adw_id, "output", "success")
+        if output_file:
+            print_status_panel(console, f"Saved all products to {output_file_full_path}", adw_id, "output", "success")
+        else:
+            print_status_panel(console, f"Saved {len(saved_files)} retailer files to {output_dir}", adw_id, "output", "success")
 
         # Display final output info
         console.print()
@@ -907,16 +795,11 @@ def main(
         )
 
         # Exit with appropriate code
-        # import sys
-        print(f"\n[DEBUG] Final product count: {len(products)} out of {len(urls)} URLs", flush=True, file=sys.stderr)
         if len(products) == 0:
-            print(f"[DEBUG] Exiting with code 1 (all extractions failed)", flush=True, file=sys.stderr)
             sys.exit(1)  # All extractions failed
         elif len(products) < len(urls):
-            print(f"[DEBUG] Exiting with code 2 (some extractions failed)", flush=True, file=sys.stderr)
             sys.exit(2)  # Some extractions failed
         else:
-            print(f"[DEBUG] Exiting with code 0 (all extractions succeeded)", flush=True, file=sys.stderr)
             sys.exit(0)  # All extractions succeeded
 
     except KeyboardInterrupt:

@@ -988,6 +988,52 @@ class ThaiWatsaduExtractor(ProductExtractor):
                 elif isinstance(image, str):
                     product.images = [image]
 
+        # 2b. Extract price from __NEXT_DATA__ (Thai Watsadu uses Next.js)
+        # This is more reliable than JSON-LD and handles bulk vs individual pricing correctly
+        # The individual price is in: "price":"169" (with prUname:"EACH")
+        # The bulk price is in: "proPrice":160 (promotional bulk price - we want to AVOID this)
+        if not product.current_price:
+            # Look for __NEXT_DATA__ JSON
+            next_data_pattern = r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>'
+            next_data_match = re.search(next_data_pattern, html_content, re.DOTALL)
+            if next_data_match:
+                try:
+                    next_data_str = next_data_match.group(1)
+                    # Look for the individual price pattern: "price":"169" with EACH unit
+                    # This pattern appears in the product data, NOT the bulk promo section
+                    individual_price_pattern = r'"price"\s*:\s*"(\d+)"[^}]*"prUname"\s*:\s*"EACH'
+                    individual_match = re.search(individual_price_pattern, next_data_str)
+                    if individual_match:
+                        product.current_price = float(individual_match.group(1))
+                    else:
+                        # Fallback: look for "price":"XXX" where XXX is a number (not proPrice)
+                        # But avoid proPrice pattern
+                        price_pattern = r'"price"\s*:\s*"(\d+)"'
+                        price_matches = re.findall(price_pattern, next_data_str)
+                        if price_matches:
+                            # Get the first numeric price that's not in proPrice context
+                            for price_str in price_matches:
+                                price = float(price_str)
+                                if price > 0:
+                                    product.current_price = price
+                                    break
+                except Exception:
+                    pass
+
+            # Also extract original price (disc field = original/discount price)
+            if not product.original_price and next_data_match:
+                try:
+                    next_data_str = next_data_match.group(1)
+                    # Look for disc (original price before discount): "disc":"180.00"
+                    disc_pattern = r'"disc"\s*:\s*"([\d.]+)"'
+                    disc_match = re.search(disc_pattern, next_data_str)
+                    if disc_match:
+                        disc_price = float(disc_match.group(1))
+                        if disc_price > 0 and (not product.current_price or disc_price > product.current_price):
+                            product.original_price = disc_price
+                except Exception:
+                    pass
+
         # 3. Extract category from breadcrumb
         product.category = self._extract_thaiwatsadu_category(html_content)
 
@@ -1371,6 +1417,35 @@ class ThaiWatsaduExtractor(ProductExtractor):
             if 'size' in specs and 'dimensions' not in specs:
                 specs['dimensions'] = specs['size']
 
+            # Method 4: Extract from __NEXT_DATA__ JSON 'attrb' table
+            # The attrb field contains an HTML table: <td>วัสดุหลัก</td><td>ผ้า</td>
+            if 'material' not in specs or 'color' not in specs:
+                next_data_match = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html_content, re.DOTALL)
+                if next_data_match:
+                    try:
+                        import json
+                        data = json.loads(next_data_match.group(1))
+                        attrb_html = data.get('props', {}).get('pageProps', {}).get('productDetailData', {}).get('priceset', {}).get('attrb', '')
+
+                        if attrb_html and isinstance(attrb_html, str):
+                            # Extract material from table: <td>วัสดุหลัก</td><td>...</td>
+                            if 'material' not in specs:
+                                material_match = re.search(r'<td[^>]*>วัสดุหลัก</td>\s*<td[^>]*>([^<]+)</td>', attrb_html, re.IGNORECASE)
+                                if material_match:
+                                    value = material_match.group(1).strip()
+                                    if value and value.upper() not in ['N/A', 'NA', '-']:
+                                        specs['material'] = self._clean_thaiwatsadu_text(value)
+
+                            # Extract color from table: <td>สี</td><td>...</td>
+                            if 'color' not in specs:
+                                color_match = re.search(r'<td[^>]*>สี</td>\s*<td[^>]*>([^<]+)</td>', attrb_html, re.IGNORECASE)
+                                if color_match:
+                                    value = color_match.group(1).strip()
+                                    if value and value.upper() not in ['N/A', 'NA', '-']:
+                                        specs['color'] = self._clean_thaiwatsadu_text(value)
+                    except (json.JSONDecodeError, Exception):
+                        pass
+
         except Exception:
             pass
 
@@ -1463,12 +1538,29 @@ class HomeProExtractor(ProductExtractor):
             # Images from JSON-LD
             image = json_ld_data.get('image')
             if image:
+                extracted_images = []
                 if isinstance(image, list):
-                    # Filter to only product images (cdn.homepro.co.th)
-                    product.images = [img for img in image if 'cdn.homepro.co.th' in img and 'ART_IMAGE' in img]
+                    # Handle list of images (can be strings or objects)
+                    for img in image:
+                        if isinstance(img, str):
+                            # Accept images from any HomePro domain (cdn.homepro.co.th, ecatalog-media.homepro.co.th, etc.)
+                            if 'homepro' in img.lower():
+                                extracted_images.append(img)
+                        elif isinstance(img, dict):
+                            img_url = img.get('url')
+                            if img_url and 'homepro' in img_url.lower():
+                                extracted_images.append(img_url)
                 elif isinstance(image, str):
-                    if 'cdn.homepro.co.th' in image:
-                        product.images = [image]
+                    if 'homepro' in image.lower():
+                        extracted_images.append(image)
+                elif isinstance(image, dict):
+                    # Single image object
+                    img_url = image.get('url')
+                    if img_url and 'homepro' in img_url.lower():
+                        extracted_images.append(img_url)
+
+                if extracted_images:
+                    product.images = extracted_images
 
         # 2b. If JSON-LD price not found, try HomePro-specific HTML price patterns
         # NOTE: HomePro renders main product price in 'obcon-price-info' section
@@ -1546,6 +1638,15 @@ class HomeProExtractor(ProductExtractor):
         # 4. Extract category from breadcrumb
         product.category = self._extract_homepro_category(html_content)
 
+        # 4b. Extract brand from prd-brand div if not found in JSON-LD
+        if not product.brand:
+            brand_pattern = r'<div[^>]*class="prd-brand"[^>]*>.*?<a[^>]*>([^<]+)</a>'
+            brand_match = re.search(brand_pattern, html_content, re.DOTALL | re.IGNORECASE)
+            if brand_match:
+                brand = self._clean_homepro_text(brand_match.group(1))
+                if brand:
+                    product.brand = brand
+
         # 5. Extract dimensions, volume, and other specs from product specifications
         specs = self._extract_homepro_specs(html_content)
         if specs:
@@ -1555,6 +1656,8 @@ class HomeProExtractor(ProductExtractor):
                 product.volume = specs['volume']
             if specs.get('color') and not product.color:
                 product.color = specs['color']
+            if specs.get('material') and not product.material:
+                product.material = specs['material']
             if specs.get('brand') and not product.brand:
                 product.brand = specs['brand']
             if specs.get('model') and not product.model:
@@ -1581,8 +1684,12 @@ class HomeProExtractor(ProductExtractor):
 
         # 7. Extract images from HTML if not found (fallback)
         if not product.images:
-            # HomePro product images pattern
+            # HomePro product images pattern - support multiple CDNs (ecatalog-media, cdn, etc.)
             img_patterns = [
+                # ecatalog-media CDN (primary - newer URL format)
+                r'"(https://ecatalog-media\.homepro\.co\.th/[^"]*ART_IMAGE[^"]+)"',
+                r'src="(https://ecatalog-media\.homepro\.co\.th/[^"]*ART_IMAGE[^"]+)"',
+                # cdn.homepro.co.th (fallback - older URL format)
                 r'<img[^>]*src="(https://cdn\.homepro\.co\.th/ART_IMAGE[^"]+)"',
                 r'"(https://cdn\.homepro\.co\.th/ART_IMAGE[^"]+)"',
             ]
@@ -1592,12 +1699,51 @@ class HomeProExtractor(ProductExtractor):
                 for img in matches:
                     if img not in images:
                         images.append(img)
+                if images:  # Stop after first pattern that finds images
+                    break
             if images:
                 product.images = images[:10]
 
         # 8. Clean and validate color field (prevent CSS contamination)
         if product.color:
             product.color = self._sanitize_homepro_color(product.color)
+
+        # 8b. Extract color from product name if not found elsewhere
+        # Pattern: "สีขาว" (white color), "สีดำ" (black color), etc.
+        if not product.color and product.name:
+            color_pattern = r'สี([^\s]+)'
+            color_match = re.search(color_pattern, product.name)
+            if color_match:
+                color = color_match.group(1)
+                # Clean and validate
+                if color and len(color) < 20:
+                    product.color = color
+
+        # 8c. Extract volume/weight from product name if not found elsewhere
+        # Pattern: "8 กก.", "1.5 ลิตร", "500 กรัม", "2 กิโลกรัม", etc.
+        if not product.volume and product.name:
+            volume_patterns = [
+                r'(\d+(?:\.\d+)?)\s*(กิโลกรัม|กก\.?|kg)',  # Kilograms
+                r'(\d+(?:\.\d+)?)\s*(กรัม|กม\.?|g)',  # Grams
+                r'(\d+(?:\.\d+)?)\s*(ลิตร|ลิตต|ล\.?|l)',  # Liters
+                r'(\d+(?:\.\d+)?)\s*(มิลลิลิตร|มล\.?|ml)',  # Milliliters
+            ]
+
+            for pattern in volume_patterns:
+                volume_match = re.search(pattern, product.name, re.IGNORECASE)
+                if volume_match:
+                    number = volume_match.group(1)
+                    unit = volume_match.group(2)
+                    # Normalize the unit
+                    if 'กิโลกรัม' in unit or 'กก' in unit or unit.lower() == 'kg':
+                        product.volume = f"{number} กก."
+                    elif 'กรัม' in unit or 'กม' in unit or unit.lower() == 'g':
+                        product.volume = f"{number} กม."
+                    elif 'ลิตร' in unit or unit.lower() == 'l':
+                        product.volume = f"{number} ลิตร"
+                    elif 'มิลลิลิตร' in unit or 'มล' in unit or unit.lower() == 'ml':
+                        product.volume = f"{number} มล."
+                    break
 
         # 9. Clean model field (filter invalid values)
         if product.model:
@@ -1736,7 +1882,9 @@ class HomeProExtractor(ProductExtractor):
             (r'<td[^>]*>ความลึก[^<]*</td>\s*<td[^>]*>([\d.]+)</td>', 'depth'),
             (r'<td[^>]*>น้ำหนัก[^<]*</td>\s*<td[^>]*>([\d.]+)</td>', 'weight'),
             (r'<td[^>]*>ขนาดสินค้า</td>\s*<td[^>]*>([^<]+)</td>', 'size'),
-            (r'<td[^>]*>สี</td>\s*<td[^>]*>([^<]+)</td>', 'color'),
+            (r'<td[^>]*>สีสินค้า</td>\s*<td[^>]*>([^<]+)</td>', 'color'),  # Product color (more specific)
+            (r'<td[^>]*>สี</td>\s*<td[^>]*>([^<]+)</td>', 'color'),  # Color (general)
+            (r'<td[^>]*>วัสดุหลัก</td>\s*<td[^>]*>([^<]+)</td>', 'material'),
             (r'<td[^>]*>ยี่ห้อ</td>\s*<td[^>]*>([^<]+)</td>', 'brand'),
             (r'<td[^>]*>รุ่น</td>\s*<td[^>]*>([^<]+)</td>', 'model'),
         ]
@@ -1761,18 +1909,25 @@ class HomeProExtractor(ProductExtractor):
             if len(dim_parts) >= 2:
                 specs['dimensions'] = ' x '.join(dim_parts) + ' cm'
 
-        # Extract volume from size field (e.g., "500ML")
+        # Extract volume from size field
+        # Priority: Use as volume if has ลิตร/กิโลกรัม/etc., otherwise also use size (e.g., "18-INCH") as volume fallback
         if 'size' in specs and not specs.get('volume'):
-            size_val = specs['size'].upper()
-            vol_match = re.search(r'(\d+)\s*(ML|L|ลิตร|มล)', size_val, re.IGNORECASE)
+            size_val = specs['size']
+            # Check for volume/weight units
+            vol_match = re.search(r'(\d+(?:\.\d+)?)\s*(กิโลกรัม|กก\.?|kg|กรัม|กม\.?|g|ลิตร|ลิตต|ล\.?|l|มิลลิลิตร|มล\.?|ml)', size_val, re.IGNORECASE)
             if vol_match:
+                # Size contains volume/weight - use it as volume
+                specs['volume'] = specs['size']
+            else:
+                # No volume unit, but still use size as volume fallback (e.g., "18-INCH")
                 specs['volume'] = specs['size']
 
         return specs
 
     def _extract_json_ld(self, html_content: str) -> Optional[Dict[str, Any]]:
-        """Extract and parse JSON-LD data from HTML."""
+        """Extract and parse JSON-LD data from HTML (handles both static and dynamically injected JSON-LD)."""
         try:
+            # First try static JSON-LD scripts
             pattern = r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>'
             matches = re.finditer(pattern, html_content, re.DOTALL)
 
@@ -1787,6 +1942,27 @@ class HomeProExtractor(ProductExtractor):
                                 return item
                 except json.JSONDecodeError:
                     continue
+
+            # If not found, try dynamic JSON-LD injection pattern (crawl4ai renders JavaScript)
+            # Pattern: a.innerHTML=JSON.stringify(b); where b contains the Product JSON-LD
+            pattern_dynamic = r'a\.innerHTML=JSON\.stringify\((.*?)\);'
+            dynamic_matches = re.findall(pattern_dynamic, html_content, re.DOTALL)
+
+            for match_str in dynamic_matches:
+                try:
+                    # The captured content is likely a variable name, but in some cases
+                    # we might get the actual JSON. Try to extract the actual JSON object.
+                    # Look for nested Product objects in the page
+                    data = json.loads(match_str)
+                    if isinstance(data, dict) and data.get('@type') == 'Product':
+                        return data
+                    elif isinstance(data, list):
+                        for item in data:
+                            if isinstance(item, dict) and item.get('@type') == 'Product':
+                                return item
+                except json.JSONDecodeError:
+                    continue
+
         except Exception:
             pass
         return None
@@ -1853,13 +2029,39 @@ class BoonthavornExtractor(ProductExtractor):
                 clean_dimensions = self._sanitize_dimensions_field(dimensions_value)
                 product.dimensions = clean_dimensions
 
-            # Enhanced volume extraction - get weight (น้ำหนัก) instead of unit count
-            if 'น้ำหนัก' in attributes:
-                weight_value = attributes['น้ำหนัก'].strip()
-                clean_weight = self._sanitize_text_field(weight_value, max_length=50)
-                product.volume = clean_weight
+        # 2.2b. Extract volume/weight from product name FIRST if it has volume units (priority over น้ำหนัก)
+        # Pattern: "80 ลิตร", "2.5 กิโลกรัม", "500 กรัม", etc.
+        if product.name:
+            volume_patterns = [
+                r'(\d+(?:\.\d+)?)\s*(กิโลกรัม|กก\.?|kg)',  # Kilograms
+                r'(\d+(?:\.\d+)?)\s*(กรัม|กม\.?|g)',  # Grams
+                r'(\d+(?:\.\d+)?)\s*(ลิตร|ลิตต|ล\.?|l)',  # Liters
+                r'(\d+(?:\.\d+)?)\s*(มิลลิลิตร|มล\.?|ml)',  # Milliliters
+            ]
 
-        # 2.3. Fallback: Extract weight from specifications tab or other patterns
+            for pattern in volume_patterns:
+                volume_match = re.search(pattern, product.name, re.IGNORECASE)
+                if volume_match:
+                    number = volume_match.group(1)
+                    unit = volume_match.group(2)
+                    # Normalize the unit
+                    if 'กิโลกรัม' in unit or 'กก' in unit or unit.lower() == 'kg':
+                        product.volume = f"{number} กก."
+                    elif 'กรัม' in unit or 'กม' in unit or unit.lower() == 'g':
+                        product.volume = f"{number} กม."
+                    elif 'ลิตร' in unit or unit.lower() == 'l':
+                        product.volume = f"{number} ลิตร"
+                    elif 'มิลลิลิตร' in unit or 'มล' in unit or unit.lower() == 'ml':
+                        product.volume = f"{number} มล."
+                    break
+
+        # 2.3. Fallback: Extract weight from Quick Info น้ำหนัก if name didn't have volume
+        if not product.volume and attributes and 'น้ำหนัก' in attributes:
+            weight_value = attributes['น้ำหนัก'].strip()
+            clean_weight = self._sanitize_text_field(weight_value, max_length=50)
+            product.volume = clean_weight
+
+        # 2.4. Fallback: Extract weight from specifications tab or other patterns
         if not product.volume:
             # Try to find weight in various formats
             weight_patterns = [
@@ -2057,6 +2259,11 @@ class MegaHomeExtractor(ProductExtractor):
         color_match = re.search(r'class="pdp-[A-Z]+_COLOR"[^>]*>.*?<td[^>]*>[^<]*</td>\s*<td[^>]*>([^<]+)</td>', html_content, re.DOTALL)
         if color_match:
             product.color = color_match.group(1).strip()
+
+        # Model/Series: pdp-*_SERIES (ซีรีส์)
+        series_match = re.search(r'class="pdp-[A-Z]+_SERIES"[^>]*>.*?<td[^>]*>[^<]*</td>\s*<td[^>]*>([^<]+)</td>', html_content, re.DOTALL)
+        if series_match:
+            product.model = series_match.group(1).strip()
 
         # Dimensions: width x depth x height (skip label in first td, capture value in second td)
         width_match = re.search(r'class="pdp-[A-Z]+_WIDTH"[^>]*>.*?<td[^>]*>[^<]*</td>\s*<td[^>]*>([^<]+)</td>', html_content, re.DOTALL)
@@ -2281,6 +2488,24 @@ class DoHomeExtractor(ProductExtractor):
         model_match = re.search(r'\\?"productModel\\?"\s*:\s*\\?"([^"\\]+)\\?"', html_content)
         if model_match and not product.model:
             product.model = model_match.group(1)
+
+        # Extract color from attribute_key/attribute_value JSON pattern
+        # Pattern: \"attribute_key\":\"สี\",\"attribute_value\":\"ขาว\"
+        if not product.color:
+            color_match = re.search(r'\\"attribute_key\\":\\"สี\\",\\"attribute_value\\":\\"([^"\\]+)\\"', html_content)
+            if color_match:
+                color = color_match.group(1)
+                if color:
+                    product.color = color
+
+        # Extract material from attribute_key/attribute_value JSON pattern
+        # Pattern: \"attribute_key\":\"วัสดุ\",\"attribute_value\":\"อะลูมิเนียม\"
+        if not product.material:
+            material_match = re.search(r'\\"attribute_key\\":\\"วัสดุ\\",\\"attribute_value\\":\\"([^"\\]+)\\"', html_content)
+            if material_match:
+                material = material_match.group(1)
+                if material:
+                    product.material = material
 
         # 9. Extract images if not found
         if not product.images:

@@ -67,8 +67,8 @@ class ScrapingConfig:
     max_concurrent: int = 2  # Reduced from 3 to 2 to prevent browser overload
     delay_between_requests: float = 1.5  # Increased from 1.0 to 1.5 for better stability
     timeout: int = 30
-    user_agent: str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    headless: bool = False  # Set to False to bypass HardwareWarehouse bot detection
+    user_agent: str = "Mozilla/5.0 (compatible; Crawl4AI/1.0)"
+    headless: bool = True
     verbose: bool = False
     retry_attempts: int = 3
     retry_delay: float = 2.0
@@ -194,66 +194,21 @@ class Crawl4AIWrapper:
         )
 
     async def initialize(self, force_text_mode: bool = False):
-        """Initialize the crawler instance with retry logic."""
+        """Initialize the crawler instance."""
         await self._cleanup_browser()
 
-        last_error = None
-
-        # Try browser mode with retries
-        if not force_text_mode:
-            for attempt in range(self.config.browser_launch_retries):
-                try:
-                    await self._cleanup_browser()
-                    try:
-                        from crawl4ai import BrowserConfig as _BC
-                        import sys as _sys_init
-                        safe_verbose = False if _sys_init.platform == 'win32' else self.config.verbose
-                        browser_config = _BC(
-                            headless=self.config.headless,
-                            verbose=safe_verbose,
-                            user_agent=self.config.user_agent,
-                            enable_stealth=True,
-                            viewport_width=1920,
-                            viewport_height=1080,
-                        )
-                        self.crawler = AsyncWebCrawler(config=browser_config)
-                    except (ImportError, TypeError):
-                        self.crawler = AsyncWebCrawler(
-                            headless=self.config.headless,
-                            verbose=False,
-                            user_agent=self.config.user_agent,
-                        )
-                    await self.crawler.start()
-                    self._current_mode = 'browser'
-                    logger.info(f"Crawl4AI crawler initialized (attempt {attempt + 1})")
-                    return
-                except Exception as browser_err:
-                    last_error = browser_err
-                    logger.warning(f"Browser launch failed (attempt {attempt + 1}/{self.config.browser_launch_retries}): {browser_err}")
-                    await self._cleanup_browser()
-                    if attempt < self.config.browser_launch_retries - 1:
-                        delay = self.config.browser_launch_retry_delay * (2 ** attempt)
-                        await asyncio.sleep(delay)
-
-            logger.warning(f"Browser mode failed after {self.config.browser_launch_retries} attempts")
-
-        # Fallback: text mode (no full browser)
         try:
-            await self._cleanup_browser()
-            try:
-                from crawl4ai import BrowserConfig as _BC2
-                browser_config = _BC2(headless=True, text_mode=True, verbose=False)
-                self.crawler = AsyncWebCrawler(config=browser_config)
-            except (ImportError, TypeError):
-                self.crawler = AsyncWebCrawler(headless=True, verbose=False)
+            self.crawler = AsyncWebCrawler(
+                headless=self.config.headless,
+                verbose=self.config.verbose,
+                user_agent=self.config.user_agent,
+            )
             await self.crawler.start()
-            self._current_mode = 'text'
-            logger.info("Crawl4AI crawler initialized in text mode (fallback)")
+            self._current_mode = 'browser'
+            logger.info("Crawl4AI crawler initialized successfully")
         except Exception as e:
             logger.error(f"Failed to initialize Crawl4AI crawler: {e}")
             await self._cleanup_browser()
-            if last_error:
-                raise last_error
             raise
 
     async def close(self):
@@ -583,15 +538,12 @@ class Crawl4AIWrapper:
                         word_count_threshold=self.config.min_content_length,
                         extraction_strategy=extraction_strategy,
                         js_code=js_scroll_code,
-                        wait_until='domcontentloaded',
-                        wait_for=wait_for or ("() => document.querySelector('[class*=\"p-title-main\"]') !== null && document.body.innerText.includes('฿')" if is_hardwarehouse else "() => document.readyState === 'complete' && document.body && document.body.innerText.length > 100"),
+                        wait_for=wait_for or "() => document.readyState === 'complete' && document.body && document.body.innerText.length > 100",
                         css_selector=css_selector or "body",
                         simulate_user=self.config.simulate_user,
                         override_navigator=True,
                         page_timeout=timeout_ms,
-                        delay_before_return_html=delay_before_html,
                         proxy_config=homepro_proxy_config,
-                        remove_overlay_elements=is_hardwarehouse,
                     )
                     # Wrap arun with asyncio timeout to catch frozen pages
                     # Use 120s to accommodate HomePro's 25s retry delay + page load time

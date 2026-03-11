@@ -18,7 +18,7 @@ need to scrape detail new homepro
 
 
 python category_crawler/crawler.py --retailer boonthavorn    d
-python category_crawler/crawler.py --retailer dohome ff
+python category_crawler/crawler.py --retailer dohome ff			n
 python category_crawler/crawler.py --retailer globalhouse    d
 python category_crawler/crawler.py --retailer homepro
 python category_crawler/crawler.py --retailer megahome ff

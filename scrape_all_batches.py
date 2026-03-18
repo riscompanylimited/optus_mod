@@ -153,8 +153,12 @@ def run_scraper(
         with open(abs_url_file, 'r', encoding='utf-8') as f:
             num_urls = sum(1 for line in f if line.strip())
         
-        max_time_per_url = 8  # seconds per URL (150 URLs × 8s = 20 min max)
-        max_total_time = max(600, max_time_per_url * num_urls)  # At least 10 min, or 8s per URL
+        # Makro uses Playwright with postal code setup — much slower per URL
+        if retailer == 'makro':
+            max_time_per_url = 60  # seconds per URL (100 URLs × 60s = 100 min max)
+        else:
+            max_time_per_url = 8   # seconds per URL (150 URLs × 8s = 20 min max)
+        max_total_time = max(600, max_time_per_url * num_urls)  # At least 10 min
         
         process = subprocess.Popen(
             cmd,
@@ -197,10 +201,12 @@ def run_scraper(
         # Close stdout
         process.stdout.close()
         
-        # If we saw 100% completion, give it max 30 seconds to cleanup then force terminate
+        # If we saw 100% completion, give it time to write JSON then force terminate
+        # Makro needs longer cleanup time due to larger result sets and Playwright teardown
+        cleanup_timeout = 120 if retailer == 'makro' else 30
         if completed_100_percent and completion_time:
             elapsed = time.time() - completion_time
-            remaining = max(0, 30 - elapsed)
+            remaining = max(0, cleanup_timeout - elapsed)
             
             if remaining > 0:
                 if verbose:

@@ -36,6 +36,7 @@ python scrape_all_batches.py --retailer globalhouse
 python scrape_all_batches.py --retailer homepro
 python scrape_all_batches.py --retailer megahome
 python scrape_all_batches.py --retailer hardwarehouse
+python scrape_all_batches.py --retailer makro
 
 python combine_scraped_results.py
 python download_images_selenium.py

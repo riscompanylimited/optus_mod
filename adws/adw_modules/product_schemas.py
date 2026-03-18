@@ -42,6 +42,10 @@ class ProductData:
     material: Optional[str] = None
     color: Optional[str] = None
 
+    # Step/slab pricing: list of (min_quantity, price) tuples
+    # e.g. [(1, 75.0), (2, 71.0), (3, 70.0)] means 1 unit=฿75, 2+=฿71, 3+=฿70
+    step_prices: List[tuple] = field(default_factory=list)
+
     # Media and metadata
     images: List[str] = field(default_factory=list)
     scraped_at: str = field(default_factory=lambda: datetime.now().isoformat())

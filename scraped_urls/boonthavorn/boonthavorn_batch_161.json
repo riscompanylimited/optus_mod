@@ -1,0 +1,61 @@
+[
+  {
+    "name": "เตาแก๊สเม็กซ์ รุ่น MX472M",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/mex-1199338",
+    "description": "เตาแก๊ส MEX รุ่น MX472M",
+    "product_key": "a200c4b6a945cb5a",
+    "current_price": 5990.0,
+    "original_price": 8000.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MEX",
+    "model": "MX472M",
+    "sku": "1199338",
+    "category": "เตาแก๊สฝัง",
+    "volume": null,
+    "dimensions": "72 x 40 x 8",
+    "material": null,
+    "color": "สเตนเลส",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1199338_1199338_1_2183.jpg",
+      "https://www.boonthavorn.com/media/catalog/product/_/p/_product_image_1199338_1199338_1_2183.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1199338_1199338_1_2183.jpg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-03-10T15:28:11.268401",
+    "extraction_metadata": {
+      "price_pattern": "btv_json_ld"
+    }
+  },
+  {
+    "name": "บล็อกแก้ว WORTH อิฐเพชร 240X240X80 mm.",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/chang-kaew-1148563",
+    "description": "บล็อกแก้วใส อิฐเพชร 240x240x80",
+    "product_key": "0aae4f29b06dd6a1",
+    "current_price": 276.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "CHANG KAEW",
+    "model": null,
+    "sku": "1148563",
+    "category": "บล็อกแก้วใส",
+    "volume": null,
+    "dimensions": "24 x 8 x 24",
+    "material": "ปิดผิวและตกแต่ง",
+    "color": "ใส",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1148563_1148563_1_1685.jpg",
+      "https://www.boonthavorn.com/media/catalog/product/_/p/_product_image_1148563_1148563_1_1685.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/?auto=webp&amp;format=pjpg&amp;width=40&amp;height=40&amp;fit=cover",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/_/p/_product_image_1148563_1148563_1_1685.jpg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-03-10T15:29:03.217092",
+    "extraction_metadata": {
+      "price_pattern": "btv_json_ld"
+    }
+  }
+]

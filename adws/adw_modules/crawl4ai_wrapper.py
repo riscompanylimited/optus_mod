@@ -277,7 +277,8 @@ class Crawl4AIWrapper:
                 'boonthavorn.com',
                 'globalhouse.co.th',
                 'megahome.co.th',
-                'hardwarehouse.co.th'
+                'hardwarehouse.co.th',
+                'makro.pro',
             }
 
             return domain in supported_retailers
@@ -329,7 +330,9 @@ class Crawl4AIWrapper:
         result = ScrapingResult(url=url, success=False)
         max_browser_reinit = 2
 
-        for attempt in range(self.config.retry_attempts):
+        # GlobalHouse: only 1 attempt — if it times out, the scraper falls back to requests
+        effective_retries = 1 if 'globalhouse.co.th' in url else self.config.retry_attempts
+        for attempt in range(effective_retries):
             try:
                 # Add delay between requests (except first attempt)
                 if attempt > 0:
@@ -519,11 +522,14 @@ class Crawl4AIWrapper:
                 if CrawlerRunConfig is not None and self.config.use_browser:
                     is_hardwarehouse = 'hardwarehouse.co.th' in url
                     is_homepro = 'homepro.co.th' in url
-                    # HardwareWarehouse needs longer timeout; HomePro capped at 20s to avoid hanging
+                    is_globalhouse = 'globalhouse.co.th' in url
+                    # Per-retailer page timeouts
                     if is_hardwarehouse:
                         timeout_ms = 90000
                     elif is_homepro:
                         timeout_ms = 20000  # Hard cap: don't wait more than 20s for HomePro
+                    elif is_globalhouse:
+                        timeout_ms = 20000  # GlobalHouse: price API is fast; 20s is enough
                     else:
                         timeout_ms = 45000
                     # Delay before capturing HTML to ensure API responses are rendered
@@ -546,11 +552,12 @@ class Crawl4AIWrapper:
                         proxy_config=homepro_proxy_config,
                     )
                     # Wrap arun with asyncio timeout to catch frozen pages
-                    # Use 120s to accommodate HomePro's 25s retry delay + page load time
+                    # HomePro needs 120s (25s retry delay + page load); GlobalHouse/others need less
+                    asyncio_timeout = 120 if is_homepro else 30
                     try:
                         crawl_result = await asyncio.wait_for(
                             self.crawler.arun(url=url, config=run_config),
-                            timeout=120
+                            timeout=asyncio_timeout
                         )
                     except asyncio.TimeoutError:
                         logger.error(f"Page load timeout for {url} - freezing detected")

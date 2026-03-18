@@ -4,11 +4,11 @@ python adws/adw_ecommerce_product_scraper.py --urls-file twdnew300.txt --output-
 C:\Users\kanat\Downloads\pricehawk_temp\scrape\optus_copy
 D:\Users\bokanate\Desktop\price\optus_copy
 
-Megahome        160 161
-globalhouse     225 236
-Boonthavorn     198 199
-Dohome          104 108
-HomePro         578 583
+Megahome        160 161 161
+globalhouse     225 236 238
+Boonthavorn     198 199 199
+Dohome          104 108 110
+HomePro         578 583 585
 Hardwarehouse   267
 
 need
@@ -23,6 +23,7 @@ python category_crawler/crawler.py --retailer globalhouse    d
 python category_crawler/crawler.py --retailer homepro
 python category_crawler/crawler.py --retailer megahome ff
 python category_crawler/crawler.py --retailer hardwarehouse
+python category_crawler/crawler.py --retailer makro
 
 python combine_urls.py
 python split_all_urls.py
@@ -89,3 +90,7 @@ python adws/adw_ecommerce_product_scraper.py --urls-file urls.txt --output-file 
 python adws/adw_ecommerce_product_scraper.py --urls-file test_homepro5.txt --output-file ./results/test_homepro5.json
 python adws/adw_ecommerce_product_scraper.py --urls-file test_hardwarehouse.txt --output-file ./results/test_hardwarehouse.json
 
+python adws_homeprowork/adws/adw_ecommerce_product_scraper.py --urls-file gbh_test.txt --output-file ./results/gbh_test.json
+python work_adws/adws/adw_ecommerce_product_scraper.py --urls-file gbh_test.txt --output-file ./results/gbh_test.json
+
+python adws/adw_ecommerce_product_scraper.py --urls-file test_makro.txt --output-file ./results/test_makro.json

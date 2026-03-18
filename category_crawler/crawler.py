@@ -58,7 +58,9 @@ from handlers import (
     BoonthavornHandler,
     MegaHomeHandler,
     HardwareWarehouseHandler,
+    MakroHandler,
     load_categories_universal,
+    load_makro_categories,
     CrawlProgress,
 )
 
@@ -106,6 +108,12 @@ SUPPORTED_RETAILERS = {
         'categories_file': 'data/hardwarehouse_complete_categories.json',
         'name': 'HardwareWarehouse'
     },
+    'makro': {
+        'handler': MakroHandler,
+        'categories_file': 'data/makro_complete_categories.json',
+        'name': 'Makro Pro',
+        'loader': load_makro_categories,
+    },
 }
 
 
@@ -151,7 +159,8 @@ async def crawl_retailer(
         logger.error(f"Categories file not found: {categories_path}")
         return []
 
-    categories = load_categories_universal(str(categories_path))
+    loader = retailer_config.get('loader', load_categories_universal)
+    categories = loader(str(categories_path))
     logger.info(f"Loaded {len(categories)} leaf categories from {categories_path.name}")
 
     # Filter categories if specific IDs provided
@@ -358,7 +367,7 @@ Examples:
     parser.add_argument(
         '--retailer', '-r',
         required=True,
-        choices=list(SUPPORTED_RETAILERS.keys()),
+        choices=sorted(SUPPORTED_RETAILERS.keys()),
         help='Retailer to crawl'
     )
 

@@ -2584,6 +2584,17 @@ class GlobalHouseExtractor(ProductExtractor):
                 if dims:
                     product.dimensions = ' x '.join(dims) + ' cm'
 
+                # Get brand from __NEXT_DATA__
+                brand_data = ast_data.get('brand', {})
+                if isinstance(brand_data, dict) and brand_data.get('name'):
+                    product.brand = self._sanitize_brand_field(brand_data['name'])
+                elif isinstance(brand_data, str) and brand_data:
+                    product.brand = self._sanitize_brand_field(brand_data)
+
+                # Get name from __NEXT_DATA__ title
+                if not product.name and ast_data.get('title'):
+                    product.name = ast_data['title']
+
                 # Get description from htmlContent
                 html_contents = ast_data.get('htmlContent', [])
                 for hc in html_contents:
@@ -2707,6 +2718,8 @@ class GlobalHouseExtractor(ProductExtractor):
         if not product.brand:
             # Try HTML patterns first
             brand_patterns = [
+                # GlobalHouse specific: สินค้าแบรนด์ : <a>BRAND</a>
+                r'สินค้าแบรนด์\s*:?\s*</span>\s*<a[^>]*>([^<]+)</a>',
                 r'<span[^>]*class="[^"]*brand[^"]*"[^>]*>(.*?)</span>',
                 r'<a[^>]*class="[^"]*brand[^"]*"[^>]*>(.*?)</a>',
                 r'ยี่ห้อ[:\s]*([^\n<]+)',
@@ -3000,6 +3013,104 @@ class HardwareWarehouseExtractor(ProductExtractor):
         return product
 
 
+class MakroExtractor(ProductExtractor):
+    """Extractor for makro.pro products.
+
+    Makro embeds all product data in a __NEXT_DATA__ <script> tag as JSON.
+    No JavaScript execution needed — plain requests gets the full data.
+    Price is location-dependent (storeCode); the default store is used.
+    """
+
+    def extract_from_html(self, html_content: str, url: str = None) -> Optional[ProductData]:
+        """Extract product information from Makro Pro page."""
+        product = ProductData(url=url)
+
+        # Find the __NEXT_DATA__ script tag (Next.js SSR payload)
+        next_data_match = re.search(
+            r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',
+            html_content, re.DOTALL
+        )
+        if not next_data_match:
+            return product
+
+        try:
+            data = json.loads(next_data_match.group(1))
+        except (json.JSONDecodeError, ValueError):
+            return product
+
+        p = data.get('props', {}).get('pageProps', {}).get('product')
+        if not p:
+            return product
+
+        # Name
+        product.name = (p.get('title') or '').strip()
+
+        # Brand
+        product.brand = (p.get('brand') or '').strip() or None
+
+        # SKU
+        product.sku = str(p.get('sku') or '').strip() or None
+
+        # Price — displayPrice is the base price (1 unit)
+        display_price = p.get('displayPrice')
+        origin_price = p.get('originPrice')
+
+        if display_price is not None:
+            try:
+                product.current_price = float(display_price)
+            except (TypeError, ValueError):
+                pass
+
+        if origin_price is not None:
+            try:
+                product.original_price = float(origin_price)
+            except (TypeError, ValueError):
+                pass
+
+        # Discount percent (from original vs display)
+        if product.current_price and product.original_price and product.original_price > product.current_price:
+            product.discount_percent = round(
+                (product.original_price - product.current_price) / product.original_price * 100, 1
+            )
+
+        # Slab/step prices (quantity-based pricing)
+        # slabPriceTiers: [{quantity, priceInVat, discount, tier}, ...]
+        slab_data = p.get('slabPrices')
+        slab_tiers = []
+        if slab_data and isinstance(slab_data, dict):
+            tiers = slab_data.get('slabPriceTiers') or []
+            for tier in sorted(tiers, key=lambda t: t.get('tier', 0)):
+                qty = tier.get('quantity')
+                price_val = tier.get('priceInVat')
+                if qty is not None and price_val is not None:
+                    slab_tiers.append({'quantity': qty, 'price': float(price_val)})
+
+        # Build step_prices list: [(min_qty, price), ...]
+        # Base tier (1 unit) + slab tiers
+        if slab_tiers and product.current_price is not None:
+            product.step_prices = [(1, product.current_price)] + [
+                (t['quantity'], t['price']) for t in slab_tiers
+            ]
+
+        product.description = (p.get('description') or '').strip() or None
+
+        # Images
+        image_urls = p.get('imageUrls') or []
+        if image_urls:
+            product.images = [img for img in image_urls if img]
+
+        # Unit/size → volume field
+        size = (p.get('size') or '').strip()
+        if size:
+            product.volume = size
+
+        # Category: not available in static HTML (requires JS render)
+        # Leave as None — can be added later via Playwright if needed
+
+        product.retailer = "Makro"
+        return product
+
+
 def get_extractor(url: str) -> ProductExtractor:
     """Get the appropriate extractor for the given URL."""
     domain = urlparse(url).netloc.lower()
@@ -3018,6 +3129,8 @@ def get_extractor(url: str) -> ProductExtractor:
         return GlobalHouseExtractor(url)
     elif 'hardwarehouse.co.th' in domain:
         return HardwareWarehouseExtractor(url)
+    elif 'makro.pro' in domain:
+        return MakroExtractor(url)
     else:
         return ProductExtractor(url)
 

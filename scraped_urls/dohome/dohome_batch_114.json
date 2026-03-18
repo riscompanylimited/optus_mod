@@ -1,0 +1,60 @@
+[
+  {
+    "name": "NASH ลวดกันนกสแตนเลส 10x50 เซนติเมตร (กล่อง 20) สีเงิน",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/nash-stainless-steel-birdproof-wire-10cm-x-50cm-box-20-10262572",
+    "description": null,
+    "product_key": "50ff7518ae0f9013",
+    "current_price": 1504.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NASH",
+    "model": "ไม่ระบุรุ่น",
+    "sku": "10262572",
+    "category": "อุปโภคและบริโภค",
+    "volume": "15 kg",
+    "dimensions": "55 x 14.5 x 20 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10262572/images/ec4c036f-5e99-4988-8249-95dc4eee0529/10262572_b_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10262572/images/6ee1dafe-2ebf-4c56-bdf8-b7b30c82c067/10262572_b_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10262572/images/2c622506-baac-455c-97ef-5cb79b4a42e3/10262572_b_1200_3.jpg"
+    ],
+    "scraped_at": "2026-03-10T15:26:14.098747",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NASH ฉากรับชั้น 4x5 นิ้ว รุ่น TM70101 สีดำ (แพ็ค 2)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/nash-shelf-bracket-4x5-inches-no-tm70101-black-pack-2-10256364",
+    "description": null,
+    "product_key": "409693647fa09338",
+    "current_price": 20.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NASH",
+    "model": "TM70101",
+    "sku": "10256364",
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "0.05 kg",
+    "dimensions": "12.5 x 3 x 10 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10256364/images/b250c466-c12f-4b9a-af72-52b0b0204e80/10256364_ZWG_P0.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10256364/images/f3f077e1-1e45-4fda-9f27-b9604e2084b8/10256364_ZWG_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10256364/images/da2a8863-dbd9-4529-9c4c-f749ca27709b/10256364_ZWG_P2.jpg"
+    ],
+    "scraped_at": "2026-03-10T15:27:10.674271",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  }
+]

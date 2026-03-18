@@ -1,0 +1,35 @@
+[
+  {
+    "name": "เก้าอี้นวดแคมป์ปิ้ง RESTER iCamp สีน้ำตาล",
+    "retailer": "HomePro",
+    "url": "https://www.homepro.co.th/p/1313139",
+    "description": null,
+    "product_key": "a69ede6111cba683",
+    "current_price": 8990.0,
+    "original_price": 12900.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "RESTER",
+    "model": null,
+    "sku": "1313139",
+    "category": "เฟอร์นิเจอร์แคมป์ปิ้ง",
+    "volume": null,
+    "dimensions": "56 x 63 x 87 cm",
+    "material": "PU FOAM",
+    "color": "น้ำตาล",
+    "images": [
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/447x447/12022026_1313139$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/447x447/12022026_1313139$Imagec2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/447x447/12022026_1313139$Imagec3.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/447x447/12022026_1313139$Imagec13.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/447x447/12022026_1313139$Imagec14.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/447x447/12022026_1313139$Imagep1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/447x447/12022026_1313139$Imagep2.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/447x447/12022026_1313139$Imagep3.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/1000x1000/12022026_1313139$Imagec1.jpg",
+      "https://ecatalog-media.homepro.co.th/homepro/ART_IMAGE/13/131/1313139/1000x1000/12022026_1313139$Imagec2.jpg"
+    ],
+    "scraped_at": "2026-03-11T18:35:42.446548"
+  }
+]

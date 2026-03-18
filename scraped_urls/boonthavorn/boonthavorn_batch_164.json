@@ -1,0 +1,120 @@
+[
+  {
+    "name": "ลูกลอย DOS 1 IN  (แพ็คแผง)",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/dos-1101000",
+    "description": "ลูกลอย&nbsp;DOS",
+    "product_key": "3eff4f7520a571b0",
+    "current_price": 580.0,
+    "original_price": 625.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DOS",
+    "model": null,
+    "sku": "1101000",
+    "category": "ถังเก็บน้ำ",
+    "volume": null,
+    "dimensions": "25 x 25 x 43",
+    "material": "ปิดผิวและตกแต่ง",
+    "color": "ขาว",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_1_1101000-1723704270491.jpeg",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_1_1_1101000-1723704270491.jpeg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_1_1101000-1723704270491.jpeg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-03-11T19:55:31.509133",
+    "extraction_metadata": {
+      "price_pattern": "btv_json_ld"
+    }
+  },
+  {
+    "name": "ถังบำบัดน้ำเสีย HERO 2000L",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/dos-1064171",
+    "description": "ถังบำบัดน้ำเสีย&nbsp;DOS&nbsp;รุ่น&nbsp;HERO 2000L",
+    "product_key": "f1b56750071f55c1",
+    "current_price": 9090.0,
+    "original_price": 9890.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DOS",
+    "model": null,
+    "sku": "1064171",
+    "category": "ถังบำบัด",
+    "volume": null,
+    "dimensions": "166 x 154 x 166",
+    "material": null,
+    "color": "ดำ",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_0_1064171-1661262455844.jpg",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_1_0_1064171-1661262455844.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_1_0_1064171-1705975468302.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_0_1064171-1661262455844.jpg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-03-11T19:56:09.133476",
+    "extraction_metadata": {
+      "price_pattern": "btv_json_ld"
+    }
+  },
+  {
+    "name": "ไฟช่อ ST-682928 *ดำทอง E14x28 (3bxs/pcs)",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/max-light-1254316",
+    "description": "ไฟช่อ MAX LIGHT รุ่น ST-682928",
+    "product_key": "42e4642fa675c1bb",
+    "current_price": 29900.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MAX LIGHT",
+    "model": "ST-682928",
+    "sku": "1254316",
+    "category": "ไฟแขวน-ไฟช่อ",
+    "volume": null,
+    "dimensions": "60 x 60 x 180",
+    "material": "เนื้อหยาบและมีดแหลมคมในการทำความสะอาด เพื่อป้องกันพื้นผิวเป็นรอยขีดข่วน",
+    "color": "ดำ ทอง",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_2_1254316-1712804846595.jpeg",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_1_2_1254316-1712804846595.jpeg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_1_2_1254316-1712804853056.jpeg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_2_1254316-1712804846595.jpeg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-03-11T20:07:49.302340",
+    "extraction_metadata": {
+      "price_pattern": "btv_json_ld"
+    }
+  },
+  {
+    "name": "โคมแขวน, LUMAX #PSS35-231/WH/E27x1",
+    "retailer": "Boonthavorn",
+    "url": "https://www.boonthavorn.com/le-1112987",
+    "description": "โคมไฟแขวน L&E รุ่น PSS35-231/WH",
+    "product_key": "9fdc38999da5f5cc",
+    "current_price": 1090.0,
+    "original_price": 1785.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "L&E",
+    "model": "PSS35-231",
+    "sku": "1112987",
+    "category": "ไฟแขวน-ไฟช่อ",
+    "volume": null,
+    "dimensions": "35 x 35 x 80",
+    "material": "เนื้อหยาบและมีแหลมคมในการทำความสะอาด เพื่อป้องกันพื้นผิวโคมไฟเป็นรอยขีดข่วน",
+    "color": "ขาว",
+    "images": [
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_1_1112987-1661364741602.jpg",
+      "https://www.boonthavorn.com/media/catalog/product/r/e/resto2_1_1_1112987-1661364741602.jpg?auto=webp&amp;format=pjpg&amp;width=580",
+      "https://www.boonthavorn.com/media/catalog/product/cache/5b8859dbbecb10682908c6f6092bf248/r/e/resto2_1_1_1112987-1661364741602.jpg?auto=webp&amp;format=pjpg&amp;width=184&amp;height=184&amp;fit=cover"
+    ],
+    "scraped_at": "2026-03-11T20:21:06.326993",
+    "extraction_metadata": {
+      "price_pattern": "btv_json_ld"
+    }
+  }
+]

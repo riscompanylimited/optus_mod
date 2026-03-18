@@ -227,12 +227,132 @@ async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, 
             # HomePro needs to wait for price element to load (React SPA)
             # Use AND: both price element AND ฿ symbol must be present
             wait_for = "() => document.querySelector('[class*=\"price\"]') !== null && document.body.innerText.includes('฿')"
+        elif 'globalhouse.co.th' in url:
+            # GlobalHouse: wait for price (฿) to appear — don't wait for readyState 'complete'
+            # because some pages have variant/related-product sections that load forever (shimmer).
+            # The price loads quickly via API; once ฿ appears the product data is ready.
+            wait_for = "() => document.body.innerText.includes('฿')"
         elif 'hardwarehouse.co.th' in url:
             # Wait for the product detail heading — only present on product pages, not catalog/home
             wait_for = "() => document.querySelector('[class*=\"p-title-main\"]') !== null && document.body.innerText.includes('฿')"
 
+        # SPECIAL CASE: Makro — use Playwright to set postal code 10200 then grab __NEXT_DATA__
+        if 'makro.pro' in url:
+            from adw_modules.crawl4ai_wrapper import ScrapingResult
+            try:
+                from playwright.async_api import async_playwright
+                async with async_playwright() as _pw:
+                    _browser = await _pw.chromium.launch(headless=True)
+                    _ctx = await _browser.new_context(
+                        user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                        locale='th-TH',
+                    )
+                    _page = await _ctx.new_page()
+                    await _page.goto(url, wait_until='domcontentloaded', timeout=30000)
+
+                    # Dismiss cookie consent dialog if present
+                    try:
+                        await _page.wait_for_selector('.MuiDialog-root', state='visible', timeout=8000)
+                        print(f"[SCRAPER] Makro: cookie dialog visible, dismissing...", flush=True, file=sys.stderr)
+                        # Click the accept/confirm button inside the dialog
+                        _cookie_btn = _page.locator('.MuiDialog-root button').first
+                        await _cookie_btn.click(timeout=5000)
+                        await _page.wait_for_selector('.MuiDialog-root', state='hidden', timeout=10000)
+                        print(f"[SCRAPER] Makro: cookie dialog dismissed", flush=True, file=sys.stderr)
+                    except Exception as _ce:
+                        print(f"[SCRAPER] Makro: no cookie dialog or already dismissed ({_ce})", flush=True, file=sys.stderr)
+
+                    # Click the postal/branch button (.css-1qnhlef)
+                    try:
+                        await _page.wait_for_selector('.css-1qnhlef', state='visible', timeout=8000)
+                        await _page.evaluate("document.querySelector('.css-1qnhlef').click()")
+                        print(f"[SCRAPER] Makro: clicked postal button", flush=True, file=sys.stderr)
+                        await _page.wait_for_timeout(1500)
+                    except Exception as _pe:
+                        print(f"[SCRAPER] Makro: postal button not found ({_pe})", flush=True, file=sys.stderr)
+
+                    # Find postal input and set value to 10200
+                    try:
+                        # Wait for any input inside the postal dialog
+                        await _page.wait_for_function(
+                            "() => { const inp = document.querySelector('input[class*=\"r-141fyjm\"]') || document.querySelector('input[placeholder*=\"ไปรษณีย์\"]'); return inp !== null; }",
+                            timeout=8000
+                        )
+                        await _page.wait_for_timeout(300)
+
+                        # Focus the input and type using Playwright keyboard (triggers React key events)
+                        _input_focused = await _page.evaluate("""() => {
+                            const input = document.querySelector('input[class*="r-141fyjm"]') ||
+                                          document.querySelector('input[placeholder*="ไปรษณีย์"]');
+                            if (!input) return false;
+                            // Clear existing value
+                            const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                            nativeSetter.call(input, '');
+                            input.dispatchEvent(new Event('input', { bubbles: true }));
+                            input.focus();
+                            return true;
+                        }""")
+                        print(f"[SCRAPER] Makro: focused postal input: {_input_focused}", flush=True, file=sys.stderr)
+
+                        if _input_focused:
+                            # Type each character — triggers keydown/keypress/keyup + React synthetic events
+                            _postal_input = _page.locator('input[class*="r-141fyjm"]').first
+                            await _postal_input.press_sequentially('10200', delay=80)
+                            print(f"[SCRAPER] Makro: typed 10200 into postal input", flush=True, file=sys.stderr)
+                            await _page.wait_for_timeout(2500)
+
+                        # Click first dropdown result: the clickable ancestor div of span.css-1jxf684 containing '10200'
+                        _clicked_result = await _page.evaluate("""() => {
+                            // Find spans containing exactly '10200' (postal code results)
+                            const spans = Array.from(document.querySelectorAll('span.css-1jxf684'));
+                            const match = spans.find(s => s.textContent.trim() === '10200');
+                            if (!match) return 'no span found';
+                            // Walk up to the clickable ancestor (has r-1loqt21 cursor:pointer class)
+                            let el = match;
+                            for (let i = 0; i < 8; i++) {
+                                if (!el) break;
+                                if (el.className && el.className.includes('r-1loqt21')) {
+                                    el.click();
+                                    return 'clicked row: ' + el.textContent.trim().slice(0, 80);
+                                }
+                                el = el.parentElement;
+                            }
+                            // Fallback: click the span itself
+                            match.click();
+                            return 'clicked span: ' + match.textContent.trim();
+                        }""")
+                        print(f"[SCRAPER] Makro: dropdown result click: {_clicked_result}", flush=True, file=sys.stderr)
+                        await _page.wait_for_timeout(1500)
+
+                        # Reload page so __NEXT_DATA__ gets the location-specific price
+                        if 'no ' not in _clicked_result:
+                            await _page.reload(wait_until='domcontentloaded')
+                            await _page.wait_for_timeout(3000)
+                            print(f"[SCRAPER] Makro: reloaded page with new store location", flush=True, file=sys.stderr)
+
+                    except Exception as _inp_err:
+                        print(f"[SCRAPER] Makro: postal input interaction failed ({_inp_err})", flush=True, file=sys.stderr)
+
+                    # Wait for __NEXT_DATA__ to be present then grab page HTML
+                    try:
+                        await _page.wait_for_function(
+                            "() => { const s = document.getElementById('__NEXT_DATA__'); return s && s.textContent.includes('displayPrice'); }",
+                            timeout=15000
+                        )
+                    except Exception:
+                        pass
+
+                    _html = await _page.content()
+                    await _browser.close()
+
+                result = ScrapingResult(url=url, success=True, html=_html, content=_html)
+                print(f"[SCRAPER] Makro: Playwright OK, HTML={len(_html)} chars", flush=True, file=sys.stderr)
+            except Exception as _makro_err:
+                result = ScrapingResult(url=url, success=False, error_message=str(_makro_err))
+                print(f"[SCRAPER] Makro: Playwright FAILED: {_makro_err}", flush=True, file=sys.stderr)
+
         # SPECIAL CASE: HardwareWarehouse — use plain requests (Playwright triggers anti-bot redirect)
-        if 'hardwarehouse.co.th' in url:
+        elif 'hardwarehouse.co.th' in url:
             import requests as _requests
             from adw_modules.crawl4ai_wrapper import ScrapingResult
             _hw_headers = {
@@ -251,6 +371,23 @@ async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, 
         else:
             # Use shared wrapper for all other retailers
             result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
+
+        # GlobalHouse: If Playwright timed out, fall back to requests (gets name/SKU/images, no price)
+        if 'globalhouse.co.th' in url and (not result.success or not result.html or len(result.html) < 500):
+            print(f"[SCRAPER] GlobalHouse: Playwright failed/timed out, falling back to requests...", flush=True, file=sys.stderr)
+            import requests as _requests
+            from adw_modules.crawl4ai_wrapper import ScrapingResult
+            _gbh_headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+                'Accept-Language': 'th-TH,th;q=0.9,en-US;q=0.8,en;q=0.7',
+            }
+            try:
+                _resp = _requests.get(url, headers=_gbh_headers, timeout=30)
+                result = ScrapingResult(url=url, success=True, html=_resp.text, content=_resp.text)
+                print(f"[SCRAPER] GlobalHouse fallback: requests OK, HTML={len(_resp.text)} chars (price may be missing)", flush=True, file=sys.stderr)
+            except Exception as _gbh_err:
+                print(f"[SCRAPER] GlobalHouse fallback: requests FAILED: {_gbh_err}", flush=True, file=sys.stderr)
 
         # HomePro: Retry once if we get empty page (execution context destroyed)
         if 'homepro.co.th' in url and result.success and result.html and len(result.html) < 100:
@@ -328,8 +465,9 @@ async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, 
             print(f"[SCRAPER] Extraction returned None!", flush=True, file=sys.stderr)
 
         # Generic Retry: If price extraction failed, retry for non-HardwareWarehouse retailers
+        # GlobalHouse: max 2 retries (Playwright times out, falls back to requests; 1 extra attempt)
         extraction_attempt = 1
-        max_extraction_retries = 3
+        max_extraction_retries = 2 if 'globalhouse.co.th' in url else 3
 
         while extraction_attempt <= max_extraction_retries and 'hardwarehouse.co.th' not in url:
             if not product or not product.current_price:
@@ -347,6 +485,18 @@ async def extract_product_data(url: str, wrapper: Crawl4AIWrapper, adw_id: str, 
 
                     print(f"[SCRAPER] RETRY: Re-scraping page (attempt {extraction_attempt + 1})...", flush=True, file=sys.stderr)
                     result = await wrapper.scrape_url(url, css_selector=css_selector, wait_for=wait_for)
+
+                    # GlobalHouse retry fallback: if Playwright timed out again, use requests
+                    if 'globalhouse.co.th' in url and (not result.success or not result.html or len(result.html) < 500):
+                        print(f"[SCRAPER] GlobalHouse RETRY: Playwright timed out again, using requests fallback...", flush=True, file=sys.stderr)
+                        import requests as _requests
+                        from adw_modules.crawl4ai_wrapper import ScrapingResult
+                        _gbh_headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+                        try:
+                            _resp = _requests.get(url, headers=_gbh_headers, timeout=30)
+                            result = ScrapingResult(url=url, success=True, html=_resp.text, content=_resp.text)
+                        except Exception as _e:
+                            print(f"[SCRAPER] GlobalHouse RETRY requests also failed: {_e}", flush=True, file=sys.stderr)
 
                     if result.success and result.html:
                         print(f"[SCRAPER] RETRY: Scrape successful, HTML length: {len(result.html)}", flush=True, file=sys.stderr)
@@ -692,8 +842,14 @@ def main(
                             async with semaphore:
                                 try:
                                     # HomePro: cap at 25s (20s crawler + 5s buffer)
+                                    # GlobalHouse: 70s (1 retry × 30s asyncio + 30s requests fallback + buffer)
                                     # Other sites: timeout + 10s buffer
-                                    per_url_timeout = 25 if 'homepro.co.th' in url else timeout + 10
+                                    if 'homepro.co.th' in url:
+                                        per_url_timeout = 25
+                                    elif 'globalhouse.co.th' in url:
+                                        per_url_timeout = 75  # 30s Playwright + 5s delay + 30s retry + buffer
+                                    else:
+                                        per_url_timeout = timeout + 10
                                     product = await asyncio.wait_for(
                                         extract_product_data(url, wrapper, adw_id, console, config),
                                         timeout=per_url_timeout

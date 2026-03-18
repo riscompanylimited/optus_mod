@@ -95,3 +95,58 @@ def load_categories_universal(json_path: str) -> List[CategoryInfo]:
 
     logger.info(f"Loaded {len(categories)} leaf categories from {json_path}")
     return categories
+
+
+def load_makro_categories(json_path: str) -> List[CategoryInfo]:
+    """Loader for Makro Pro categories JSON.
+
+    Makro uses category_type: 'subcategory' | 'brand'.
+    We only want 'subcategory' leaves (subcategory nodes with no subcategory children).
+
+    Args:
+        json_path: Path to makro_complete_categories.json
+
+    Returns:
+        List of CategoryInfo for leaf subcategory nodes only
+    """
+    with open(json_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+
+    categories = []
+
+    def find_leaf_subcategories(node: dict, parent_path: str = ""):
+        name = (node.get('category_name') or '').strip()
+        current_path = f"{parent_path} > {name}" if parent_path else name
+        category_type = node.get('category_type', '')
+        children = node.get('children', [])
+
+        # Recurse into all children first
+        subcat_children = [c for c in children if c.get('category_type') == 'subcategory']
+
+        if category_type == 'subcategory':
+            if not subcat_children:
+                # Leaf subcategory — add it
+                cat_id = str(node.get('category_id', ''))
+                cat_url = (node.get('category_url') or '').strip()
+                level = node.get('level', 2)
+                if cat_id and cat_url:
+                    categories.append(CategoryInfo(
+                        category_id=cat_id,
+                        category_name=name,
+                        category_url=cat_url,
+                        path=current_path,
+                        level=level,
+                    ))
+            else:
+                for child in subcat_children:
+                    find_leaf_subcategories(child, current_path)
+        else:
+            # Not a subcategory node (e.g. top-level or brand) — recurse children
+            for child in children:
+                find_leaf_subcategories(child, current_path)
+
+    for top in data:
+        find_leaf_subcategories(top)
+
+    logger.info(f"Loaded {len(categories)} Makro leaf subcategories from {json_path}")
+    return categories

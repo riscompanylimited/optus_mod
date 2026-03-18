@@ -124,6 +124,10 @@ def run_scraper(
         # Add proxy if provided (to bypass Cloudflare Turnstile)
         if homepro_proxy:
             cmd.extend(['--proxy', homepro_proxy])
+    elif retailer == 'makro':
+        # Makro uses Playwright to set postal code before scraping
+        # Low concurrency to avoid browser resource exhaustion
+        cmd.extend(['--max-concurrent', '3', '--delay', '1.0'])
     
     # Set environment variables for proper encoding and unbuffered output
     import os
@@ -516,7 +520,7 @@ def main():
         '--retailer',
         type=str,
         default=None,
-        help='Process only this specific retailer (e.g., globalhouse, homepro)'
+        help='Process only this specific retailer (e.g., globalhouse, homepro, makro)'
     )
     parser.add_argument(
         '--homepro-proxy',

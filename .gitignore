@@ -2,7 +2,6 @@
 /temp_files
 
 **/__pycache__/
-
 # Ignore all .pyc files at any level
 **/*.pyc
 

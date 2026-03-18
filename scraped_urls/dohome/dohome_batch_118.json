@@ -1,0 +1,2323 @@
+[
+  {
+    "name": "ZEBRA ตราหัวม้าลาย ช้อนสแตนเลสส ใหญ่ (แพ็ค 12 ชิ้น) สีเงิน",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/zebra-head-stainless-steel-spoon-big-size-pack-12-10013633.html",
+    "description": null,
+    "product_key": "4f7769991f5c8ff4",
+    "current_price": 69.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "ZEBRA",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "ห้องครัวและอุปกรณ์",
+    "volume": "0.5 kg",
+    "dimensions": "13 x 4.2 x 4.2 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10013633/images/928e6873-c475-4320-bfa3-df28735c5c6c/10013633_b_1200_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10013633/images/e6871603-0c89-4999-9f82-cd3cb51775da/10013633_b_1200_4.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10013633/images/e3a7902d-6c07-4b9f-ac3d-6084d1a4d6a6/10013633_b_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10013633/images/efff36ff-07da-48c0-87ff-c916e2aa7919/10013633_b_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:04:06.552851",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NASH ตาข่ายกรองแสง 50% 2x100 เมตร สีดำ",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/nash-sun-shade-net-50-x-2-x-100-m-black-10175148.html",
+    "description": null,
+    "product_key": "035340e87f2ad88f",
+    "current_price": 1158.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NASH",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "อุปกรณ์ทำสวนและตกแต่งสวน",
+    "volume": "1 kg",
+    "dimensions": "200 x 20 x 20 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10175148/images/a96afa44-fc4d-4639-8799-dfb53a9ed751/10175148_r_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:06:12.176680",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "ASIA SOFA โซฟาผ้า L-SHAPE 2.00 เมตร รุ่น คอปเปอร์ สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/fabric-sofa-l-shape-size-2-m-copper-model-brown-10352464.html",
+    "description": null,
+    "product_key": "ea6f1a6771435c91",
+    "current_price": 22850.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "ASIA SOFA",
+    "model": "คอปเปอร์",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "50 kg",
+    "dimensions": "200 x 180 x 75 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10352464/images/fa622b83-90d9-4fee-ad2b-676291ad84d9/10352464_s_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10352464/images/465c23b3-6c6e-453e-8b67-a8c6aa1c62a8/10352464_s_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10352464/images/60a9c2a7-758f-4632-9708-9b6909de05f7/10352464_s_1200_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10352464/images/c20ae172-3874-490d-a8c1-a7b7c1775a0b/10352464_s_1200_4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:06:25.153395",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SCHNEIDER ตู้คอนซูเมอร์ 6 ช่อง รุ่น S9HCL16",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/square-d-cosumer-unit6-slots-no-s9hcl16-10279867.html?srsltid=AfmBOopP4Qrq4KQ9J-fqyTSjjrNecYBbwW7OGIwSPzs0P1tuez7IWXOt",
+    "description": null,
+    "product_key": "8edfc74d02276c78",
+    "current_price": 1988.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SCHNEIDER",
+    "model": "S9HCL16",
+    "sku": null,
+    "category": "งานระบบไฟฟ้า",
+    "volume": "2 kg",
+    "dimensions": "23 x 11 x 25 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10279867/images/9e52afcb-c548-4dfe-b77d-66e1b5fceb34/10279867_s_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10279867/images/64c20285-5a9b-4348-bb67-70a5e709bec9/10279867_s_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10279867/images/2d512961-6f14-4678-9ac5-68c5f8ea574b/10279867_s_1200_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10279867/LIS_100002263_10279867_QR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:06:38.635231",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "LARRY โซฟา หนัง L-SHAPE R 2.75 เมตร รุ่น Hewlett สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/decos-leather-sofa-l-shape-r-no-hewlett-brown-10407444.html",
+    "description": null,
+    "product_key": "a5ac45b25538bcba",
+    "current_price": 21990.0,
+    "original_price": 28900.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "LARRY",
+    "model": "Hewlett",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "74 kg",
+    "dimensions": "275 x 170 x 100 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10407444/images/882ff2ff-9de8-40cf-a2cd-df6d38f4a8bc/10407444_zwf_p5_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10407444/images/4058cc55-535f-4ae5-8ae2-253decfdbb58/10407444_zwf_p3_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10407444/images/91a4f531-c69e-45be-a2c0-0d5a6c683a76/10407444_zwf_p2_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10407444/images/f6050363-4402-432b-9f54-902b6c343674/10407444_zwf_p4_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:06:53.410152",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "BEKO ไมโครเวฟ 20 ลิตร รุ่น MOC20100W",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/beko-microwave-20-l-moc20100w-10375113.html?srsltid=AfmBOoqX4O5muQprP4IqBSn0nzZpFa09bT2f4wTZK2TrrKwL_Hjxl7XU",
+    "description": null,
+    "product_key": "4447e25740db57e0",
+    "current_price": 1490.0,
+    "original_price": 2260.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "BEKO",
+    "model": "20L MOC20100W BEKO",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "12.3 kg",
+    "dimensions": "45.2 x 32.5 x 26.2 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10375113/images/8c2c5645-369d-46ec-887d-48ecde5558fb/10375113_mc_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10375113/images/17a5379b-b916-4720-9be0-eeb051bef0f3/10375113_mc_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10375113/60de8c02-ee3e-4b2d-8d38-f1c3f15e586b/10375113.png"
+    ],
+    "scraped_at": "2026-03-12T12:06:55.738999",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TORQUE ปั๊มน้ำ อัตโนมัติ 200 วัตต์ รุ่น TQ-WPS200C",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/torque-automatic-water-pump-200w-no-tq-wps200c-10404344.html?srsltid=AfmBOoqGdX6YflKcR6P4_GtzGL7Ml_mZ0dgyxc8ISGpQEfXsnWG7S1zg",
+    "description": null,
+    "product_key": "ccd74e70a7893bb7",
+    "current_price": 4990.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TORQUE",
+    "model": "TQ-WPS200C",
+    "sku": null,
+    "category": "งานระบบประปา",
+    "volume": "10.42 kg",
+    "dimensions": "34 x 34 x 33 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10404344/images/08a03f8c-6efb-4e85-a60e-6b80f0452433/10404344_MC_P0.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10404344/images/3d9c09da-4ee5-4db2-8c7a-98803dd87398/10404344_MC_P2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10404344/images/0eef9c1e-aad9-446b-a8ad-783365e2afc7/10404344_MC_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10404344/images/89dc8600-af58-4b7b-b20a-55f8d6bca8ac/10404344_MC_P3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:06:58.135772",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "3M-SCOTCH เทปปิดกล่อง 48 มม. x 40 หลา สีใส (แพ็ค 6)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/3m-box-sealing-tape-48-mm-x-40-yd-clear-pack-6-10196124.html",
+    "description": null,
+    "product_key": "2799abae1b4c3ee2",
+    "current_price": 179.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "3M-SCOTCH",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "อุปกรณ์สำนักงาน",
+    "volume": "0.6 kg",
+    "dimensions": "14.5 x 9.8 x 31.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10196124/images/c7c4f57c-c2be-4543-ad16-d2ca74209951/10196124_r_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10196124/images/65b39d5f-4090-46bc-a504-44656a9ddd12/10196124_r_1200_2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:07:13.069311",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "HEAP โซฟาหนัง 2 ที่นั่ง 1.48 เมตร รุ่น RELAX สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/leather-sofa-2-seats-no-relax-brown-10334956.html",
+    "description": null,
+    "product_key": "8b20a7c893eddce7",
+    "current_price": 3990.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "HEAP",
+    "model": "RELAX",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "31.5 kg",
+    "dimensions": "148 x 85 x 80 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10334956/images/d31f3b4e-2cfd-4b79-bcf8-539310586a94/10334956_ab_1200_1_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10334956/images/38ee0a14-4338-41d5-aac7-8bfbc814cdf8/10334956_ab_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10334956/images/d2ce8d55-d49d-4500-866d-b5b992251ac2/10334956_ab_1200_5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10334956/images/a4e119bf-bf40-4c69-b162-b9e0c696bd19/10334956_ab_1200_4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:07:15.570144",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TORQUE ปั๊มน้ำอัตโนมัติ 350 วัตต์ รุ่น WPS350C",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/torque-automatic-water-pump-350w-no-wps350c-10400595.html",
+    "description": null,
+    "product_key": "719f1a658ace01be",
+    "current_price": 6478.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TORQUE",
+    "model": "WPS350C",
+    "sku": null,
+    "category": "งานระบบประปา",
+    "volume": "10 kg",
+    "dimensions": "37 x 41 x 39.2 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10400595/images/309adf47-73e8-4db5-b500-0e1581e721fc/10400595_mc_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10400595/images/9aef4744-08b4-4b18-b031-6d9bdd3ac2bc/10400595_mc_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10400595/images/10287c3f-f628-4124-b490-b98b1b7872ca/10400595_mc_p3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10400595/images/9b45e73e-bade-421e-9efe-1d8a4c87824a/10400595_mc_p4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:07:25.376052",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/scg-duct-tape-10-roll-10339044https://globalhouse.co.th/product/AILO-%E0%B9%82%E0%B8%AB%E0%B8%A5%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9C%E0%B8%A5%E0%B9%84%E0%B8%A1%E0%B9%89-8-%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%A3-21x21X30-%E0%B8%8B%E0%B8%A1.-ANIKA-i.4622007603228",
+    "description": null,
+    "product_key": "107079b9c6bfe9ab",
+    "current_price": null,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": null,
+    "model": null,
+    "sku": null,
+    "category": null,
+    "volume": null,
+    "dimensions": null,
+    "material": null,
+    "color": null,
+    "images": [],
+    "scraped_at": "2026-03-12T12:07:50.827854",
+    "extraction_metadata": {}
+  },
+  {
+    "name": "DECOS โซฟาปรับนอนผ้า 1.57 เมตร รุ่น MIRANA สีเทาเข้ม",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/fabric-sofa-reclining-mirana-dark-gray-color-10395685.html",
+    "description": null,
+    "product_key": "187b5d7ab1c240f2",
+    "current_price": 4990.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "Mirana",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "60 kg",
+    "dimensions": "53 x 150 x 88 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10395685/images/07187ee5-e6c9-4ca2-9f39-701b3d719563/10395685_lan_p1_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10395685/images/2fea78c1-23b6-4304-a574-a40c7c4e3b14/10395685_lan_p1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:07:53.627383",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NASH ผ้าใบ 1.80x45 หลา สีน้ำเงิน",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/canvas-1-80x45yd-blue-10024027",
+    "description": null,
+    "product_key": "e80edf64eefe64ec",
+    "current_price": 1820.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NASH",
+    "model": "ไม่ระบุรุ่น",
+    "sku": "10024027",
+    "category": "อุปกรณ์ทำสวนและตกแต่งสวน",
+    "volume": "0.5 kg",
+    "dimensions": "11 x 10 x 80 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10024027/images/85a05c5c-16ec-4bd2-9cb4-cb824c95cc60/10024027_r_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10024027/images/f365bf93-172b-4e67-b359-0a6fb940d4a7/10024027_r_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:07:59.263850",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "OHIO แก๊สกระป๋อง (เตาแก๊สปิคนิค)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/fuel-canister-gas-gas-stove-for-picnic-10010697.html",
+    "description": null,
+    "product_key": "eb495b84e697a2c2",
+    "current_price": 60.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "OHIO",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "ห้องครัวและอุปกรณ์",
+    "volume": "0.5 kg",
+    "dimensions": "10 x 5 x 15 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10010697/images/e1e7313d-75b1-4bd7-a0f1-bd4a8f12eb01/10010697_can_1200_1.png"
+    ],
+    "scraped_at": "2026-03-12T12:08:14.036706",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "VG โซ่น้ำลง ไวนิล 3 ม. รุ่น ฟลอรอล สีครีม",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/vg-water-chain-vinyl-3-m-floral-model-cream-color-10394558.html?srsltid=AfmBOoo8pdqvIaLoPeGGwMdxQ8rkJim5WObL5TWh4JLy7z_Ay7RCy2sh",
+    "description": null,
+    "product_key": "53bf4280b3308e20",
+    "current_price": 1336.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "วีจี",
+    "model": "ฟลอรอล",
+    "sku": null,
+    "category": "วัสดุก่อสร้าง",
+    "volume": "1.5 kg",
+    "dimensions": "67 x 11 x 20.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10394558/images/6274942a-956d-4dce-8986-7e6dea0781a1/10394558_zwf_p2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:08:16.451296",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MAX POWER แก๊สกระป๋อง สำหรับเตาแก๊สปิคนิค (แพ็ค 3)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/fuel-canister-gas-for-gas-stove-for-picnic-10310156.html",
+    "description": null,
+    "product_key": "c23f30eec3d00a44",
+    "current_price": 140.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MAX POWER",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "ห้องครัวและอุปกรณ์",
+    "volume": "0.8 kg",
+    "dimensions": "7 x 19.5 x 19 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10310156/images/7fd22c78-9885-426b-b9f9-ebe573c98332/10310156_p_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10310156/images/973f8fcd-9b84-445d-9230-b90c1e315c39/10310156_p_1200_2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:08:37.818904",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "VG โซ่น้ำลง ไวนิล 3 ม. รุ่น เจมส์ สีครีม",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/vg-water-chain-3-m-vinyl-no-james-cream-color-10394550.html",
+    "description": null,
+    "product_key": "f3ebd34c3afedf0b",
+    "current_price": 1336.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": null,
+    "model": "เจมส์",
+    "sku": null,
+    "category": "วัสดุก่อสร้าง",
+    "volume": "1.5 kg",
+    "dimensions": "21 x 18.8 x 10.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10394550/images/d6dc8519-a2fa-4030-8294-5d2564fc4e0e/10394550_zwf_p2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:08:40.158654",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "PANASONIC ฝาเมจิก 3 ช่อง รุ่น WEG6803W",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/panasonic-wallplate-3-slots-no-weg6803w-10017970.html",
+    "description": null,
+    "product_key": "46a319cd1230abf2",
+    "current_price": 20.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "PANASONIC",
+    "model": "WEG6803W",
+    "sku": null,
+    "category": "งานระบบไฟฟ้า",
+    "volume": "0.1 kg",
+    "dimensions": "10 x 3 x 26 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10017970/images/22a4061c-8aa1-4dda-a925-8e7b813304e5/10017970_ea_1200_1_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:08:51.275982",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SHARP ตู้น้ำดื่ม 2 ก๊อก รุ่น SB-29S",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/sharp-2-taps-water-dispenser-sb-29s-10141819.html",
+    "description": null,
+    "product_key": "4e27ffd77376306b",
+    "current_price": 5190.0,
+    "original_price": 5740.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SHARP",
+    "model": "SB-29S",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "1.5 kg",
+    "dimensions": "38 x 30.5 x 108 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10141819/images/065c58ae-ed67-47b1-a736-cbdda2eddb92/10141819_mc_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:08:53.710215",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "ELECTROLUX เครื่องดูดฝุ่น 1600 วัตต์ รุ่น Z1230CB",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/electrolux-vacuum-cleaner-1600-w-no-z1230cb-10337332.html?srsltid=AfmBOoq0u10kdrcF1H7PRDMFfqDX53sEViEILYfMzdD5v6PjtV9Ir8Gq",
+    "description": null,
+    "product_key": "0a8c6b9393d0ad56",
+    "current_price": 1590.0,
+    "original_price": 2090.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "ELECTROLUX",
+    "model": "Z1230CB",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "5.2 kg",
+    "dimensions": "50 x 29.5 x 29 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10337332/images/260de8f4-9556-4d2e-b9b3-f38d5a9a8c9b/10337332_mc_p2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:08:55.974684",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "EUROX แท่นตัดกระเบื้อง 60 ซม.",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/eurox-tile-cutter-60-cm-10223798.html",
+    "description": null,
+    "product_key": "51d0114b2714c6af",
+    "current_price": 3101.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "EUROX",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "เครื่องมือช่างและฮาร์ดแวร์",
+    "volume": "18 kg",
+    "dimensions": "61 x 16 x 42 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10223798/images/ae4d8234-c093-4756-9869-1e1599deb3ca/10223798_ea_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10223798/images/c2a579a8-7d95-438b-8fbb-e1dc437971e6/10223798_ea_1200_2_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:08:58.156374",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "VG โซ่น้ำลง ไวนิล 3 ม. รุ่น เจมส์ สีเทา",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/vg-low-water-chain-vinyl-3-m-model-james-gray-color-10394554.html?srsltid=AfmBOoojj6bGS9zNiKMAJz7tXZTFyDbviDEaQGCF6DswonSvtH_DH3_I",
+    "description": null,
+    "product_key": "ee5728d9362fafcd",
+    "current_price": 1469.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "วีจี",
+    "model": "เจมส์",
+    "sku": null,
+    "category": "วัสดุก่อสร้าง",
+    "volume": "1.5 kg",
+    "dimensions": "67 x 11 x 20.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10394554/images/0feb8c33-9cee-4e79-8fa4-8a6b7242b2f8/10394554_zwf_p2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:09:00.385008",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "ICEBASE กระติกเก็บความเย็น 45 ลิตร รุ่น CLP-301 สีขาว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/icebase-45l-cooler-model-clp-301-white-10412302.html",
+    "description": null,
+    "product_key": "b1d9a7277e646d09",
+    "current_price": 3550.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "ICEBASE",
+    "model": "CLP-301",
+    "sku": null,
+    "category": "ห้องครัวและอุปกรณ์",
+    "volume": "6.9 kg",
+    "dimensions": "57 x 37 x 41 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10412302/product_image/f41f67aa-59fc-4e76-8f7e-4ccdce0cafa7.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412302/images/4e1996c6-ea25-4785-9c4c-f7f4b65a856c/10412302_BAI_P0.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412302/images/fc6b0c7a-4a8d-4b19-b2e2-25d97cacf314/10412302_BAI_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412302/images/a779e56e-ab75-48ef-a70f-a1b12a955d83/10412302_BAI_P2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412302/3a3e49b8-a8f8-443b-9b45-df0145ded2f8/Screenshot%202025-09-05%20092630.png"
+    ],
+    "scraped_at": "2026-03-12T12:09:12.129319",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SHARP ตู้น้ำดื่ม 1 ก๊อก รุ่น SB-C9",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/sharp-1-taps-water-dispenser-sb-c9-10141816.html",
+    "description": null,
+    "product_key": "8b811c4434fe1d05",
+    "current_price": 4090.0,
+    "original_price": 4560.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SHARP",
+    "model": "SB-C9",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "1.5 kg",
+    "dimensions": "38 x 30.5 x 99.7 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10141816/images/e0c49d30-a794-4d85-bcb3-7001dc2a7464/10141816_mc_1200_1_10.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:09:14.432903",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "โต๊ะอเนกประสงค์ โฟเมก้า ขาชุบโครเมี่ยม 60x150 ซม. สีขาว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/formica-table-60x150-cm-10139482.html",
+    "description": null,
+    "product_key": "da32e0a4c7dcaabd",
+    "current_price": 1500.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": null,
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "13.85 kg",
+    "dimensions": "150 x 61 x 9 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10139482/images/5826c326-66d7-408b-bc96-5df954bafce4/10139482_lan_1200_2_5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10139482/images/1dd6fb6a-bb87-41ea-b2d2-c2972236d565/10139482_lan_1200_1_5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10139482/images/d42a6ec8-2b0f-4f7e-9645-01cba0c3c716/10139482_lan_1200_4_5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10139482/images/ae1133a6-c9b1-4edc-97ec-53291f5e249d/10139482_lan_1200_3_5.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:09:33.670671",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "OPPA ไม้กวาดหยากไย่ ปรับได้ 3 ระดับ ด้ามซิงค์",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/oppa-broom-for-cleaning-spider-web-with-zinc-3-levels-10240893.html?srsltid=AfmBOoruWFN78P5SQISnteZGhd1VvcQeHv9pcCZv19z_EpGvCpruGwwe",
+    "description": null,
+    "product_key": "8bdfc3abf1dcaf77",
+    "current_price": 155.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "OPPA",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "ของใช้ภายในบ้าน",
+    "volume": "0.3 kg",
+    "dimensions": "31 x 140.5 x 2 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10240893/images/f495d9a2-53b5-4675-ab7e-7f954839291b/10240893_ea_1200_2_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10240893/images/cfd113a6-47d7-4f38-b3c1-9671150b564c/10240893_ea_1200_3_3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:09:36.050026",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TOSHIBA ตู้น้ำดื่ม 2 ก๊อก รุ่น RWF-W1664TK (W1) สีขาว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/toshiba-2-taps-water-dispenser-rwf-w1664tk-w1-white-10321092.html?srsltid=AfmBOorWgEplpSw4m-2-1iUR3BEr2uZizOMCqYkV-GOqyzgst5Z4RSRs",
+    "description": null,
+    "product_key": "27bd2f4af54386c8",
+    "current_price": 5190.0,
+    "original_price": 5890.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TOSHIBA",
+    "model": "RWF-W1664TK (W1)",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "13.5 kg",
+    "dimensions": "36 x 31 x 100 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10321092/images/fec2fb46-663f-486b-b638-ac00f67530ba/10321092_mc_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10321092/images/cecd83d8-447f-491f-93e0-e0d9361c8cd0/10321092_mc_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10321092/images/d120cd0a-f68e-4eff-b392-8cc099401f3a/10321092_mc_1200_3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:09:40.932139",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NASH พาเลทพลาสติก 100x120x15 ซม. รุ่น LPN-120 สีดำ",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/nash-plastic-pallet-100-x-120-x-15-no-lpn-120-black-10218028.html",
+    "description": null,
+    "product_key": "7fcc334819ab0694",
+    "current_price": 1242.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NASH",
+    "model": "LPN-120",
+    "sku": null,
+    "category": "วัสดุก่อสร้าง",
+    "volume": "1 kg",
+    "dimensions": "120 x 100 x 15 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10218028/images/5a2cf2ff-e982-41e4-948a-9e9480860f24/10218028_ea_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10218028/images/991877ff-a79a-40c6-9af0-65bcb5c13523/10218028_ea_1200_2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:09:43.300523",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NASH เครื่องตัดหญ้าข้ออ่อน 2 จังหวะ รุ่น KT-520B",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/nash-lawn-mower-2-steps-10314227.html",
+    "description": null,
+    "product_key": "4209e0bdbabe4dd0",
+    "current_price": 3098.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NASH",
+    "model": "KT-520B",
+    "sku": null,
+    "category": "อุปกรณ์ทำสวนและตกแต่งสวน",
+    "volume": "8.5 kg",
+    "dimensions": "32 x 33 x 41 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10314227/images/309aa973-9ce8-4e5f-a679-d4b3c6fd8f0d/10314227_mc_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10314227/images/667aceea-54fe-4fa6-8630-5dd161f255e2/10314227_mc_1200_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10314227/images/79869501-45e5-4593-8122-2d6a6c8699ef/10314227_mc_1200_4.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10314227/images/25f5f191-8925-49d2-aa71-ddcba16bf144/10314227_mc_1200_2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:09:45.576817",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS โต๊ะพับอเนกประสงค์ เมลามีน ขาพ่นดำ 60x120 ซม. รุ่น T18",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/melamine-table-with-black-stand-60x120-cm-10224232.html?srsltid=AfmBOoqXyeCf50fUcfGJuJyfzQ5xei64QKPKyUaSHt6OJNgeUhjaI84C",
+    "description": null,
+    "product_key": "744a45a37e2a4a26",
+    "current_price": 1090.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "T18",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "13.22 kg",
+    "dimensions": "60 x 120 x 67 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10224232/images/c932b1de-f6e0-49a3-9a53-809e2e8c884f/10224232_ea_p3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224232/images/aa8d9136-45d2-418a-a45d-40ed57a3a9f8/10224232_ea_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224232/images/debd1a8b-6f2c-4f7f-a372-97a0df28d2ba/10224232_ea_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224232/images/c23b7d23-3568-48fb-8d73-b3aa40532f0b/10224332_ea_p4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:09:51.164185",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SANWA ก๊อกน้ำแฟนซี 1/2 นิ้ว สีเขียว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/sanwa-tap-1-2-inch-green-handle-10025597.html",
+    "description": null,
+    "product_key": "6184d13e4cbd69f5",
+    "current_price": 101.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SANWA",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "งานระบบประปา",
+    "volume": "0.5 kg",
+    "dimensions": "15 x 8 x 15 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10025597/images/3c9db6fd-9ef3-4fe9-b94a-b0289f605601/10025597_ea_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10025597/images/5a768126-1774-415b-aded-318a80b742ab/10025597_ea_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10025597/images/ca1c1c5f-80a9-4b5f-a3f3-38b59863f6d3/10025597_ea_p3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10025597/images/57dea7c9-1104-4256-847f-07274e1579a1/10025597_ea_p4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:10:01.897416",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS ตู้เก็บของพับได้ 4 ชั้น รุ่น R7024 สีขาว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/decos-4-tier-foldable-storage-cabinet-no-r7024-white-10407577.html",
+    "description": null,
+    "product_key": "d12934fad8fb1c83",
+    "current_price": 2390.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "R7024",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "8.4 kg",
+    "dimensions": "40 x 61.5 x 41.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10407577/images/e662f9ea-dc49-42f1-9708-eae301c97062/10407577_bai_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10407577/images/bb63c5ca-cfb7-4671-9e40-92e57da0072e/10407577_bai_p2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:10:04.347219",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MAZUMA เครื่องทำน้ำร้อน 6000 วัตต์ รุ่น POWER 3",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/mazuma-hot-water-heater-6000w-no-power-3-10218550.html",
+    "description": null,
+    "product_key": "21602aae5f8750ca",
+    "current_price": 6490.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MAZUMA",
+    "model": "POWER 3",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "1.76 kg",
+    "dimensions": "17 x 23.3 x 8 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10218550/10218550_MC_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10218550/10218550_MC_P3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10218550/10218550_MC_P2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10218550/10218550_MC_P4.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10218550/91f0c03d-d54a-4752-8344-498a6bbf4c75/10218550.png"
+    ],
+    "scraped_at": "2026-03-12T12:11:50.232586",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "HISENSE แอร์ INVERTER 23,500 BTU รุ่น AS24TRKE2T (รวมติดตั้งพร้อมราง)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/hisense-inverter-air-conditioner-23500-btu-as24trke2t-10412199.html?srsltid=AfmBOor66KMTnScVr03JiVk-yD_LSSZEYBaJV0DQC-GDXKpjKv0Dc55G",
+    "description": null,
+    "product_key": "9988a0cdad27a81b",
+    "current_price": 19999.0,
+    "original_price": 24190.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "HISENSE",
+    "model": "AS24TRKE2T",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "12.5 kg",
+    "dimensions": "90 x 100 x 62 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10412199/images/1f7248b5-5b64-470e-b89c-69a2430ece6f/10412199_ZWF_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412199/images/4c4e837a-1833-45ef-8ecf-1afb1ac05799/10412199_ZWF_P2.jpg",
+      "https://www.dohome.co.th/icons/ic-product-structure.svg",
+      "https://dh-media.dohome.technology/article-image/products/10412199/LIS_100002719_10412199_OR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:11:52.463796",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "QLINE โต๊ะพับ 70x110 ซม. ขาสวิง รุ่น ST-105 สีเงิน",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/folding-table-with-swing-stand-70x110-cm-no-st-105-10217228.html",
+    "description": null,
+    "product_key": "6e265440a0ec3584",
+    "current_price": 3790.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "QLINE",
+    "model": "ST-105",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "1 kg",
+    "dimensions": "70 x 110 x 75 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10217228/images/67ee1742-401a-4228-867a-8f93bc3d6965/10217228_ea_1200_1_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10217228/images/c2442d50-d4f1-4975-a045-5abd911a278d/10217228_ea_1200_4.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10217228/images/e078f4a1-cf0b-4cbf-997e-372868a7bfc6/10217228_ea_1200_3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:11:54.906333",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SCG ข้องอ 90 องศา เกลียวใน-ทองเหลือง หนา PVC 1/2 นิ้ว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/scg-90-degree-elbow-internal-thread-brass-thickness-pvc-1-2-10338625.html",
+    "description": null,
+    "product_key": "c93554ddee885e9c",
+    "current_price": 43.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SCG",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "งานระบบประปา",
+    "volume": "0.04 kg",
+    "dimensions": "6 x 4 x 3.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10338625/images/35b425e8-1859-4a3f-9596-6345a9281bc3/10338625_ea_1200_1.png",
+      "https://dh-media.dohome.technology/article-image/products/10338625/images/d994b4f1-7d47-4509-b9f2-293633b767c0/10338625_ea_1200_2.png"
+    ],
+    "scraped_at": "2026-03-12T12:12:02.678037",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SURE ตู้เซฟ อิเล็กทรอนิกส์ 4 กก. รุ่น ES-820 สีกราไฟท์",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/electronic-security-cabinet-4-kg-no-sure-es-820-graphite-10301143.html",
+    "description": null,
+    "product_key": "913c8c9f2aa92abc",
+    "current_price": 1590.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SURE",
+    "model": "ES-820",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "4 kg",
+    "dimensions": "24.5 x 33.5 x 22.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10301143/images/60adde40-2200-46b8-a5c3-51535a9d44c4/10301143_bai_p2.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:12:08.303614",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "STIEBEL ELTRON เครื่องทำน้ำร้อน 6000 วัตต์ รุ่น DDH 6 EC",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/stiebel-eltron-hot-water-heater-6000w-no-ddh-6-ec-10285356.html",
+    "description": null,
+    "product_key": "4282864ef289693b",
+    "current_price": 6490.0,
+    "original_price": 6690.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "STIEBEL",
+    "model": "DDH 6 EC",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "1.7 kg",
+    "dimensions": "11.5 x 23.5 x 22 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10285356/images/907f1e32-e265-48d7-9f9d-fd2b30f5953a/10285356_mc_1200_1_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10285356/images/418ef1dc-bd4a-4491-96d0-b7f89e941c7f/10285356_mc_1200_5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10285356/images/1fa84c27-fb68-4cf9-ae26-19d0acf06e98/10285356_mc_1200_6.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10285356/982bb1d9-b821-4de5-977b-c617aadace93/10285356.png"
+    ],
+    "scraped_at": "2026-03-12T12:13:54.302464",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NEWSTORM โต๊ะพับอเนกประสงค์ 75x152 ซม. รุ่น NST-150B สีครีม",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/folding-table-size-75x152-cm-no-nst-150b-cream-10295921.html?srsltid=AfmBOor5jbpVUVM3RNWMI67qTJArEhb_cb11sBdSqewcjOPnCuoATXd9",
+    "description": null,
+    "product_key": "e54cb4b1619c0a65",
+    "current_price": 1890.0,
+    "original_price": 2390.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NEWSTORM",
+    "model": "NST-150B",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "9.8 kg",
+    "dimensions": "75 x 152 x 74 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10295921/images/629e6bbd-f342-40fc-bd09-ad3b91035f28/10295921_ab_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10295921/images/156fcde0-096b-462f-b253-81783d1a4460/10295921_ab_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10295921/images/a4d54631-1c0f-4d1f-9b5e-1a6ad3512c92/10295921_ab_1200_3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:00.024093",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MODERN เก้าอี้พลาสติก รุ่น ทอง A สีน้ำเงิน",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/modern-plastic-chair-a-no-gold-navy-10260858.html",
+    "description": null,
+    "product_key": "6d87d17c6054083b",
+    "current_price": 219.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MODERN",
+    "model": "ทอง A",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "1.9 kg",
+    "dimensions": "49 x 49.5 x 80 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10260858/images/b5f3184f-db60-4a54-bff6-7f6cf5f91635/10260858_ea_1200_2_6.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10260858/images/30917831-dea4-4e66-821c-8e1d842e9bb2/10260858_ea_1200_1_6.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:09.376517",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SCG ข้อต่อตรง หนา PVC 1 นิ้ว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/scg-straight-joint-pvc-1-inch-10338782.html",
+    "description": null,
+    "product_key": "00d6ddb6484b0ecb",
+    "current_price": 8.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SCG",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "งานระบบประปา",
+    "volume": "0.06 kg",
+    "dimensions": "4 x 4 x 9 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10338782/images/6bffd3a3-1c92-4a9d-a20d-548034898ff5/10338782_ea_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10338782/images/41a33e43-ca1c-402d-9ecf-678020e31437/10338782_ea_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10338782/images/268a6061-aa89-45dd-8233-2be0deb34607/10338782_ea_1200_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10338782/images/345cdf5f-ce4c-46d5-8098-ebc252fc4664/10338782_ea_1200_4.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10338782/LIS_100002315_10338782_OR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:11.761979",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "STIEBEL ELTRON เครื่องทำน้ำร้อน 8000 วัตต์ รุ่น DHC 8 EC",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/stiebel-eltron-hot-water-heater-8000w-no-dhc-8-ec-10201295.html",
+    "description": null,
+    "product_key": "17f27e647d51b327",
+    "current_price": 9290.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "STIEBEL",
+    "model": "DHC 8 EC",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "2.18 kg",
+    "dimensions": "14.5 x 23.5 x 50 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10201295/images/432ef1d9-0728-4d4d-a4af-f0b5b9172697/10201295_mc_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10201295/images/34bf1438-9d0b-40df-a6c8-cb0d37f66ef2/10201295_mc_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10201295/7bc61f90-b13e-4c68-b24c-f1de8ddc4e04/10201295.png"
+    ],
+    "scraped_at": "2026-03-12T12:14:19.729016",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "HEAVY DUTY แอร์ INVERTER 9,673 BTU รุ่น DXK10YYM-W1 (รวมติดตั้งพร้อมราง)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/heavy-duty-inverter-air-conditioner-9673-btu-dxk10yymw1-10409879.html",
+    "description": null,
+    "product_key": "5eb9f36421c3beeb",
+    "current_price": 24290.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "HEAVY DUTY",
+    "model": "DXK10YYM-W1",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "10.5 kg",
+    "dimensions": "86 x 36 x 86 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10409879/images/29901651-d0c5-4f53-9452-813f17b5bb99/10409879_ZWF_P1.jpg",
+      "https://www.dohome.co.th/icons/ic-product-structure.svg",
+      "https://dh-media.dohome.technology/article-image/products/10409879/10409879.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:22.167925",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NEWSTORM โต๊ะพับอเนกประสงค์ 75x182 ซม. รุ่น NST-180B สีครีม",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/folding-table-75x182-cm-no-nst-180b-cream-10295920.html?srsltid=AfmBOorcM2LfpzZHfF4Qf6-3cKY1p_3pEcAHc4Mwyfh2V-grucDRflQH",
+    "description": null,
+    "product_key": "005a072dd7d50d9e",
+    "current_price": 2190.0,
+    "original_price": 2690.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NEWSTORM",
+    "model": "NST-180B",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "11 kg",
+    "dimensions": "75 x 182 x 74 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10295920/images/8b282597-1ea3-4d33-ad84-9f049d7ef93b/10295920_ab_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10295920/images/bbb92d58-a440-4c8b-901d-37d5ff0c19b9/10295920_ab_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10295920/images/8a87ea61-c43a-4c9c-a9b5-9f6fd84f9e7d/10295920_ab_1200_3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:24.669015",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MARINE ไม้บัวล่างเอทิลีน 4 นิ้ว x 2.9 เมตร รุ่น JC422-372 สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/finext-under-cornice-wood-ethylene-4-inchx2-9m-no-jc422-372-10223038.html",
+    "description": null,
+    "product_key": "4db7073463165e77",
+    "current_price": 279.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MARINE",
+    "model": "JC422-372",
+    "sku": null,
+    "category": "วัสดุปูพื้นและผนัง",
+    "volume": "1.12 kg",
+    "dimensions": "10 x 290 x 1.04 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10223038/images/47c69060-069d-4a18-94de-252b53593586/10223038_tan_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:26.972406",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SCG ข้อต่อตรง หนา PVC 3/4 นิ้ว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/scg-straight-connector-pvc-34-inch-10338780.html?srsltid=AfmBOoqYpkIWew_W-fWMcgqsTv3L1Cl4lQT1BzhygiOPbJYR3eKcDEr1",
+    "description": null,
+    "product_key": "b84bcd2155637d28",
+    "current_price": 6.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SCG",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "งานระบบประปา",
+    "volume": "0.04 kg",
+    "dimensions": "3.3 x 3.3 x 7.7 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10338780/images/7662756d-597b-49c7-bd87-1fc863b7a263/10338780_ea_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10338780/images/8c7bbdf6-0cb4-4e59-a514-1eadf96cd02e/10338780_ea_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10338780/images/5ce74ebb-fc2b-48ff-8c44-4f5190349188/10338780_ea_1200_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10338780/LIS_100002315_10338780_OR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:29.368208",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TOSHIBA ตู้เย็น 1 ประตู 5.2 คิว รุ่น GR-D149 MS",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/toshiba-1-door-refrigerator-5-2q-no-gr-d149-ms-10386666.html?srsltid=AfmBOood00sjfx7GBLjE_UnEcOTON4y4k6LQx_7Qnw9WKwkY_HBkw8cH",
+    "description": null,
+    "product_key": "b93d5696e862501b",
+    "current_price": 4490.0,
+    "original_price": 4990.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TOSHIBA",
+    "model": "GR-D149-MS",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "31 kg",
+    "dimensions": "55.2 x 55.3 x 98.4 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10386666/images/61e01e54-7897-426a-ae3f-afd5ec98eb66/10386666_mc_p3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10386666/images/dcf00681-c1b8-4a91-b2fe-348bc59b06a3/10386666_mc_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10386666/LIS_100001235_10386666_QR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:31.656368",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SHARP เครื่องทำน้ำอุ่น 4500 วัตต์ รุ่น WH-HOTHOT",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/sharp-water-heater-4500w-no-wh-hothot-10243874.html",
+    "description": null,
+    "product_key": "454c35d2e101385d",
+    "current_price": 2199.0,
+    "original_price": 3290.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SHARP",
+    "model": "WH-HOTHOT",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "2.05 kg",
+    "dimensions": "15 x 25 x 46 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10243874/10243874_MC_P0.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10243874/10243874_MC_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10243874/10243874_MC_P2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10243874/images/4dad88da-a1c0-49e6-89ca-146f81e32fce/10243874_mc_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10243874/d7cc4637-9c5b-4f33-ba3f-87b7067e97d3/%E0%B8%97593722921.png"
+    ],
+    "scraped_at": "2026-03-12T12:14:38.259582",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "HEAVY DUTY แอร์ INVERTER 12,000 BTU รุ่น DXK13YYP-W1 (รวมติดตั้งพร้อมราง)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/heavy-duty-inverter-air-conditioner-12478-btu-no-dxk13yyp-w1-10401208.html?srsltid=AfmBOorlYQ6hMkpnB_QIwZJUYOBOzZlBSrc6v8ySKl0LuJNZHbwCvf6x",
+    "description": null,
+    "product_key": "5255a11ff68a12bb",
+    "current_price": 26690.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "HEAVY DUTY",
+    "model": "DXK13YYP-W1",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "8 kg",
+    "dimensions": "34.5 x 75.5 x 59 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10401208/images/149d9f19-bef0-48e7-9cee-f042ff9545dd/10401208_zwf_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10401208/images/e31184a1-ca45-455a-9b88-aa462c0d41c0/10401208_zwf_p2.jpg",
+      "https://www.dohome.co.th/icons/ic-product-structure.svg",
+      "https://dh-media.dohome.technology/article-image/products/10401208/10401208.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:40.774531",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NEWSTORM โต๊ะพับอเนกประสงค์ 76x183 ซม. รุ่น NST-180BF สีครีม",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/folding-table-75x182-cmno-nst-180bf-cream-10295918.html?srsltid=AfmBOoqr5ZwxlviDjMqLFSXd6est5JpUYVUf82XrFPvmB8N3Sa1FMQux",
+    "description": null,
+    "product_key": "49f722c7c742eb28",
+    "current_price": 2490.0,
+    "original_price": 2990.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NEWSTORM",
+    "model": "NST-180BF",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "11.7 kg",
+    "dimensions": "75 x 182 x 74 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10295918/images/f8c843ce-93f2-4fb3-89c1-1dfe16cb3598/10295918_ab_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10295918/images/93e5981d-c2ce-400b-9436-066e3b48d925/10295918_ab_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10295918/images/d0df01f6-609f-4408-a6c9-9fdd86638130/10295918_ab_1200_5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10295918/images/8784aac9-0eea-4d07-b5b0-c874501c7401/10295918_ab_1200_4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:45.172318",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MARINE ไม้บัวล่างเอทิลีน 4 นิ้ว x 2.9 เมตร รุ่น JC157-29 สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/finext-under-cornice-wood-ethylene-4-inchx2-9m-no-jc157-29-10185908.html",
+    "description": null,
+    "product_key": "4aac381d0cee6f26",
+    "current_price": 299.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MARINE",
+    "model": "JC157-29",
+    "sku": null,
+    "category": "วัสดุปูพื้นและผนัง",
+    "volume": "1 kg",
+    "dimensions": "7.62 x 1.5 x 290 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10185908/images/4684b049-4664-4c1f-bcfb-0908e21e4ea7/10185908_tan_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:47.834217",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SCG ข้อต่อตรงเกลียวใน ทองเหลือง หนา PVC 1/2 นิ้ว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/scg-male-threaded-coupling-brass-thickness-pvc-1-2-10338581.html?srsltid=AfmBOor-XFCt9l2zZFIc5BrN5305zRDYzEbmYuyYEr_LcBXYKHY2UrAw",
+    "description": null,
+    "product_key": "f85d0ed45a4141f4",
+    "current_price": 32.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SCG",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "งานระบบประปา",
+    "volume": "0.03 kg",
+    "dimensions": "3.5 x 3.5 x 5.2 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10338581/images/7017c457-bf1a-4b1d-814e-fddf4ca9da62/10338581_ea_1200_2.png",
+      "https://dh-media.dohome.technology/article-image/products/10338581/images/b849eae1-0289-4d21-9581-7c9e221035ca/10338581_ea_1200_1.png"
+    ],
+    "scraped_at": "2026-03-12T12:14:50.295338",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TOSHIBA ตู้เย็น 1 ประตู 6.4 คิว รุ่น GR-D189 MS",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/toshiba-refrigerator-1-door-64-cubic-no-gr-d189-ms-10386458.html?srsltid=AfmBOorqJK9RbGq4DvJBEkS-utgxFAhaUS-hdAyajvLg0i0VZKeTPc9E",
+    "description": null,
+    "product_key": "1f75eb50f330ba7a",
+    "current_price": 4690.0,
+    "original_price": 5590.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TOSHIBA",
+    "model": "GR-D189 MS",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "33 kg",
+    "dimensions": "58.5 x 63.3 x 128 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10386458/images/2814d88c-2e7a-40ce-97d3-1f42fb0dbf4f/10386458_mc_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10386458/images/4fae8d5c-dfb0-42cd-894f-da0466bd2e9b/10386458_mc_p3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10386458/images/0e9729f2-0d60-4573-b6b1-8c86eafcfc0f/10386458_mc_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10386458/LIS_100001235_10386458_QR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:14:53.168067",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "STIEBEL ELTRON เครื่องทำน้ำอุ่น 3500 วัตต์ รุ่น WS35E-2",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/stiebel-eltron-water-heater-3500w-no-ws35e-2-10330946.html",
+    "description": null,
+    "product_key": "18f8b1ebd27d8c8e",
+    "current_price": 3290.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "STIEBEL",
+    "model": "WS35E-2",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "1.66 kg",
+    "dimensions": "20 x 7.9 x 12.2 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10330946/images/d8a30104-14a9-4519-82c9-c2d2733b8519/10330946_mc_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10330946/images/1cc18b10-d204-4644-bab6-a31ec2b16b7d/10330946_mc_1200_4.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10330946/images/1e61d6c5-f052-4e12-8ce8-7fd30cdbe8c1/10330946_mc_1200_5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10330946/images/203412c4-d783-40ad-98b0-7c08bff628ad/10330946_mc_1200_7.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10330946/e17100e9-9c4c-4264-9eb2-7651005cf33a/10330946.png"
+    ],
+    "scraped_at": "2026-03-12T12:14:58.648740",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS โต๊ะพับอเนกประสงค์ 4 ฟุต หน้าไม้ ลายหินอ่อนขาว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/multipurpose-folding-table-4-feet-wood-face-white-marble-pattern-10374806.html",
+    "description": null,
+    "product_key": "2124fad77ec4e417",
+    "current_price": 869.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "12.632 kg",
+    "dimensions": "123.5 x 11 x 64 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10374806/images/6f46563c-f158-4630-92fd-e7d9dd4523f4/10374806_ab_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10374806/images/77717216-9bf4-4873-bd43-49157636c8e2/10374806_ab_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10374806/images/e39cd74c-a659-4a64-9652-b36a204623bf/10374806_ab_1200_3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:15:04.045044",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MARINE ไม้บัวล่างเอทิลีน 4 นิ้ว x 2.9 เมตร รุ่น JC157-W1 สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/finext-under-cornice-wood-ethylene-4-inchx2-9m-no-jc157-w1-10185905.html",
+    "description": null,
+    "product_key": "9b3917900f24ba9f",
+    "current_price": 299.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MARINE",
+    "model": "JC157-W1",
+    "sku": null,
+    "category": "วัสดุปูพื้นและผนัง",
+    "volume": "1 kg",
+    "dimensions": "7.62 x 1.5 x 290 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10185905/images/5e94480f-adba-4a7c-a8bb-512803c633b8/10185905_tan_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:15:06.549743",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "ไฮคูคลอร์ คลอรีน 65% ชนิดผง สีขาว (1 กิโลกรัม)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/hikuchlor-chlorine-65-powder-10331939.html?srsltid=AfmBOoqExBRLSu13PTxXJvyCqFXUnlFYf9KTTFM_JPgbRDBKi2Nwgqy6",
+    "description": null,
+    "product_key": "057eef47afc92cef",
+    "current_price": 114.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": null,
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "อุปกรณ์ทำสวนและตกแต่งสวน",
+    "volume": "1.05 kg",
+    "dimensions": "8.5 x 9 x 16.6 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10331939/images/9270e701-855c-45f4-a8db-abae25800909/10331939_bt_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:15:08.969861",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "STIEBEL ELTRON เครื่องทำน้ำอุ่น 4500 วัตต์ รุ่น DE45E",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/stiebel-eltron-water-heater-4500w-no-de45e-10337943.html",
+    "description": null,
+    "product_key": "ca64a4d8aa862adf",
+    "current_price": 2890.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "STIEBEL",
+    "model": "DE45E",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "2 kg",
+    "dimensions": "18.4 x 7.8 x 9.6 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10337943/images/06284631-b8e6-496c-81d1-12dcce1a0868/10337943_mc_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10337943/images/e55a9e70-8eef-46a1-853b-bebe7932ec5a/10337943_mc_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10337943/images/3c2d1d25-83bb-4c36-909b-41df89249b89/10337943_mc_1200_5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10337943/images/434fb649-5295-4205-b9a6-0d59562345b6/10337943_mc_1200_4.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10337943/3133379e-609e-454b-b58d-2a42ebb579b2/10337943.png"
+    ],
+    "scraped_at": "2026-03-12T12:15:19.546425",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS โต๊ะพับอเนกประสงค์ เมลามีน ขาพ่นดำ 60x120 ซม. รุ่น T18",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/melamine-table-with-black-stand-60x120-cm-10224232.html",
+    "description": null,
+    "product_key": "460272306beb17e2",
+    "current_price": 1090.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "T18",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "13.22 kg",
+    "dimensions": "60 x 120 x 67 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10224232/images/c932b1de-f6e0-49a3-9a53-809e2e8c884f/10224232_ea_p3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224232/images/aa8d9136-45d2-418a-a45d-40ed57a3a9f8/10224232_ea_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224232/images/debd1a8b-6f2c-4f7f-a372-97a0df28d2ba/10224232_ea_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224232/images/c23b7d23-3568-48fb-8d73-b3aa40532f0b/10224332_ea_p4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:15:27.205100",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "ไฮคูคลอร์ คลอรีน 65% ชนิดผง สีขาว (5 กิโลกรัม)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/hikuchlor-chlorine-65-powder-10332703.html",
+    "description": null,
+    "product_key": "b5362be8dc8838bc",
+    "current_price": 468.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": null,
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "อุปกรณ์ทำสวนและตกแต่งสวน",
+    "volume": "5 kg",
+    "dimensions": "22 x 22.5 x 22 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10332703/images/5158b5b5-b310-45a9-8d60-7f1125144502/10332703_gl_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:15:34.341754",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "HAIER ตู้เย็น 2 ประตู 12.6 คิว รุ่น HRF-350MNI",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/haier-2-door-refrigerator-126q-no-hrf-350mni-10400808.html?srsltid=AfmBOopJW3fZZ-C57VGV-gU7u2O_hx1YpUrQQLGCIs1Zln0_4LWGzTRA",
+    "description": null,
+    "product_key": "9bbd71fb23511426",
+    "current_price": 9790.0,
+    "original_price": 10790.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "HAIER",
+    "model": "HRF-350MNI",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "61 kg",
+    "dimensions": "59.5 x 67 x 172.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10400808/images/9a93623c-dd98-4c48-85a1-07d8592183a5/10400808_mc_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10400808/LIS_100000498_10400808_QR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:15:36.747854",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TOSHIBA เครื่องซักผ้า 2 ถัง 16 กก. รุ่น VH-L170MT",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/toshiba-washing-machine-2-tubs-16-kg-vh-l170mt-10395697.html?srsltid=AfmBOorRVb7GxENm0wrpRcglPmrunwh5Ho1PMDUficMDpahoMQnWn5Uh",
+    "description": null,
+    "product_key": "8e44b228baa67718",
+    "current_price": 5790.0,
+    "original_price": 10590.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TOSHIBA",
+    "model": "VH-L170MT",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "43.5 kg",
+    "dimensions": "101 x 58 x 120 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10395697/images/8b2292d3-3c22-4623-a394-72a00ffff084/10395697_mc_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10395697/images/0d80deb3-fe87-40b7-b4db-04c0bf48f6e9/10395697_mc_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10395697/LIS_100001235_10395697_QR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:15:39.040226",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS โต๊ะพับอเนกประสงค์ เมลามีน ขาพ่นดำ 60x150 ซม. รุ่น T18",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/melamine-table-with-black-stand-60x150-cm-10224240.html",
+    "description": null,
+    "product_key": "61ca0d5f76b090c5",
+    "current_price": 1290.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "T18",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "20 kg",
+    "dimensions": "60 x 150 x 10 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10224240/images/a017f972-9033-4c1b-b64d-ee8979232bb6/10224240_lan_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224240/images/8ab6c9db-95a1-480a-af48-2bf4ef63b1a0/10224240_lan_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224240/images/9f0c3323-340c-4847-8124-aafe7661da87/10224240_lan_1200_3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10224240/images/49da14c0-7718-44e3-987b-6aa03f06431f/10224240_lan_1200_4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:16:17.920938",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MARINE ไม้บัวล่างเอทิลีน 4 นิ้ว x 2.9 เมตร รุ่น JC422-730 สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/finext-under-cornice-wood-ethylene-4-inchx2-9m-no-jc422-730-10223048.html",
+    "description": null,
+    "product_key": "4b1f91ebfe4f9c36",
+    "current_price": 279.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MARINE",
+    "model": "JC422-730",
+    "sku": null,
+    "category": "วัสดุปูพื้นและผนัง",
+    "volume": "1.12 kg",
+    "dimensions": "10 x 290 x 1.04 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10223048/images/617f3c16-1812-4116-8efe-8e3771011129/10223048_tan_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:16:20.223364",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "HYUNDAI เครื่องเล็มหญ้า 450W รุ่น HD-HGT450",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/hyundai-grass-trimmer-450w-hd-hgt450-10380846.html?srsltid=AfmBOopb46LCxprmcj_DEE8OWBhWyh3s6-5RKNLUxDRR6DBF-xscZhSP",
+    "description": null,
+    "product_key": "e20e7c8ade8c732b",
+    "current_price": 2190.0,
+    "original_price": 2388.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "HYUNDAI",
+    "model": "HD-HGT450",
+    "sku": null,
+    "category": "อุปกรณ์ทำสวนและตกแต่งสวน",
+    "volume": "3.8 kg",
+    "dimensions": "10 x 22.5 x 96 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10380846/images/e4bd4906-c5d1-4160-b16b-96c7b5fd4685/10380846_mc_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10380846/images/e3a47c30-a09d-4ffb-89d3-fec0f5f0fe66/10380846_mc_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10380846/images/a5821b8e-b1ab-4cb4-b53d-779e053698e9/10380846_mc_1200_6.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10380846/images/304292eb-7c6d-4ef3-a66a-052582c77dc6/10380846_mc_1200_4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:16:35.051686",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "โต๊ะพับเหล็ก 3 ฟุต สีน้ำเงิน",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/steel-folding-table-3ft-blue-10377823.html",
+    "description": null,
+    "product_key": "db1d337b0e350acd",
+    "current_price": 590.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": null,
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "เฟอร์นิเจอร์และของแต่งบ้าน",
+    "volume": "5.91 kg",
+    "dimensions": "9 x 93.5 x 5.9 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10377823/images/f600f680-5008-44d3-985c-cb4130fb6839/10377823_ea_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10377823/images/e0299628-2748-4bc0-bcd8-bf01d7dd5bbb/10377823_ea_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10377823/images/7069b15a-af9b-4956-872b-0a3ab15b91bc/10377823_ea_1200_3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:16:42.995370",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MARINE ไม้บัวล่างเอทิลีน 4 นิ้ว x 2.9 เมตร รุ่น 157-19CM สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/finext-under-cornice-wood-ethylene-4-inchx2-9m-no-157-19cm-10310029.html",
+    "description": null,
+    "product_key": "0a6230aeafda8b33",
+    "current_price": 299.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MARINE",
+    "model": "157-19CM",
+    "sku": null,
+    "category": "วัสดุปูพื้นและผนัง",
+    "volume": "1.03 kg",
+    "dimensions": "9.6 x 290 x 1.55 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10310029/images/33f1724f-9141-49f2-83f4-94eae6c2efa1/10310029_sen_1200_2_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10310029/images/88283fbe-69c4-4a9c-84e5-9d9567b28ac0/10310029_sen_1200_1_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10310029/images/1bf736ec-aa6e-4285-9011-f01c30c1bc11/10310029_sen_1200_3_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:16:45.513268",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TOSHIBA เครื่องซักผ้า ฝาบน 16 กก. รุ่น AW-DUN1700MT(SG)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/toshiba-top-loading-washing-machine-16kg-aw-dun1700mtsg-10412612.html?srsltid=AfmBOorWKjPQ_sVk-bjDHwhNe0FG7pyCiv3DKy7PQzZlABfploNz2_yQ",
+    "description": null,
+    "product_key": "00789e6ac679e233",
+    "current_price": 7990.0,
+    "original_price": 11290.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TOSHIBA",
+    "model": "AW-DUN1700MT(SG)",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "54 kg",
+    "dimensions": "64 x 67.7 x 102.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10412612/images/5f4a6368-2bca-4fd0-b9ba-2e771f3eb1f4/10412612_MC_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412612/images/a66e8af8-fb23-45ba-87eb-8602a918a01b/10412612_MC_P3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412612/images/f97af5f9-2a35-4189-826b-2206547db6ea/10412612_MC_P2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412612/images/5a24e744-3189-44e8-a48a-39ad1b410476/10412612_MC_P5.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412612/LIS_100001235_10412612_QR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:18:34.149612",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "NASH เชือกใยยักษ์ 10 มม. ยาว 20 เมตร",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/polypropylene-rope-10-mm-x-20-m-10273514.html",
+    "description": null,
+    "product_key": "44083abbe44d8512",
+    "current_price": 228.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "NASH",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "ของใช้ภายในบ้าน",
+    "volume": "0.05 kg",
+    "dimensions": "7 x 53 x 7 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10273514/images/a8ef84be-ca02-4273-9c3b-197c7cc91a6d/10273514_d_1200_1_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10273514/images/0113d941-fdc8-488c-9365-c2542c47c21d/10273514_d_1200_2_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10273514/images/30289728-3f60-477a-909f-613a1e3d163c/10273514_d_1200_3_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:18:37.010733",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS โต๊ะรีดผ้า ปรับได้ 6 ระดับ รุ่น KT-IBJ02-6",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/decos-ironing-board-6-levels-kt-ibj02-6-10363346.html",
+    "description": null,
+    "product_key": "37f0090d628ec7c8",
+    "current_price": 639.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "KT-IBJ02-6",
+    "sku": null,
+    "category": "ของใช้ภายในบ้าน",
+    "volume": "5 kg",
+    "dimensions": "38.5 x 142 x 6 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10363346/images/ed3246d2-057b-49ca-bb2b-3188534c8d95/10363346_ea_1200_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10363346/images/25a89f18-be7d-443f-a1c6-257380abe624/10363346_ea_1200_2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10363346/images/43668e44-77b8-4fbc-ac26-c5d0c5c80c8a/10363346_ea_1200_3.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:18:46.104889",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MARINE ไม้บัวล่างเอทิลีน 4 นิ้ว x 2.9 เมตร รุ่น 157-19CM สีน้ำตาล",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/finext-under-cornice-wood-ethylene-4-inchx2-9m-no-157-19cm-10310029.html",
+    "description": null,
+    "product_key": "0a6230aeafda8b33",
+    "current_price": 299.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MARINE",
+    "model": "157-19CM",
+    "sku": null,
+    "category": "วัสดุปูพื้นและผนัง",
+    "volume": "1.03 kg",
+    "dimensions": "9.6 x 290 x 1.55 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10310029/images/33f1724f-9141-49f2-83f4-94eae6c2efa1/10310029_sen_1200_2_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10310029/images/88283fbe-69c4-4a9c-84e5-9d9567b28ac0/10310029_sen_1200_1_1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10310029/images/1bf736ec-aa6e-4285-9011-f01c30c1bc11/10310029_sen_1200_3_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:18:48.570048",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "MARINE ไม้มอบเอทีลีน 2 นิ้ว x 2.9 เมตร รุ่น JC123-W1 สีครีม",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/finext-cornice-wood-ethylene-2-inchx2-9m-no-jc123-w1-10195028.html",
+    "description": null,
+    "product_key": "2274daca52f85269",
+    "current_price": 89.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "MARINE",
+    "model": "JC123-W1",
+    "sku": null,
+    "category": "วัสดุก่อสร้าง",
+    "volume": "0.36 kg",
+    "dimensions": "4.23 x 290 x 0.83 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10195028/images/a4ba7987-e424-4a99-ae72-74006b23ea6c/10195028_tan_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:20:57.610022",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TOSHIBA เครื่องซักผ้า ฝาบน 12 กก. รุ่น AW-DUK1300LT(MK) สีดำ",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/toshiba-washing-machine-top-load-12kg-no-aw-duk1300ltmk-black-10405035.html?srsltid=AfmBOorISRC73CEkw8Z5uUSc_l1884a1VQH5lyiRPN0ibKOXQaXsvG2p",
+    "description": null,
+    "product_key": "0cc1e6ac9a8d8210",
+    "current_price": 6990.0,
+    "original_price": 9790.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TOSHIBA",
+    "model": "AW-DUK1300LT(MK)",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "47 kg",
+    "dimensions": "65 x 67 x 107 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10405035/images/573ea312-749c-4fa6-a073-70ea81fd0a47/10405035_mc_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10405035/images/4ab9922e-b9de-4159-b7ff-3867aa96429a/10405035_mc_p2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10405035/images/5ae0e649-e158-42de-8e84-55a7b26f203b/10405035_mc_p3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10405035/images/d2c86c8a-3419-46eb-9de7-280ec4a0c171/10405035_mc_p4.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10405035/8bf78e51-d230-4947-b9fb-5e61191671e3/Screenshot%202025-09-04%20171535.png"
+    ],
+    "scraped_at": "2026-03-12T12:21:09.557354",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "ELECTROLUX ไมโครเวฟ 20 ลิตร รุ่น EMM20K22B",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/electrolux-microwave-20-liters-emm20k22b-10389723.html?srsltid=AfmBOortmABcQiGCmP9fYUtv7uiWpHIbeF82MUqheBuRKb4G3fN0esDu",
+    "description": null,
+    "product_key": "a617d5f13a536e73",
+    "current_price": 1690.0,
+    "original_price": 2390.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "ELECTROLUX",
+    "model": "EMM20K22B",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "10.95 kg",
+    "dimensions": "52 x 38 x 29 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10389723/images/38d0c812-7a91-4239-8bda-73a42aa51f44/10389723_mc_p1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10389723/LIS_100000506_10389723_OR.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:21:11.908065",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS โคมไฟหัวเสา 10 นิ้ว แบบกลม รุ่น 8014-PT",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/finext-lamp-post-10-inch-sphere-8014-pt-10109628.html",
+    "description": null,
+    "product_key": "1db0ce370e849989",
+    "current_price": 279.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "8014-PT",
+    "sku": null,
+    "category": "โคมไฟและหลอดไฟ",
+    "volume": "0.8 kg",
+    "dimensions": "25 x 25.5 x 29.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10109628/images/288a5a98-6ada-4575-b3b7-92decbb29756/10109628_s_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:21:14.409243",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "SWASH ชุดถังปั่นม็อบ สมาร์ทสปินม็อบ รุ่น 162244",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/swash-spin-mop-bucket-set-smart-spin-mop-no-162244-10304799.html",
+    "description": null,
+    "product_key": "85c171ed541eb668",
+    "current_price": 1119.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "SWASH",
+    "model": "162244",
+    "sku": null,
+    "category": "ของใช้ภายในบ้าน",
+    "volume": "0.4 kg",
+    "dimensions": "30.5 x 50.5 x 28.2 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10304799/images/166e38a3-d75a-43a7-a6ab-fbd6d49033cc/10304799_zwf_1200_p1.png"
+    ],
+    "scraped_at": "2026-03-12T12:21:27.406945",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "TOSHIBA ตู้เย็น 2 ประตู 8.2 คิว รุ่น GR-RT303WE-PMTH(52)",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/toshiba-2-door-refrigerator-82q-gr-rt303we-pmth52-10412611.html?srsltid=AfmBOoo-EbUXmtBGimOYgzfNFtrl71L4X3jzWzYpCqk2rQVTE5RUBVPA",
+    "description": null,
+    "product_key": "3759b63c16a41704",
+    "current_price": 6990.0,
+    "original_price": 8590.0,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "TOSHIBA",
+    "model": "GR-RT303WE-PMTH(52)",
+    "sku": null,
+    "category": "เครื่องใช้ไฟฟ้า",
+    "volume": "41 kg",
+    "dimensions": "54.5 x 62.3 x 153.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10412611/images/df913842-39bc-49a9-8a96-5a6be263293e/10412611_MC_P1.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412611/images/aec5d93b-a293-4f1e-83f6-fd64ed23c63c/10412611_MC_P2.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412611/images/25b47d72-2143-4376-bc05-9f61202b344a/10412611_MC_P3.jpg",
+      "https://dh-media.dohome.technology/article-image/products/10412611/images/be6d3c15-1754-4303-ab7b-8533b9a39899/10412611_MC_P4.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:21:31.696250",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS โคมห้อยดิ่งสไตล์โมเดิร์น อลูมิเนียม 1 หลอด รุ่น SA1556 สีดำ",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/decos-modern-style-aluminum-hanging-lamp-1-bulb-sa1556-black-10381121.html",
+    "description": null,
+    "product_key": "1fc5c8da76b26032",
+    "current_price": 990.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "SA1556",
+    "sku": null,
+    "category": "โคมไฟและหลอดไฟ",
+    "volume": "1.43 kg",
+    "dimensions": "35 x 33.5 x 20 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/alfresco/10381121/b008ede1-7628-48f0-a7e4-b6846253d6f6.png"
+    ],
+    "scraped_at": "2026-03-12T12:21:41.744868",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "DECOS โคมห้อยช่อสไตล์โมเดิร์น อลูมิเนียม 4 หลอด รุ่น SA34726 สีดำ",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/decos-modern-style-chandelier-aluminum-4-bulbs-sa34726-black-10381209.html",
+    "description": null,
+    "product_key": "8e7f73208d722e96",
+    "current_price": 1590.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "DE'COS",
+    "model": "SA34726",
+    "sku": null,
+    "category": "โคมไฟและหลอดไฟ",
+    "volume": "3.05 kg",
+    "dimensions": "65.5 x 27 x 27.6 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/alfresco/10381209/496731e2-b4cb-4ef3-97e6-6bfd5effe7ef.png"
+    ],
+    "scraped_at": "2026-03-12T12:23:53.277152",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "GTECH แผ่นโฟมบอร์ด 5 มม. 2 x 4 ฟุต สีขาว",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/th/foam-sheet-for-construction-2-foot-x4-foot-x2-inch-10196214.html",
+    "description": null,
+    "product_key": "088cda0cb7d13e91",
+    "current_price": 85.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "GTECH",
+    "model": "ไม่ระบุรุ่น",
+    "sku": null,
+    "category": "อุปกรณ์สำนักงาน",
+    "volume": "5 kg",
+    "dimensions": "60.5 x 0.5 x 121.5 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10196214/images/128a2d73-0832-4cb3-96f2-7c2c8ae909a2/10196214_pl_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:23:55.920157",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  },
+  {
+    "name": "OLFA ใบมีดคัตเตอร์ใหญ่ 18 มม. รุ่น LB-6B",
+    "retailer": "DoHome",
+    "url": "https://www.dohome.co.th/product/olfa-big-cutter-blade-18mm-no-lb-6b-10241491",
+    "description": null,
+    "product_key": "4d3d9650cb2f7576",
+    "current_price": 89.0,
+    "original_price": null,
+    "has_discount": false,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "brand": "OLFA",
+    "model": "LB-6B",
+    "sku": "10241491",
+    "category": "อุปกรณ์สำนักงาน",
+    "volume": "0.8 kg",
+    "dimensions": "6.5 x 16.3 x 3.3 cm",
+    "material": null,
+    "color": null,
+    "images": [
+      "https://dh-media.dohome.technology/article-image/products/10241491/images/b26d99c1-5f86-4207-a691-d33eaaa9c47c/10241491_p_1200_1.jpg"
+    ],
+    "scraped_at": "2026-03-12T12:26:55.847973",
+    "extraction_metadata": {
+      "price_pattern": "dh_text_3xl_semibold"
+    }
+  }
+]

@@ -17,6 +17,7 @@ import math
 RETAILER_CHUNK_SIZES = {
     'globalhouse': 150,
     'hardwarehouse': 50,
+    'makro': 100,
     # 'homepro': 50,
     # 'boonthavorn': 100,
     # Add more retailers as needed

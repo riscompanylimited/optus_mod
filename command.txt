@@ -96,3 +96,4 @@ python adws_homeprowork/adws/adw_ecommerce_product_scraper.py --urls-file gbh_te
 python work_adws/adws/adw_ecommerce_product_scraper.py --urls-file gbh_test.txt --output-file ./results/gbh_test.json
 
 python adws/adw_ecommerce_product_scraper.py --urls-file test_makro.txt --output-file ./results/test_makro.json
+python adws/adw_ecommerce_product_scraper.py --urls-file makro.txt --output-file ./results/test_makro.json

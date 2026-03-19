@@ -3104,8 +3104,32 @@ class MakroExtractor(ProductExtractor):
         if size:
             product.volume = size
 
-        # Category: not available in static HTML (requires JS render)
-        # Leave as None — can be added later via Playwright if needed
+        # Unit price = displayPrice / pack quantity (qty extracted from size string)
+        # e.g. size="20 หน่วย" → qty=20, unit_price = displayPrice / 20
+        if product.current_price is not None and size:
+            qty_match = re.match(r'^(\d+(?:\.\d+)?)\s', size)
+            if qty_match:
+                qty = float(qty_match.group(1))
+                if qty > 1:
+                    product.unit_price = round(product.current_price / qty, 2)
+                else:
+                    product.unit_price = product.current_price
+            else:
+                product.unit_price = product.current_price
+
+        # Dimensions and weight from measurements object
+        measurements = p.get('measurements')
+        if measurements and isinstance(measurements, dict):
+            l = measurements.get('length') or 0
+            w = measurements.get('width') or 0
+            h = measurements.get('height') or 0
+            dim_unit = measurements.get('dimensionUnit') or 'cm'
+            wt = measurements.get('weight')
+            wt_unit = measurements.get('weightUnit') or 'kg'
+            if l or w or h:
+                product.dimensions = f"{l} x {w} x {h} {dim_unit}"
+            if wt:
+                product.weight = f"{wt}{wt_unit}"
 
         product.retailer = "Makro"
         return product

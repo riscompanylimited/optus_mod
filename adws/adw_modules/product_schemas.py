@@ -39,6 +39,8 @@ class ProductData:
     category: Optional[str] = None
     volume: Optional[str] = None
     dimensions: Optional[str] = None
+    weight: Optional[str] = None
+    unit_price: Optional[float] = None
     material: Optional[str] = None
     color: Optional[str] = None
 
